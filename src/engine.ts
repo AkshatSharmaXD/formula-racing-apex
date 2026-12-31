@@ -23,6 +23,7 @@ import {
   career,
   season,
 } from "./store";
+import { actionsFor, bound, nitroKeys, plain, type Action } from "./bindings";
 const studio = new Studio(),
   held = new Set<string>();
 export function inspectPart(index: number) {
@@ -62,38 +63,27 @@ resize();
 let stopNet: (() => void) | undefined;
 let syncTime = 0,
   syncGap = 40;
-const down = (a: string, b = "") => Number(held.has(a) || held.has(b));
-// Shift and Ctrl change gears in manual mode, so they fire nitro only in automatic.
-// Some systems and input methods swallow one of these keys. The modifier state on
-// the other key events still shows it.
-let modifier = false;
-const nitroKeys = () =>
-  down("KeyN") ||
-  (race?.c.auto &&
-    (modifier ||
-      down("ShiftLeft", "ShiftRight") ||
-      down("ControlLeft", "ControlRight")));
+const pressed = (keys: string[]) => Number(keys.some((k) => held.has(k)));
+const active = (action: Action) => pressed(bound(action));
 const brakeInput = (pad: Gamepad | null) =>
-  Math.max(down("KeyS", "ArrowDown"), pad?.buttons[6]?.value || 0);
+  Math.max(active("brake"), pad?.buttons[6]?.value || 0);
 function controls(sensitivity: number, pad: Gamepad | null): Control {
   const brake = brakeInput(pad);
   const axis = pad?.axes[0] || 0;
   return {
-    throttle: Math.max(down("KeyW", "ArrowUp"), pad?.buttons[7]?.value || 0),
+    throttle: Math.max(active("throttle"), pad?.buttons[7]?.value || 0),
     brake,
     steer: clamp(
-      (down("KeyD", "ArrowRight") -
-        down("KeyA", "ArrowLeft") +
-        (Math.abs(axis) > 0.12 ? axis : 0)) *
+      (active("right") - active("left") + (Math.abs(axis) > 0.12 ? axis : 0)) *
         sensitivity *
         0.01,
       -1.4,
       1.4,
     ),
-    slide: !!down("Space") || !!pad?.buttons[0]?.pressed,
-    boost: !!down("KeyE"),
-    nitro: !!nitroKeys() || !!pad?.buttons[2]?.pressed,
-    repair: !!down("KeyR") || !!pad?.buttons[1]?.pressed,
+    slide: !!active("handbrake") || !!pad?.buttons[0]?.pressed,
+    boost: !!active("drs"),
+    nitro: !!pressed(nitroKeys(!!race?.c.auto)) || !!pad?.buttons[2]?.pressed,
+    repair: !!active("repair") || !!pad?.buttons[1]?.pressed,
   };
 }
 
@@ -393,9 +383,9 @@ export function back() {
 function key(k: string) {
   const { page, focus } = get();
   if (document.querySelector("dialog[open]")) return;
-  if (k === "KeyF") return fullscreen();
-  if (race?.preview && k !== "Escape") return;
   if (k === "Escape") return back();
+  if (page === "Drive") return actionsFor(k).forEach(act);
+  if (actionsFor(k).includes("fullscreen")) return fullscreen();
   if (page === "Menu") {
     if (k === "ArrowUp" || k === "ArrowDown")
       set({
@@ -414,48 +404,54 @@ function key(k: string) {
     )
       open(focus);
   }
-  if (page !== "Drive" || !race) return;
+}
+function act(k: Action) {
+  if (get().page !== "Drive" || !race) return;
+  if (document.querySelector("dialog[open]")) return;
+  if (k === "fullscreen") return fullscreen();
+  if (k === "pause") return back();
+  if (race.preview) return;
   const { p, c } = race;
-  if (k === "KeyC") {
+  if (k === "camera") {
     c.cam = (c.cam + 1) % cameras.length;
     config({ cam: c.cam });
     race.alert(cameras[c.cam]);
   }
   if (race.online) return;
-  if (k === "KeyR" && !p.pit && p.flat < 0) {
+  if (k === "repair" && !p.pit && p.flat < 0) {
     p.reset();
     race.valid = false;
     p.penalty += 3;
     race.alert(race.mode < 2 ? "Reset  +3 s" : "Lap invalidated");
   }
-  if (k === "KeyB" && race.pitsOpen && !p.pit) {
+  if (k === "pit" && race.pitsOpen && !p.pit) {
     held.clear();
     set({ page: "Pit strategy" });
     return;
   }
-  if (k === "KeyG") {
+  if (k === "map") {
     c.map = (c.map + 1) % maps.length;
     race.alert("Engine · " + maps[c.map]);
   }
-  if (k === "KeyP" && race.pitsOpen && !p.pit) {
+  if (k === "plan" && race.pitsOpen && !p.pit) {
     race.planned = !race.planned;
     race.alert(
       race.planned ? "Plan saved · Drive into pits manually" : "Plan cleared",
     );
   }
-  if (k === "KeyT" && race.pitsOpen && !p.pit) {
+  if (k === "tire" && race.pitsOpen && !p.pit) {
     p.changeTires = true;
     p.next = (p.next + 1) % tires.length;
     race.alert("Next tire · " + tires[p.next]);
   }
-  if (k === "KeyM") {
+  if (k === "gearbox") {
     c.auto = !c.auto;
     config({ auto: c.auto });
     race.alert(c.auto ? "Automatic" : "Manual");
   }
   if (!c.auto) {
-    if (k.startsWith("Shift") || k === "KeyX") p.shift(1, c);
-    if ((k.startsWith("Control") || k === "KeyZ") && !p.shift(-1, c))
+    if (k === "gearUp") p.shift(1, c);
+    if (k === "gearDown" && !p.shift(-1, c))
       race.alert("Too fast for gear " + (p.gear - 1));
   }
 }
@@ -474,29 +470,73 @@ addEventListener("keydown", (e) => {
     (e.code === "Enter" &&
       get().page === "Menu" &&
       (!(e.target instanceof HTMLButtonElement) || e.target.closest("nav"))) ||
-    // Ctrl is a driving key, so block shortcuts such as Ctrl+S and Ctrl+D.
-    (e.ctrlKey && get().page === "Drive")
+    // Ctrl is a driving key by default, so block shortcuts such as Ctrl+S and Ctrl+D.
+    (get().page === "Drive" &&
+      (e.ctrlKey || actionsFor(plain(e.code)).length > 0))
   )
     e.preventDefault();
-  held.add(e.code);
-  if (!e.repeat) key(e.code);
-  // A swallowed key still has to change gear once.
-  if (!modifier && !down("ShiftLeft", "ShiftRight") && e.shiftKey) key("Shift");
-  if (!modifier && !down("ControlLeft", "ControlRight") && e.ctrlKey)
-    key("Control");
-  modifier = e.shiftKey || e.ctrlKey;
+  const code = plain(e.code);
+  held.add(code);
+  if (!e.repeat) key(code);
+  modifiers(e, code);
 });
+// Some systems and input methods swallow a Shift, Ctrl or Alt press. The other key
+// events still report its state.
+function modifiers(e: KeyboardEvent, own = "") {
+  for (const [code, on] of [
+    ["Shift", e.shiftKey],
+    ["Control", e.ctrlKey],
+    ["Alt", e.altKey],
+  ] as const) {
+    if (code === own) continue;
+    if (on && !held.has(code)) {
+      held.add(code);
+      key(code);
+    } else if (!on) held.delete(code);
+  }
+}
 addEventListener("keyup", (e) => {
-  held.delete(e.code);
-  modifier = e.shiftKey || e.ctrlKey;
-  // Releasing two Shift keys together can report only one of them.
-  if (!e.shiftKey) ["ShiftLeft", "ShiftRight"].forEach((k) => held.delete(k));
-  if (!e.ctrlKey)
-    ["ControlLeft", "ControlRight"].forEach((k) => held.delete(k));
+  // The other Shift, Ctrl or Alt may still be down, so their state decides.
+  const code = plain(e.code);
+  if (!["Shift", "Control", "Alt"].includes(code)) held.delete(code);
+  modifiers(e);
 });
+// Mouse buttons and the wheel drive too. Buttons on the screen keep their clicks.
+const mouse = (e: MouseEvent) =>
+  get().page === "Drive" &&
+  !(e.target instanceof Element && e.target.closest("button, dialog"));
+addEventListener("mousedown", (e) => {
+  const code = "Mouse" + e.button;
+  if (!mouse(e) || !actionsFor(code).length) return;
+  e.preventDefault();
+  held.add(code);
+  key(code);
+});
+addEventListener("mouseup", (e) => {
+  // The side buttons would leave the page.
+  if (held.delete("Mouse" + e.button)) e.preventDefault();
+});
+addEventListener("contextmenu", (e) => {
+  if (get().page === "Drive") e.preventDefault();
+});
+let wheelAt = 0;
+addEventListener(
+  "wheel",
+  (e) => {
+    const code = e.deltaY < 0 ? "WheelUp" : "WheelDown";
+    if (!mouse(e) || !e.deltaY || !actionsFor(code).length) return;
+    e.preventDefault();
+    // One notch or swipe sends many events. Count it once and hold it briefly.
+    if (e.timeStamp - wheelAt < 120) return;
+    wheelAt = e.timeStamp;
+    held.add(code);
+    key(code);
+    setTimeout(() => held.delete(code), 150);
+  },
+  { passive: false },
+);
 addEventListener("blur", () => {
   held.clear();
-  modifier = false;
   if (get().page === "Drive" && !race?.preview) pause();
 });
 addEventListener("pointerdown", (e) => {
@@ -578,15 +618,15 @@ function tick(now: number) {
   }
   if (pad) {
     for (const [j, k] of [
-      [3, "KeyC"],
-      [8, "KeyP"],
-      [1, "KeyR"],
-      [9, "Escape"],
-      [4, "ControlLeft"],
-      [5, "ShiftLeft"],
+      [3, "camera"],
+      [8, "plan"],
+      [1, "repair"],
+      [9, "pause"],
+      [4, "gearDown"],
+      [5, "gearUp"],
     ] as const) {
       const pressed = !!pad.buttons[j]?.pressed;
-      if (pressed && !buttons[j]) key(k);
+      if (pressed && !buttons[j]) act(k);
       buttons[j] = pressed;
     }
   }

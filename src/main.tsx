@@ -8,6 +8,8 @@ import {
   bodyKits,
 } from "./game/data";
 import { Brand } from "./Brand";
+import { Controls } from "./Controls";
+import { hint, keyName, nitroKeys } from "./bindings";
 import { Entry } from "./Entry";
 import { Strategy } from "./Strategy";
 import {
@@ -359,7 +361,7 @@ function Slider({
           max={max}
           onChange={(e) => config({ [k]: e.target.valueAsNumber })}
         />
-        {c[k]}
+        {+c[k]}
         {k === "fov" ? "°" : "%"}
       </section>
     </div>
@@ -707,7 +709,7 @@ function SettingsPage() {
               <Pick title="Camera" k="cam" items={cameras} />
               <Slider title="Field of view" k="fov" min={50} max={90} />
               <button className="deskAction" onClick={() => fullscreen()}>
-                Toggle fullscreen　 F
+                Toggle fullscreen　 {hint("fullscreen")}
               </button>
             </>
           ) : tab === 1 ? (
@@ -730,31 +732,7 @@ function SettingsPage() {
               <Pick title="Difficulty" k="level" items={difficulty} />
             </>
           ) : (
-            <>
-              <h3>Controls</h3>
-              <div className="keyChart">
-                {[
-                  "W / S|Throttle / brake, reverse",
-                  "A / D|Steer",
-                  "Space|Handbrake",
-                  "Shift / Ctrl|Nitro, or gear up / down in Manual",
-                  "X / Z|Gear up / down in Manual",
-                  "M|Gearbox",
-                  "E|Hold DRS",
-                  "T / P|Tires / reminder",
-                  "R / C|Reset or change burst tire / camera",
-                  "B|Pit strategy",
-                  "G|Engine mode",
-                  "N|Hold nitro",
-                  "F / Esc|Fullscreen / pause",
-                ].map((t) => (
-                  <div key={t}>
-                    <kbd>{t.split("|")[0]}</kbd>
-                    {t.split("|")[1]}
-                  </div>
-                ))}
-              </div>
-            </>
+            <Controls />
           )}
         </div>
       </div>
@@ -991,7 +969,7 @@ const catalogs = [
       nitroNames,
       Zap,
       4,
-      "Hold N to deploy · full service refills tanks",
+      "Hold the nitro key to deploy · full service refills tanks",
     ),
     partSpec(
       "boostType",
@@ -1684,7 +1662,8 @@ function HUD() {
           disabled={!!p.pit}
           onClick={() => set({ page: "Pit strategy" })}
         >
-          <Wrench /> {p.pit ? "Pit lane" : "Pit strategy"} <kbd>B</kbd>
+          <Wrench /> {p.pit ? "Pit lane" : "Pit strategy"}{" "}
+          <kbd>{hint("pit")}</kbd>
         </button>
       )}
       {time > 0 && (
@@ -1699,8 +1678,12 @@ function HUD() {
       )}
       <div className="gauge">
         <small className={p.available ? "green" : ""}>
-          {p.drs ? "DRS ACTIVE" : p.available ? "DRS · E" : "DRS OFF"}　{" "}
-          {Math.round(p.rpm)} RPM
+          {p.drs
+            ? "DRS ACTIVE"
+            : p.available
+              ? "DRS · " + hint("drs")
+              : "DRS OFF"}
+          {"\u3000"} {Math.round(p.rpm)} RPM
         </small>
         <progress max={15300} value={p.rpm} />
         <h2>
@@ -1714,19 +1697,19 @@ function HUD() {
               {p.repairing
                 ? `New tires in ${Math.ceil(p.repairing)} s`
                 : r.pitsOpen
-                  ? p.punctureWarning
-                  : p.punctureLabel + " · press R"}
+                  ? p.punctureLabel + " · pit or " + hint("repair")
+                  : p.punctureLabel + " · press " + hint("repair")}
             </strong>
           ) : (
             tires[p.compound] + " " + Math.round(100 - 100 * p.wear) + "%"
           )}
-          　
+          {"\u3000"}
           <Fuel />
           {Math.max(0, Math.round(p.fuel))}%　DMG {Math.round(p.damage * 100)}%
         </section>
         {c.nitro > 0 && (
           <div className="nitrous">
-            <b>{c.auto ? "SHIFT" : "N"} · N₂O</b>
+            <b>{keyName(nitroKeys(c.auto)[0] ?? "–").toUpperCase()} · N₂O</b>
             <span>
               <i
                 style={{

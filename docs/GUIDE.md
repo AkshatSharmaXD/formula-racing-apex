@@ -61,6 +61,8 @@ Choose from ten cars. **Garage → Livery** lets you enter a driver name and rac
 
 ## Controls
 
+These are the default controls. To change them, open **Settings → Controls**, click a box, then press a key, a mouse button or turn the wheel. Each action takes up to three inputs. Esc cancels, Delete clears a box and **Reset to defaults** restores the table below. An input moves to its new action, except that nitro and the gears may share one. Left and right Shift, Ctrl or Alt count as the same key. Esc always pauses. Your profile saves the controls.
+
 | Input                        | Action                                                                                                                                                                                                                              |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | W / up arrow                 | Throttle                                                                                                                                                                                                                            |

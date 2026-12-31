@@ -16,6 +16,7 @@
     "test:pit": "node pit-test.mjs",
     "test:garage": "node garage-test.mjs",
     "test:display": "node display-test.mjs",
+    "test:controls": "node controls-test.mjs",
     "test:security": "node security-test.mjs",
     "test:multi": "node multi-test.mjs",
     "test:balance": "node balance.mjs",

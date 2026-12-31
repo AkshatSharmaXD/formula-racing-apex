@@ -59,7 +59,9 @@ export class Driver {
       : ["FL", "RL", "FR", "RR"][this.flat] + " puncture";
   }
   get punctureWarning() {
-    return this.punctureLabel ? this.punctureLabel + " · pit or R" : "";
+    return this.punctureLabel
+      ? this.punctureLabel + " · pit or change it here"
+      : "";
   }
   replaceTires() {
     this.punctures.fill(false);

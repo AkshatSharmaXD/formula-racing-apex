@@ -48,6 +48,8 @@ Open the URL printed by Vite, then create an account or choose **Play as guest**
 
 ### Main controls
 
+Every control can be changed to another key, a mouse button or the wheel in **Settings → Controls**.
+
 | Key               | Action                                       |
 | ----------------- | -------------------------------------------- |
 | W A S D or arrows | Drive. Hold S after stopping to reverse      |

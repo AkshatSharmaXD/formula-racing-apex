@@ -208,6 +208,8 @@ export const defaults = {
   scale: 100,
   sensitivity: 100,
   fov: 65,
+  // Inputs the player changed, by action. Empty means the default controls.
+  keys: {} as Record<string, string[]>,
 };
 export type Config = typeof defaults;
 export const builds = ["Male", "Female"];
