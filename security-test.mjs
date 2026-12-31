@@ -142,6 +142,19 @@ const checks = {
     await call("create", a);
     assert.equal((await call("progress", b, { laps: 2 })).xp, 50);
   },
+  async "a second device can sign in and out during a race"() {
+    const credentials = { name: "TwoDevices", password: "local-test-only" };
+    const a = (await call("register", "", credentials)).token;
+    const { code } = await call("create", a);
+    const b = (await call("login", "", credentials)).token;
+    await call("logout", b);
+    assert.equal((await call("room", a, { room: code })).code, code);
+    await call("logout", a);
+    assert.match(
+      (await call("join", await guest(), { code })).error,
+      /not found/,
+    );
+  },
   async "locked liveries and team names stay locked in a party"() {
     const token = await guest();
     const look = {

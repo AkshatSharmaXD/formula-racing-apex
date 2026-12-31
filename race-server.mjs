@@ -322,8 +322,9 @@ export function gameService(path = ".apex-data", proxied = false) {
     validate(user, "Session expired. Log in again.");
     user.last = Date.now();
     if (action === "logout") {
-      leave(user);
       sessions.delete(token);
+      // Another device may still be racing with this account.
+      if (![...sessions.values()].includes(user)) leave(user);
       db.prepare("DELETE FROM devices WHERE id=?").run(deviceId(token));
       return {};
     }
