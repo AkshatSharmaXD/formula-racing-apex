@@ -101,6 +101,7 @@ try {
   await press("Back");
   await press("Quit");
   await press("Confirm quit");
+  await press("Log in or create account");
   await press("Create account");
   await page.locator("[name=name]").fill("SessionCheck");
   await page.locator("[name=password]").fill("local-test-value");
@@ -109,7 +110,8 @@ try {
   await press("Hide password");
   await snap("accountNew");
   await press("Create account");
-  await press("Select team");
+  await page.waitForSelector(".designDialog");
+  assert.match(await page.locator(".teamStamp").innerText(), /#24/); // Kept from the guest.
   await press("Quit");
   await press("Confirm quit");
   await page.waitForSelector(".entry .launch");

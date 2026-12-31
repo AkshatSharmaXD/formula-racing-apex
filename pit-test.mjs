@@ -14,7 +14,7 @@ try {
       document.querySelector("canvas").getBoundingClientRect().width /
       document.querySelector("canvas").getBoundingClientRect().height,
   );
-  assert(Math.abs(ratio - 16 / 9) < 0.001);
+  assert(Math.abs(ratio - 960 / 670) < 0.001);
   await page.evaluate(async () => {
     const s = await import("/src/store.ts");
     s.set({ xp: s.get().xp + 150 });
@@ -28,7 +28,7 @@ try {
     await page.evaluate(
       () =>
         document.querySelector(".serviceHud").getBoundingClientRect().height ===
-        540,
+        670,
     ),
   );
 

@@ -22,10 +22,20 @@ try {
   await page.waitForSelector(".gauge", { timeout: 60000 });
   await page.waitForFunction(() => !!document.fullscreenElement);
   console.log("Automatic fullscreen passed");
-  await page.keyboard.press("f");
-  await page.waitForFunction(() => !document.fullscreenElement);
   await page.keyboard.press("Escape");
   await page.waitForSelector(".Pause");
+  assert(await page.evaluate(() => !!document.fullscreenElement));
+  await page.keyboard.press("Escape");
+  await page.waitForSelector(".gauge");
+  await page.keyboard.press("f");
+  await page.waitForFunction(() => !document.fullscreenElement);
+  assert.equal(await page.locator(".Pause").count(), 0);
+  // A browser that leaves fullscreen by itself must also open the menu.
+  await page.keyboard.press("f");
+  await page.waitForFunction(() => !!document.fullscreenElement);
+  await page.evaluate(() => document.exitFullscreen());
+  await page.waitForSelector(".Pause");
+  console.log("Escape opens the menu in fullscreen");
   await page.evaluate(() =>
     [...document.querySelectorAll("button")]
       .find((x) => x.textContent.trim() === "Settings")
@@ -37,6 +47,7 @@ try {
     [900, 450],
     [1920, 992],
     [800, 600],
+    [1720, 720],
     [800, 450],
   ]) {
     await page.setViewportSize({ width, height });
@@ -48,12 +59,11 @@ try {
         return [width, height, x, y];
       }),
     );
-    assert.deepEqual(area[0], area[1]);
-    assert(Math.abs(area[0][0] / area[0][1] - 16 / 9) < 0.001);
+    for (const box of area) assert.deepEqual(box, [width, height, 0, 0]);
     console.log(width, height, area[0]);
   }
   assert.deepEqual(errors, []);
-  console.log("High graphics, fullscreen and 16:9 checks passed");
+  console.log("High graphics, fullscreen and full-window checks passed");
 } finally {
   await browser.close();
   server.httpServer.close();

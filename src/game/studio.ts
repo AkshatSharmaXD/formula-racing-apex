@@ -4,7 +4,16 @@ import type { Config } from "./data";
 import * as T from "three";
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import { vehicle } from "./car";
-import { dispose, scene, box, mat, mesh, renderer } from "./render";
+import {
+  aspect,
+  dispose,
+  scene,
+  box,
+  mat,
+  mesh,
+  renderer,
+  widen,
+} from "./render";
 export class Studio {
   s = scene();
   camera = new T.PerspectiveCamera(29, 1, 0.05, 80);
@@ -22,7 +31,7 @@ export class Studio {
     const s = this.s;
     s.background = new T.Color(0x040811);
     const wall = mat(0x02050d, 0.02, 0.93);
-    for (let i = -12; i <= 12; i++) {
+    for (let i = -18; i <= 18; i++) {
       box(s, wall, i * 1.22, 2, -5, 1.205, 5, 0.09);
       box(s, mat(0x141821), i * 1.22, 0.28, -4.86, 1.21, 0.53, 0.22);
       for (let j = 0; j < 2; j++)
@@ -229,10 +238,11 @@ export class Studio {
       blend * Math.atan2(Math.sin(delta), Math.cos(delta));
     this.s.getObjectByName("shade")!.rotation.z = this.model!.root.rotation.y;
     const cam = this.camera,
-      a = 1600 / 900;
+      width = 900 * aspect();
     const from = cam.position.clone(),
       orientation = cam.quaternion.clone();
-    cam.aspect = a;
+    cam.aspect = aspect();
+    cam.fov = widen(29);
     cam.position.set(0, 2.17, 9.92);
     if (view === 3) {
       const target = new T.Vector3(0, 0.27, 2).applyQuaternion(
@@ -278,9 +288,7 @@ export class Studio {
           new T.Vector3(
             0,
             view === 1 ? 0.48 : 2.05,
-            teamCamera === 2
-              ? 2.39
-              : Math.max(view === 1 ? 2.61 : 2.4, 4.3 / a),
+            teamCamera === 2 ? 2.39 : view === 1 ? 2.61 : 2.42,
           ),
         );
       cam.lookAt(target);
@@ -298,7 +306,14 @@ export class Studio {
         this.offset) *
       blend;
     this.first = false;
-    cam.setViewOffset(1600, 900, -1600 * this.offset, 900 * 0.031, 1600, 900);
+    cam.setViewOffset(
+      width,
+      900,
+      -width * this.offset,
+      900 * 0.031,
+      width,
+      900,
+    );
     this.model!.engineBay.visible = this.model!.cover.rotation.x > 0.025;
     this.model!.spinGears?.(time * 1.6);
     renderer.render(this.s, cam);

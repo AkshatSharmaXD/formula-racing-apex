@@ -1,7 +1,7 @@
 import * as T from "three";
 import type { Route } from "./path";
 import { track } from "./track";
-import { renderer, dispose } from "./render";
+import { aspect, renderer, dispose } from "./render";
 
 // Use the same meshes as a race, framed to the visible portion of the records screen.
 export function overview(route: Route) {
@@ -53,6 +53,13 @@ export function overview(route: Route) {
     cam.right = cam.left + w;
     cam.top = mid.y + h * 0.526;
     cam.bottom = cam.top - h;
+    // Extend the 16:9 frame evenly to the edges of the screen.
+    const wide = Math.max(0, h * aspect() - w) / 2,
+      tall = Math.max(0, w / aspect() - h) / 2;
+    cam.left -= wide;
+    cam.right += wide;
+    cam.top += tall;
+    cam.bottom -= tall;
     cam.updateProjectionMatrix();
     renderer.render(s, cam);
   }

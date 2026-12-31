@@ -96,7 +96,10 @@ function Welcome() {
           >
             Play as guest
           </button>
-          <p>Guest progress resets on reload or sign out.</p>
+          <p>
+            Guest progress stays on this device and is deleted after 3 days
+            without playing.
+          </p>
         </>
       ) : (
         <form
@@ -314,7 +317,7 @@ function Hub() {
             {saveError
               ? "Save failed. Retry before leaving."
               : guest
-                ? "Guest progress will reset when you return to sign-in."
+                ? "Guest progress is kept for 3 days. Create an account to keep it for good."
                 : "Save and return to the title screen? You’ll stay signed in."}
           </p>
           <button
@@ -322,12 +325,9 @@ function Hub() {
             disabled={leaving}
             onClick={async () => {
               leave(true);
-              if (guest) await signOut();
-              else {
-                await flush();
-                if (!get().saveError) set({ page: "Title" });
-              }
-              if (["Welcome", "Title"].includes(get().page)) {
+              await flush();
+              if (!get().saveError) set({ page: "Title" });
+              if (get().page === "Title") {
                 if (document.fullscreenElement)
                   void document.exitFullscreen().catch(() => {});
               } else leave(false);
@@ -904,10 +904,20 @@ function EntryPage() {
           Continue · {get().account}
           <ChevronRight />
         </button>
-        <button className="lineAction" onClick={() => void signOut()}>
-          <LogOut />
-          Log out
-        </button>
+        {get().guest ? (
+          <button
+            className="lineAction"
+            onClick={() => set({ page: "Welcome" })}
+          >
+            <LogOut />
+            Log in or create account
+          </button>
+        ) : (
+          <button className="lineAction" onClick={() => void signOut()}>
+            <LogOut />
+            Log out
+          </button>
+        )}
       </main>
     );
   return page === "Welcome" ? (

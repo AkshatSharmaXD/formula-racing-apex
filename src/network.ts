@@ -1,5 +1,4 @@
 import type { Driver } from "./game/physics";
-let token = "";
 export type Room = {
   code: string;
   custom: boolean;
@@ -39,14 +38,11 @@ export async function request<T = Room>(
     headers: {
       "Content-Type": "application/json",
       "X-Apex-Client": "game",
-      ...(token ? { Authorization: "Bearer " + token } : {}),
     },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(12000),
   });
   const data = await res.json();
   if (!res.ok) throw new (res.status === 400 ? Rejected : Error)(data.error);
-  if (["logout", "login", "register", "restore"].includes(action)) token = "";
-  if (data.token) token = data.token;
   return data;
 }

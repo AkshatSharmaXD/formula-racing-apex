@@ -33,24 +33,26 @@ export function flush() {
 export async function signIn(action: string, name: string, password: string) {
   const result = await request<{
     name: string;
+    guest: boolean;
     profile: Record<string, unknown>;
   }>(action, { name, password });
   if (!result.name) return set({ page: "Welcome" });
-  logged = action !== "guest";
+  logged = true;
   data = result.profile;
   Object.assign(stats, emptyStats(), read("stats", {}));
   Object.assign(career, season(), read("season", {}));
   career.config = { ...defaults, ...career.config };
   const c = {
     ...defaults,
-    driver: logged ? result.name : "",
+    driver: result.guest ? "" : result.name,
     ...read("config", {}),
   };
+  if (action === "register") c.driver ||= result.name;
   applyUnlocks(c, read("xp", 0));
   set({
     account: result.name,
-    guest: !logged,
-    driverSetup: logged && !c.suit,
+    guest: result.guest,
+    driverSetup: !result.guest && !c.suit,
     c,
     teamOrigin: "Welcome",
     returnTo: "Menu",
@@ -67,10 +69,8 @@ export async function signOut() {
   try {
     await request("logout");
   } catch {
-    if (logged) {
-      set({ saveError: true });
-      return;
-    }
+    set({ saveError: true });
+    return;
   }
   data = {};
   logged = false;

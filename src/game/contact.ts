@@ -16,6 +16,8 @@ export function contacts(field: Driver[], route: Route) {
           b.finish ||
           a.service ||
           b.service ||
+          a.repairing ||
+          b.repairing ||
           !!a.pit !== !!b.pit
         )
           continue;
@@ -95,8 +97,16 @@ export function contacts(field: Driver[], route: Route) {
         const side = Math.sign(Math.abs(dx) > 0.01 ? -dx : -nx) || 1;
         a.hit(closing, side, gap > 0, mu);
         b.hit(closing, -side, gap < 0, mu);
-        a.speed = clamp(a.speed + (impulse * nz) / ma, 0, 100);
-        b.speed = clamp(b.speed - (impulse * nz) / mb, 0, 100);
+        a.speed = clamp(
+          a.speed + (impulse * nz) / ma,
+          Math.min(0, a.speed),
+          100,
+        );
+        b.speed = clamp(
+          b.speed - (impulse * nz) / mb,
+          Math.min(0, b.speed),
+          100,
+        );
         a.side += (impulse * nx) / ma;
         b.side -= (impulse * nx) / mb;
       }

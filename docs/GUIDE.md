@@ -2,7 +2,7 @@
 
 ## Profiles and teams
 
-Guest progress resets on reload or sign out. Account profiles live in the local server’s .apex-data/accounts.sqlite database. On this device, a registered account stays signed in after refresh, Quit and server restarts. Log out from the profile icon or the title screen. The game uses an HttpOnly session cookie renewed for one year on restore. Clearing cookies ends automatic sign-in. The server stores a salted password hash and a session token digest. The server saves setup, records, statistics, XP and completed championship rounds. Reloading ends an active drive. Earlier browser-only saves remain on the device and are separate from account profiles.
+Guest progress is saved on the server and tied to a cookie in this browser. It is deleted after three days without playing. A guest who creates an account keeps all progress, and accounts are never deleted for inactivity. Logging in to an existing account does not merge guest progress into it. Account profiles live in the local server’s .apex-data/accounts.sqlite database. On this device, a registered account stays signed in after refresh, Quit and server restarts. Log out from the profile icon or the title screen. The game uses an HttpOnly session cookie renewed for one year on restore. Clearing cookies ends automatic sign-in. The server stores a salted password hash and a session token digest. The server saves setup, records, statistics, XP and completed championship rounds. Reloading ends an active drive. Earlier browser-only saves remain on the device and are separate from account profiles.
 
 Use the arrows next to **My team** to switch immediately. Factory teams use their own paint when switching. With a custom team the arrows switch chassis and keep your team name and colors. Open **My team** to preview all ten cars. Use the four camera icons for the full car, front wing, open engine bay or helmet. Selecting another team keeps the inspection angle so you can compare parts. The halo is hidden during helmet inspection. The back arrow and Esc discard the preview and return to the previous screen. On first selection guests return to sign-in and account holders go to Modes. Open **Garage** at level 2 to tune the current car.
 
@@ -31,7 +31,7 @@ Brake pressure builds and releases over time. The model estimates load transfer 
 
 On a dry Apex International lap, expect around 7 laps on Soft, 11 on Medium or 18 on Hard before full wear. Skidding increases wear by 45%.
 
-The game estimates lost impact energy from normal closing speed, effective mass and restitution. It uses that energy to dent the struck corner and check for a puncture. Worn tires are easier to puncture. A flat reduces grip, pulls to one side and can cause floor contact. Sparks can also appear on impacts or when the car bottoms out on kerbs. Use **B** to select tires and bodywork repairs separately. Enter the pits manually. These are simplified game models with tuned coefficients.
+The game estimates lost impact energy from normal closing speed, effective mass and restitution. It uses that energy to dent the struck corner and check for a puncture. Worn tires are easier to puncture. A flat reduces grip, pulls to one side and can cause floor contact. It limits the car to about 107 km/h. Drive to the pits for a 5.2-second change, or press **R** for a 15-second change beside the track, also on the final lap and in multiplayer. Sparks can also appear on impacts or when the car bottoms out on kerbs. Use **B** to select tires and bodywork repairs separately. Enter the pits manually. These are simplified game models with tuned coefficients.
 
 ### Multiplayer
 
@@ -41,7 +41,7 @@ The server runs the physics. Every multiplayer car has the same performance, whi
 
 ### Display
 
-The game fits a 16:9 frame inside the browser or fullscreen area, with black bars on other aspect ratios. High graphics is the default. High uses a 2048 × 2048 shadow map and supports up to 1.75× pixel density before the resolution slider. Adaptive resolution can temporarily reduce render resolution under load. Select Settings → Display → Fullscreen → Manual to disable automatic fullscreen requests on race or preview start. Press F or use the header button to toggle fullscreen. Browsers can block automatic requests. Esc can exit fullscreen before it reaches the game.
+The game fills the browser window or screen at any aspect ratio. Text and panels keep their 16:9 proportions. The pit strategy and circuit screens keep their content in a centred frame. High graphics is the default. High uses a 2048 × 2048 shadow map and supports up to 1.75× pixel density before the resolution slider. Adaptive resolution can temporarily reduce render resolution under load. Select Settings → Display → Fullscreen → Manual to disable automatic fullscreen requests on race or preview start. Press F or use the header button to toggle fullscreen. Browsers can block automatic requests. Esc can exit fullscreen before it reaches the game.
 
 ## Customize your car
 
@@ -61,24 +61,24 @@ Choose from ten cars. **Garage → Livery** lets you enter a driver name and rac
 
 ## Controls
 
-| Input                        | Action                                                                                         |
-| ---------------------------- | ---------------------------------------------------------------------------------------------- |
-| W / up arrow                 | Throttle                                                                                       |
-| S / down arrow               | Brake                                                                                          |
-| A / D or left / right arrows | Steer                                                                                          |
-| Space                        | Handbrake. Hard cornering with the handbrake can cause a spin                                  |
-| M                            | Toggle manual or automatic                                                                     |
-| Shift / Ctrl                 | Shift up / down in manual                                                                      |
-| E                            | Hold to reduce drag when DRS is available on dry straights above 108 km/h                      |
-| F                            | Toggle fullscreen                                                                              |
-| N                            | Hold while accelerating above 18 km/h to use nitro. Watch the color-coded charge bar           |
-| G                            | Cycle Economy, Standard and Attack power modes for the current session                         |
-| B                            | Pause to plan the next stop, change the target fuel level, choose tires and select maintenance |
-| T                            | Cycle the compound for the next stop                                                           |
-| P                            | Toggle the service reminder. You steer and brake yourself                                      |
-| C                            | Cycle Chase, Cockpit, Front, Broadcast, Trackside, T-cam, High chase and Helicopter views      |
-| R                            | Recenter on the current stretch of road. Invalidates the lap and adds three seconds in races   |
-| Esc                          | Pause or resume, including restart and exit options                                            |
+| Input                        | Action                                                                                                                                                                                                                              |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| W / up arrow                 | Throttle                                                                                                                                                                                                                            |
+| S / down arrow               | Brake. Keep holding after the car stops to reverse at up to 29 km/h                                                                                                                                                                 |
+| A / D or left / right arrows | Steer                                                                                                                                                                                                                               |
+| Space                        | Handbrake. Hard cornering with the handbrake can cause a spin                                                                                                                                                                       |
+| M                            | Toggle manual or automatic                                                                                                                                                                                                          |
+| Shift or Ctrl                | In automatic, hold either while accelerating above 18 km/h to use nitro. Watch the color-coded charge bar. In manual, shift up or down                                                                                              |
+| E                            | Hold to reduce drag when DRS is available on dry straights above 108 km/h                                                                                                                                                           |
+| F                            | Toggle fullscreen                                                                                                                                                                                                                   |
+| N                            | Nitro in either gearbox mode                                                                                                                                                                                                        |
+| G                            | Cycle Economy, Standard and Attack power modes for the current session                                                                                                                                                              |
+| B                            | Pause to plan the next stop, change the target fuel level, choose tires and select maintenance                                                                                                                                      |
+| T                            | Cycle the compound for the next stop                                                                                                                                                                                                |
+| P                            | Toggle the service reminder. You steer and brake yourself                                                                                                                                                                           |
+| C                            | Cycle Chase, Cockpit, Front, Broadcast, Trackside, T-cam, High chase and Helicopter views                                                                                                                                           |
+| R                            | With a burst tire, stop beside the track for a 15-second tire change with the same compound. Otherwise recenter on the road, which invalidates the lap and adds three seconds in races. Recentering is not available in multiplayer |
+| Esc                          | Pause or resume, including restart and exit options. In Chrome and Edge the game stays in fullscreen; hold Esc to leave it. Other browsers leave fullscreen, and **Resume** returns to it                                           |
 
 **Statistics** opens a 3D view of the selected circuit. Rotate with the arrows or choose 2D for the pit lane diagram.
 

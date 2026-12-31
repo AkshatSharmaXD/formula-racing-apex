@@ -1,6 +1,6 @@
 import { contacts } from "./contact.ts";
 import { beginService, tickService, burn, progress } from "./strategy.ts";
-import { Driver, wrap, type Control } from "./physics.ts";
+import { Driver, roadside, wrap, type Control } from "./physics.ts";
 import { Route } from "./path.ts";
 import { pilot } from "./ai.ts";
 import { cars, type Config } from "./data.ts";
@@ -187,6 +187,21 @@ export class Race {
         if (player && !v.service) this.alert("Service complete");
         continue;
       }
+      if (player && input.repair && v.flat >= 0 && !v.pit && !v.repairing) {
+        // Stop on the verge. Other cars pass through until the car moves again.
+        const verge = v.x < 0 ? -6 : 6;
+        v.reset();
+        v.x = verge;
+        v.repairing = roadside;
+      }
+      if (v.repairing) {
+        v.repairing = Math.max(0, v.repairing - dt);
+        if (!v.repairing) {
+          v.replaceTires();
+          this.alert("New tires fitted");
+        }
+        continue;
+      }
       const d = v.d - v.lap * L;
       const z = d > L / 2 ? d - L : d;
       if (player) {
@@ -194,7 +209,7 @@ export class Race {
         if (
           this.pitsOpen &&
           !v.pit &&
-          d > 0 &&
+          v.d > 0 &&
           z >= -91 &&
           z < -87 &&
           v.x > 11

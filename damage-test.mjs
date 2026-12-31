@@ -128,3 +128,48 @@ for (const [compound, minLaps] of [
   );
 }
 assert.equal(hit(15).flat, -1);
+
+// Burst tires can be changed beside the track, at a higher cost than in the pits.
+{
+  const { Race } = await import("./src/game/race.ts");
+  const idle = { throttle: 0, brake: 0, steer: 0, slide: false, boost: false };
+  const r = new Race(defaults, 3),
+    p = r.p;
+  const run = (seconds, input) => {
+    for (let i = 0; i < seconds * 120; i++)
+      r.step(1 / 120, { ...idle, ...input });
+  };
+  run(4, { throttle: 1 });
+  run(0.1, { repair: true });
+  assert.equal(p.repairing, 0); // Healthy tires need no change.
+  p.wear = 0.9;
+  p.punctures[2] = true;
+  const compound = p.compound;
+  run(0.1, { repair: true });
+  const d = p.d;
+  run(14.8, { throttle: 1 });
+  assert.equal(p.d, d);
+  assert.equal(p.flat, 2);
+  run(1, { throttle: 1 });
+  assert.equal(p.flat, -1);
+  assert.equal(p.compound, compound);
+  assert(p.speed > 5 && p.wear < 0.01);
+  // Holding the brake stops the car, then reverses it. Throttle drives off again.
+  run(3, { brake: 1 });
+  assert(p.speed >= -8 && p.speed < -5);
+  const back = p.d;
+  run(1, { brake: 1 });
+  assert(p.d < back - 5);
+  run(1, {});
+  assert(p.speed > -5 && p.speed <= 0);
+  run(2, { throttle: 1 });
+  assert(p.speed > 5);
+  // A tap on the brake at a standstill does not reverse.
+  p.reset();
+  run(0.2, { brake: 1 });
+  assert.equal(p.speed, 0);
+  // Reversing cannot pass the barrier or finish a lap.
+  run(60, { brake: 1, steer: 1 });
+  assert(Math.abs(p.x) <= 10.9 && p.lap === 0);
+  console.log("Roadside tire change and reverse passed");
+}

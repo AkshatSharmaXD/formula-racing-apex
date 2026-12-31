@@ -1,3 +1,6 @@
+#root:has(.strategy) {
+  background: #171a1e;
+}
 .strategy {
   position: absolute;
   inset: 0;
@@ -6,17 +9,17 @@
   pointer-events: auto;
   color: #f8f9fa;
   font-variant-numeric: tabular-nums;
-  font-size: 1.9cqh;
+  font-size: calc(1.9 * var(--h));
   --accent: #ffda32;
   --muted: #b1b8c1;
   --line: #ffffff24;
-  --cond: italic 700 2.55cqh "Barlow Condensed", sans-serif;
+  --cond: italic 700 calc(2.55 * var(--h)) "Barlow Condensed", sans-serif;
   animation: pitIn 0.24s ease-out;
 }
 @keyframes pitIn {
   from {
     opacity: 0;
-    transform: translateY(1cqh);
+    transform: translateY(calc(1 * var(--h)));
   }
 }
 .strategy > *,
@@ -34,8 +37,10 @@
   inset: 12% 52% 15% 0;
   border-right: 1px solid var(--line);
   background:
-    linear-gradient(#ffffff08 1px, transparent 1px) 50% 50%/3cqw 3cqw,
-    linear-gradient(90deg, #ffffff08 1px, transparent 1px) 50% 50%/3cqw 3cqw,
+    linear-gradient(#ffffff08 1px, transparent 1px) 50% 50% / calc(3 * var(--w))
+      calc(3 * var(--w)),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px) 50% 50% /
+      calc(3 * var(--w)) calc(3 * var(--w)),
     radial-gradient(ellipse at center, #bdd4e209, transparent 74%);
 }
 .engineerHead,
@@ -71,9 +76,12 @@
   inset: 0 0 auto;
   height: 12%;
   padding: 0 3.8%;
-  gap: 2.3cqw;
+  gap: calc(2.3 * var(--w));
   background: #0f1114;
   border-bottom: 1px solid var(--line);
+  /* Carry the bar to both screen edges. */
+  box-shadow: 0 0 0 100vmax #0f1114;
+  clip-path: inset(0 -100vmax);
 }
 .engineerHead h1,
 .carLabel,
@@ -88,23 +96,23 @@
   margin: 0;
 }
 .engineerHead h1 {
-  font-size: 5cqh;
+  font-size: calc(5 * var(--h));
   letter-spacing: -0.01em;
   display: flex;
   align-items: center;
-  gap: 0.9cqw;
+  gap: calc(0.9 * var(--w));
 }
 .engineerHead h1:before {
   content: "";
-  width: 0.45cqw;
-  height: 4.3cqh;
+  width: calc(0.45 * var(--w));
+  height: calc(4.3 * var(--h));
   transform: skew(-16deg);
   background: var(--accent);
-  box-shadow: -0.65cqw 0 var(--accent);
+  box-shadow: calc(-0.65 * var(--w)) 0 var(--accent);
 }
 .engineerHead button {
   color: var(--muted);
-  margin-right: 1cqw;
+  margin-right: calc(1 * var(--w));
 }
 .engineerHead span {
   margin-left: auto;
@@ -113,7 +121,7 @@
 .engineerHead b {
   gap: 0.65em;
   border-left: 1px solid var(--line);
-  padding-left: 2cqw;
+  padding-left: calc(2 * var(--w));
 }
 .engineerHead b svg {
   color: var(--accent);
@@ -122,7 +130,7 @@
   top: 16%;
   left: 3.8%;
   width: 40.5%;
-  font-size: 3.2cqh;
+  font-size: calc(3.2 * var(--h));
   gap: 0.65em;
 }
 .carLabel em {
@@ -130,10 +138,10 @@
 }
 .carLabel span {
   margin-left: auto;
-  font-size: 2.1cqh;
+  font-size: calc(2.1 * var(--h));
 }
 .reading {
-  font-size: 2.05cqh;
+  font-size: calc(2.05 * var(--h));
   color: var(--muted);
   width: 9%;
   line-height: 1;
@@ -141,7 +149,7 @@
 .reading strong,
 .serviceTotal strong {
   display: block;
-  font: italic 700 4.1cqh "Barlow Condensed";
+  font: italic 700 calc(4.1 * var(--h)) "Barlow Condensed";
   letter-spacing: 0;
 }
 .reading em {
@@ -170,11 +178,11 @@
   bottom: 19.2%;
   gap: 1.3em;
   color: #d6dae0;
-  font-size: 1.86cqh;
+  font-size: calc(1.86 * var(--h));
 }
 .instructions b {
   color: var(--accent);
-  font-size: 2.3cqh;
+  font-size: calc(2.3 * var(--h));
 }
 .compoundHead,
 .sets,
@@ -189,22 +197,22 @@
   justify-content: space-between;
 }
 .compoundHead button {
-  font: 600 1.8cqh "Inter Variable";
+  font: 600 calc(1.8 * var(--h)) "Inter Variable";
   color: var(--muted);
 }
 .compoundHead i {
   background: #535861;
-  width: 3.6cqh;
-  height: 2cqh;
-  border-radius: 2cqh;
-  padding: 0.3cqh;
+  width: calc(3.6 * var(--h));
+  height: calc(2 * var(--h));
+  border-radius: calc(2 * var(--h));
+  padding: calc(0.3 * var(--h));
 }
 .compoundHead i:after {
   content: "";
   display: block;
   background: #171a1e;
-  width: 1.4cqh;
-  height: 1.4cqh;
+  width: calc(1.4 * var(--h));
+  height: calc(1.4 * var(--h));
   border-radius: 50%;
   transition: transform 0.16s;
 }
@@ -212,7 +220,7 @@
   background: var(--accent);
 }
 .compoundHead [aria-checked="true"] i:after {
-  transform: translateX(1.6cqh);
+  transform: translateX(calc(1.6 * var(--h)));
 }
 .sets {
   top: 21%;
@@ -223,11 +231,11 @@
 .sets button {
   position: relative;
   align-items: end;
-  padding-bottom: 0.7cqh;
+  padding-bottom: calc(0.7 * var(--h));
   font: var(--cond);
-  font-size: 2.1cqh;
+  font-size: calc(2.1 * var(--h));
   text-transform: uppercase;
-  border-bottom: 0.4cqh solid #ffffff24;
+  border-bottom: calc(0.4 * var(--h)) solid #ffffff24;
   gap: 0.4em;
 }
 .sets button:hover,
@@ -256,13 +264,13 @@
 .tireData {
   top: 41.1%;
   color: #c6cbd0;
-  font-size: 1.86cqh;
+  font-size: calc(1.86 * var(--h));
 }
 .metrics {
-  margin-top: 1.45cqh;
+  margin-top: calc(1.45 * var(--h));
   justify-content: space-between;
   color: var(--muted);
-  font-size: 1.75cqh;
+  font-size: calc(1.75 * var(--h));
 }
 .metrics b {
   margin-left: 0.3em;
@@ -270,7 +278,7 @@
 }
 .strategy h4 {
   gap: 0.7em;
-  font-size: 2.35cqh;
+  font-size: calc(2.35 * var(--h));
 }
 .strategy h4 svg {
   height: 1em;
@@ -279,7 +287,7 @@
 }
 .strategy h4 small {
   margin-left: auto;
-  font: 500 1.78cqh "Inter Variable";
+  font: 500 calc(1.78 * var(--h)) "Inter Variable";
   text-transform: none;
   letter-spacing: 0;
   color: var(--muted);
@@ -287,29 +295,29 @@
 .fuelSet,
 .repairSet {
   border-top: 1px solid var(--line);
-  padding-top: 1.9cqh;
+  padding-top: calc(1.9 * var(--h));
   top: 50.2%;
 }
 .fuelSet > div,
 .repairSet > div {
-  margin-top: 1.4cqh;
-  gap: 0.7cqw;
+  margin-top: calc(1.4 * var(--h));
+  gap: calc(0.7 * var(--w));
 }
 .fuelSet button,
 .repairSet button {
-  height: 4.6cqh;
+  height: calc(4.6 * var(--h));
   background: #282c32;
   font-weight: 650;
 }
 .fuelSet button {
-  width: 2.9cqw;
-  font-size: 2.7cqh;
+  width: calc(2.9 * var(--w));
+  font-size: calc(2.7 * var(--h));
 }
 .fuelSet strong {
-  width: 5.6cqw;
+  width: calc(5.6 * var(--w));
   text-align: right;
   font: var(--cond);
-  font-size: 3.15cqh;
+  font-size: calc(3.15 * var(--h));
 }
 .fuelSet input {
   appearance: none;
@@ -319,15 +327,15 @@
     var(--accent) var(--level),
     #464b54 var(--level)
   );
-  height: 0.55cqh;
+  height: calc(0.55 * var(--h));
   flex: 1;
-  margin: 0 0.3cqw;
+  margin: 0 calc(0.3 * var(--w));
   cursor: pointer;
 }
 .fuelSet input::-webkit-slider-thumb {
   appearance: none;
-  width: 0.6cqw;
-  height: 2.7cqh;
+  width: calc(0.6 * var(--w));
+  height: calc(2.7 * var(--h));
   background: white;
   transform: skew(-9deg);
 }
@@ -337,8 +345,8 @@
 .repairSet button {
   flex: 1;
   border: 1px solid var(--line);
-  height: 5.7cqh;
-  font-size: 1.82cqh;
+  height: calc(5.7 * var(--h));
+  font-size: calc(1.82 * var(--h));
 }
 .repairSet button[aria-pressed="true"] {
   border-color: #fff;
@@ -350,45 +358,45 @@
   height: 15%;
   background: #0e1013;
   border-top: 1px solid var(--line);
-  gap: 1.2cqw;
+  gap: calc(1.2 * var(--w));
   padding: 0 3.8%;
   color: var(--muted);
-  font-size: 1.95cqh;
+  font-size: calc(1.95 * var(--h));
 }
 .serviceTotal > svg {
-  font-size: 3cqh;
+  font-size: calc(3 * var(--h));
   color: var(--accent);
 }
 .serviceTotal > div {
-  width: 8.4cqw;
+  width: calc(8.4 * var(--w));
 }
 .serviceTotal strong {
-  font-size: 3.25cqh;
+  font-size: calc(3.25 * var(--h));
   color: white;
 }
 .serviceTotal > div:first-of-type {
-  width: 10cqw;
+  width: calc(10 * var(--w));
   border-right: 1px solid var(--line);
-  margin-right: 1cqw;
+  margin-right: calc(1 * var(--w));
 }
 .serviceTotal > div:first-of-type strong {
-  font-size: 4.4cqh;
+  font-size: calc(4.4 * var(--h));
   color: var(--accent);
   line-height: 1;
 }
 .serviceTotal .recommend {
   margin-left: auto;
-  width: 13cqw;
+  width: calc(13 * var(--w));
 }
 .serviceTotal .savePlan {
   font: var(--cond);
-  font-size: 2.9cqh;
+  font-size: calc(2.9 * var(--h));
   color: #141514;
   background: var(--accent);
-  width: 22cqw;
-  height: 8cqh;
+  width: calc(22 * var(--w));
+  height: calc(8 * var(--h));
   justify-content: space-between;
-  padding: 0 1.8cqw;
+  padding: 0 calc(1.8 * var(--w));
   text-transform: uppercase;
   clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
 }

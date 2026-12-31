@@ -20,7 +20,6 @@ import {
   keyFor,
   stats,
   complete,
-  signOut,
   career,
   season,
 } from "./store";
@@ -46,8 +45,7 @@ function resize() {
       0.01 *
       adaptive,
   );
-  const width = Math.min(innerWidth, (innerHeight * 16) / 9);
-  renderer.setSize(width, (width * 9) / 16, false);
+  renderer.setSize(innerWidth, innerHeight, false);
   if (view) {
     const shadow = view.world.sun.shadow;
     const size = [512, 1024, 2048][c.quality];
@@ -65,6 +63,11 @@ let stopNet: (() => void) | undefined;
 let syncTime = 0,
   syncGap = 40;
 const down = (a: string, b = "") => Number(held.has(a) || held.has(b));
+// Shift and Ctrl change gears in manual mode, so they fire nitro only in automatic.
+const nitroKeys = () =>
+  down("KeyN") ||
+  (race?.c.auto &&
+    (down("ShiftLeft", "ShiftRight") || down("ControlLeft", "ControlRight")));
 const brakeInput = (pad: Gamepad | null) =>
   Math.max(down("KeyS", "ArrowDown"), pad?.buttons[6]?.value || 0);
 function controls(sensitivity: number, pad: Gamepad | null): Control {
@@ -84,7 +87,8 @@ function controls(sensitivity: number, pad: Gamepad | null): Control {
     ),
     slide: !!down("Space") || !!pad?.buttons[0]?.pressed,
     boost: !!down("KeyE"),
-    nitro: !!down("KeyN") || !!pad?.buttons[2]?.pressed,
+    nitro: !!nitroKeys() || !!pad?.buttons[2]?.pressed,
+    repair: !!down("KeyR") || !!pad?.buttons[1]?.pressed,
   };
 }
 
@@ -210,13 +214,35 @@ function release() {
   adaptive = 1;
   resize();
 }
+let leaving = false,
+  escaped = false;
 export function fullscreen(toggle = true) {
   if (document.fullscreenElement) {
-    if (toggle) void document.exitFullscreen().catch(() => {});
+    if (toggle) {
+      leaving = true;
+      void document.exitFullscreen().catch(() => {});
+    }
   } else if (document.fullscreenEnabled && navigator.userActivation?.isActive) {
     void document.documentElement.requestFullscreen().catch(() => {});
   }
 }
+document.addEventListener("fullscreenchange", () => {
+  if (document.fullscreenElement) {
+    // Chromium then sends Esc to the game, and Ctrl+W cannot close a race.
+    const { keyboard } = navigator as Navigator & {
+      keyboard?: { lock?: (keys: string[]) => Promise<void> };
+    };
+    void keyboard?.lock?.(["Escape", "KeyW", "KeyN", "KeyT"])?.catch(() => {});
+  } else if (!leaving && get().page === "Drive" && !race?.preview) {
+    // Other browsers always leave fullscreen on Esc. Open the menu as well.
+    escaped = true;
+    pause();
+  }
+  leaving = false;
+});
+addEventListener("beforeunload", (e) => {
+  if (race && !race.preview && get().page !== "Results") e.preventDefault();
+});
 export function previewPit() {
   const { c } = get();
   if (c.autoFull) fullscreen(false);
@@ -275,7 +301,12 @@ export function start() {
   r.onBest = (t, rec) => {
     if (!read(key, 0) || t < read(key, 0)) save(key, t);
     if (mode === 2) {
-      save(key + "ghost", rec);
+      // Millimetres are enough for a ghost and keep saves small.
+      const round = (n: number) => Math.round(n * 1000) / 1000;
+      save(
+        key + "ghost",
+        rec.map((sample) => sample.map(round)),
+      );
       save(key + "time", t);
     }
   };
@@ -328,6 +359,8 @@ export function resume() {
   held.clear();
   previous = performance.now();
   set({ page: "Drive" });
+  if (escaped) fullscreen(false);
+  escaped = false;
 }
 export function back() {
   const { page, dialog } = get();
@@ -335,7 +368,7 @@ export function back() {
     return get().teamOrigin === "Welcome" && !get().guest
       ? set({ page: "Hub" })
       : get().teamOrigin === "Welcome"
-        ? void signOut()
+        ? set({ page: "Welcome" })
         : set({ page: get().teamOrigin });
   if (page === "Menu") return set({ page: "Hub" });
   if (
@@ -384,7 +417,7 @@ function key(k: string) {
     race.alert(cameras[c.cam]);
   }
   if (race.online) return;
-  if (k === "KeyR" && !p.pit) {
+  if (k === "KeyR" && !p.pit && p.flat < 0) {
     p.reset();
     race.valid = false;
     p.penalty += 3;
@@ -434,7 +467,9 @@ addEventListener("keydown", (e) => {
     ) ||
     (e.code === "Enter" &&
       get().page === "Menu" &&
-      (!(e.target instanceof HTMLButtonElement) || e.target.closest("nav")))
+      (!(e.target instanceof HTMLButtonElement) || e.target.closest("nav"))) ||
+    // Ctrl is a driving key, so block shortcuts such as Ctrl+S and Ctrl+D.
+    (e.ctrlKey && get().page === "Drive")
   )
     e.preventDefault();
   held.add(e.code);

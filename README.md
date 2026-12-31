@@ -44,19 +44,20 @@ npm install
 npm run dev
 ```
 
-Open the URL printed by Vite, then create an account or choose **Play as guest**. For multiplayer, open a second browser window and join with the party code.
+Open the URL printed by Vite, then create an account or choose **Play as guest**. For multiplayer on one computer, open a private window or a second browser and join with the party code.
 
 ### Main controls
 
-| Key               | Action            |
-| ----------------- | ----------------- |
-| W A S D or arrows | Drive             |
-| Space             | Handbrake         |
-| E / N             | DRS / nitro       |
-| B                 | Pit strategy      |
-| C                 | Change camera     |
-| R                 | Reset to the road |
-| Esc               | Pause             |
+| Key               | Action                                       |
+| ----------------- | -------------------------------------------- |
+| W A S D or arrows | Drive. Hold S after stopping to reverse      |
+| Space             | Handbrake                                    |
+| E                 | DRS                                          |
+| Shift or Ctrl     | Nitro in automatic, gear up / down in manual |
+| B                 | Pit strategy                                 |
+| C                 | Change camera                                |
+| R                 | Reset to the road, or change a burst tire    |
+| Esc               | Pause, also in fullscreen                    |
 
 The [player and technical guide](docs/GUIDE.md) covers all controls, car parts, tires, pit strategy and the physics model.
 

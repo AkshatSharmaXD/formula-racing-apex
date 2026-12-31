@@ -48,6 +48,8 @@ function number(n, max) {
 const shortestLap = circuits.map((_, i) => new Route(i).length / 60);
 // shortcut: one process simulates every room, run several servers beyond this.
 const capacity = 64;
+const guestLife = 3 * 86400000;
+const guestCapacity = 20000;
 // Set proxied only when a trusted HTTPS proxy is the sole way in.
 export function gameService(path = ".apex-data", proxied = false) {
   if (path !== ":memory:") mkdirSync(path, { recursive: true, mode: 0o700 });
@@ -71,12 +73,27 @@ export function gameService(path = ".apex-data", proxied = false) {
     SELECT name, max(0,CAST(coalesce(json_extract(profile,'$.xp'),0) AS INTEGER))
     FROM accounts WHERE name NOT IN (SELECT name FROM progress)`,
   );
+  // A guest is known only by the digest of its session token.
+  db.exec(
+    "CREATE TABLE IF NOT EXISTS guests(id TEXT PRIMARY KEY, name TEXT NOT NULL, xp INTEGER NOT NULL, seen INTEGER NOT NULL, profile TEXT NOT NULL)",
+  );
+  db.exec("PRAGMA secure_delete=ON");
   const xpOf = (user) =>
     user.guest
-      ? user.xp
+      ? db.prepare("SELECT xp FROM guests WHERE id=?").get(user.id).xp
       : db.prepare("SELECT xp FROM progress WHERE name=?").get(user.name).xp;
+  const profileOf = (user) => ({
+    ...JSON.parse(
+      (user.guest
+        ? db.prepare("SELECT profile FROM guests WHERE id=?").get(user.id)
+        : db.prepare("SELECT profile FROM accounts WHERE name=?").get(user.name)
+      ).profile,
+    ),
+    xp: xpOf(user),
+  });
   function credit(user, xp) {
-    if (user.guest) user.xp += xp;
+    if (user.guest)
+      db.prepare("UPDATE guests SET xp=xp+? WHERE id=?").run(xp, user.id);
     else
       db.prepare("UPDATE progress SET xp=xp+? WHERE name=?").run(xp, user.name);
   }
@@ -104,14 +121,41 @@ export function gameService(path = ".apex-data", proxied = false) {
   }
   function find(token) {
     let user = sessions.get(token);
-    if (token && (!user || Date.now() - user.last >= 86400000)) {
+    const now = Date.now();
+    if (token && (!user || now - user.last >= 86400000)) {
+      const id = deviceId(token);
       const row = db
         .prepare("SELECT name FROM devices WHERE id=? AND expires>?")
-        .get(deviceId(token), Date.now());
-      if (row) sessions.set(token, (user = account(row.name)));
+        .get(id, now);
+      const guest = db
+        .prepare("SELECT name FROM guests WHERE id=? AND seen>?")
+        .get(id, now - guestLife);
+      if (row) user = account(row.name);
+      else if (guest)
+        user = { name: guest.name, guest: true, id, last: now, seen: 0 };
+      if (row || guest) sessions.set(token, user);
     }
-    return user && Date.now() - user.last < 86400000 ? user : undefined;
+    if (!user || now - user.last >= 86400000) return;
+    user.last = now;
+    if (user.guest && now - user.seen > 3600000) {
+      user.seen = now;
+      db.prepare("UPDATE guests SET seen=? WHERE id=?").run(now, user.id);
+    }
+    return user;
   }
+  function clean() {
+    const now = Date.now();
+    for (const [token, user] of sessions)
+      if (now - user.last > 86400000) {
+        leave(user);
+        sessions.delete(token);
+      }
+    db.prepare("DELETE FROM guests WHERE seen<=?").run(now - guestLife);
+    db.prepare("DELETE FROM devices WHERE expires<=?").run(now);
+  }
+  clean();
+  const cleaner = setInterval(clean, 3600000);
+  cleaner.unref();
   function leave(user) {
     const room = user.room;
     if (!room) return;
@@ -243,16 +287,33 @@ export function gameService(path = ".apex-data", proxied = false) {
   }
   async function route(action, b, token, ip) {
     if (["login", "register", "guest"].includes(action)) {
-      const now = Date.now();
       limit("sign-in " + ip, 40, 60);
-      for (const [k, u] of sessions)
-        if (now - u.last > 86400000) {
-          leave(u);
-          sessions.delete(k);
-        }
-      let name = "Guest-" + randomBytes(3).toString("hex"),
-        profile = {};
-      if (action !== "guest") {
+      const key = randomBytes(32).toString("hex");
+      let name;
+      if (action === "guest") {
+        // Returning to the title screen resumes the same guest.
+        const visitor = find(token);
+        if (visitor?.guest)
+          return {
+            token,
+            name: visitor.name,
+            guest: true,
+            profile: profileOf(visitor),
+          };
+        limit("guest " + ip, 120, 3600);
+        validate(
+          db.prepare("SELECT count(*) AS n FROM guests").get().n <
+            guestCapacity,
+          "Too many guests. Create an account.",
+        );
+        name = "Guest-" + randomBytes(3).toString("hex");
+        const id = deviceId(key),
+          now = Date.now();
+        db.prepare(
+          "INSERT INTO guests(id,name,xp,seen,profile) VALUES(?,?,0,?,'{}')",
+        ).run(id, name, now);
+        sessions.set(key, { name, guest: true, id, last: now, seen: now });
+      } else {
         validate(
           typeof b.name === "string" && /^[a-zA-Z0-9_-]{3,18}$/.test(b.name),
           "Use 3–18 letters, numbers, _ or -",
@@ -266,7 +327,7 @@ export function gameService(path = ".apex-data", proxied = false) {
         if (action === "register") {
           validate(!/^guest-/i.test(b.name), "Name reserved for guests");
           limit("register " + ip, 10, 3600);
-        }
+        } else limit(`login ${ip} ${b.name.toLowerCase()}`, 20, 900);
         const saved = db
           .prepare("SELECT * FROM accounts WHERE name=?")
           .get(b.name);
@@ -284,59 +345,68 @@ export function gameService(path = ".apex-data", proxied = false) {
               .run(b.name, salt, digest, "{}").changes,
             "Name already taken",
           );
-          db.prepare("INSERT OR IGNORE INTO progress VALUES(?,0)").run(b.name);
           name = b.name;
+          // A guest who registers keeps their progress. Look the guest up only
+          // now: a parallel request may have converted it during hashing.
+          const visitor = find(token);
+          const past = visitor?.guest ? profileOf(visitor) : { xp: 0 };
+          db.prepare("INSERT OR IGNORE INTO progress VALUES(?,?)").run(
+            name,
+            past.xp,
+          );
+          if (visitor?.guest) {
+            db.prepare("UPDATE accounts SET profile=? WHERE name=?").run(
+              JSON.stringify({ ...past, xp: undefined }),
+              name,
+            );
+            leave(visitor);
+            sessions.delete(token);
+            db.prepare("DELETE FROM guests WHERE id=?").run(visitor.id);
+          }
         } else {
           validate(
             saved && timingSafeEqual(saved.hash, digest),
             "Incorrect username or password",
           );
           name = saved.name;
-          profile = JSON.parse(saved.profile);
         }
       }
-      const key = randomBytes(32).toString("hex");
-      const user =
-        action === "guest"
-          ? { name, guest: true, last: Date.now(), xp: 0 }
-          : account(name);
-      sessions.set(key, user);
-      return { token: key, name, profile: { ...profile, xp: xpOf(user) } };
+      if (action !== "guest") sessions.set(key, account(name));
+      const user = sessions.get(key);
+      return { token: key, name, guest: user.guest, profile: profileOf(user) };
     }
     if (action === "restore") {
-      if (!token) return {};
-      const row = db
-        .prepare(
-          "SELECT accounts.name,profile FROM devices JOIN accounts ON accounts.name=devices.name WHERE id=? AND expires>?",
-        )
-        .get(deviceId(token), Date.now());
-      if (!row) return {};
-      const user = account(row.name);
-      sessions.set(token, user);
-      return {
-        name: row.name,
-        profile: { ...JSON.parse(row.profile), xp: xpOf(user) },
-      };
+      const user = find(token);
+      if (!user) return {};
+      return { name: user.name, guest: user.guest, profile: profileOf(user) };
     }
     const user = find(token);
     validate(user, "Session expired. Log in again.");
-    user.last = Date.now();
     if (action === "logout") {
       sessions.delete(token);
       // Another device may still be racing with this account.
       if (![...sessions.values()].includes(user)) leave(user);
       db.prepare("DELETE FROM devices WHERE id=?").run(deviceId(token));
+      db.prepare("DELETE FROM guests WHERE id=?").run(deviceId(token));
       return {};
     }
     if (action === "save") {
       validate(
-        !user.guest && b.profile && typeof b.profile === "object",
-        "Account required",
+        b.profile && typeof b.profile === "object" && !Array.isArray(b.profile),
+        "Invalid save",
       );
-      db.prepare("UPDATE accounts SET profile=? WHERE name=?").run(
-        JSON.stringify({ ...b.profile, xp: undefined }),
-        user.name,
-      );
+      const profile = JSON.stringify({ ...b.profile, xp: undefined });
+      if (user.guest)
+        db.prepare("UPDATE guests SET profile=?, seen=? WHERE id=?").run(
+          profile,
+          Date.now(),
+          user.id,
+        );
+      else
+        db.prepare("UPDATE accounts SET profile=? WHERE name=?").run(
+          profile,
+          user.name,
+        );
       return {};
     }
     // The browser runs solo races, so pay laps no faster than a car can drive them.
@@ -387,6 +457,7 @@ export function gameService(path = ".apex-data", proxied = false) {
       );
       let room;
       if (action === "join") {
+        limit("join " + ip, 100, 60);
         room = rooms.get(b.code);
         validate(
           room?.custom && !room.running,
@@ -496,6 +567,7 @@ export function gameService(path = ".apex-data", proxied = false) {
         boost: !!i.boost,
         slide: !!i.slide,
         nitro: !!i.nitro,
+        repair: !!i.repair,
       };
     }
     return snapshot(room, user);
@@ -532,7 +604,8 @@ export function gameService(path = ".apex-data", proxied = false) {
       const bearer = req.headers.authorization?.slice(7);
       const token = action === "restore" ? cookie : bearer || cookie;
       const user = action === "save" && find(token);
-      const maximum = user && !user.guest ? 8 * 1024 * 1024 : 16 * 1024;
+      const maximum = !user ? 16 * 1024 : (user.guest ? 1 : 8) * 1024 * 1024;
+      if (user) limit("save " + user.name, 120, 60);
       const chunks = [];
       let size = 0;
       for await (const chunk of req) {
@@ -560,21 +633,24 @@ export function gameService(path = ".apex-data", proxied = false) {
         );
       if (
         req.headers["x-apex-client"] === "game" &&
-        ["register", "login"].includes(action)
+        ["register", "login", "guest"].includes(action)
       ) {
-        db.prepare("DELETE FROM devices WHERE expires<=? OR id=?").run(
-          Date.now(),
-          deviceId(cookie || ""),
-        );
-        const previous = sessions.get(cookie);
-        sessions.delete(cookie);
-        if (previous && ![...sessions.values()].includes(previous))
-          leave(previous);
-        db.prepare("INSERT INTO devices VALUES(?,?,?)").run(
-          deviceId(data.token),
-          data.name,
-          Date.now() + lifetime * 1000,
-        );
+        if (cookie !== data.token) {
+          db.prepare("DELETE FROM devices WHERE expires<=? OR id=?").run(
+            Date.now(),
+            deviceId(cookie || ""),
+          );
+          const previous = sessions.get(cookie);
+          sessions.delete(cookie);
+          if (previous && ![...sessions.values()].includes(previous))
+            leave(previous);
+        }
+        if (!data.guest)
+          db.prepare("INSERT INTO devices VALUES(?,?,?)").run(
+            deviceId(data.token),
+            data.name,
+            Date.now() + lifetime * 1000,
+          );
         setCookie(data.token, lifetime);
         delete data.token;
       } else if (action === "restore" && data.name) {
@@ -584,6 +660,8 @@ export function gameService(path = ".apex-data", proxied = false) {
         );
         setCookie(cookie, lifetime);
       } else if (action === "logout" && !bearer) setCookie("", 0);
+      // Scripts must never see the value of the HttpOnly cookie.
+      if (cookie && data.token === cookie) delete data.token;
       res.end(JSON.stringify(data));
     } catch (e) {
       const expected = e instanceof Rejected;
@@ -600,6 +678,7 @@ export function gameService(path = ".apex-data", proxied = false) {
     middleware,
     close() {
       clearInterval(timer);
+      clearInterval(cleaner);
       db.close();
     },
   };

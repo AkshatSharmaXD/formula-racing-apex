@@ -227,7 +227,7 @@ export function sound(c: Config, r: Race | undefined, brake: boolean) {
     smooth(wind.volume, level, 0.022);
     return;
   }
-  const speed = Math.min(1, p.speed / 86),
+  const speed = Math.min(1, Math.abs(p.speed) / 86),
     onboard = c.cam === 1 || c.cam === 5;
   const volume =
     c.engineLevel * 0.01 * (p.pit ? 0.62 : 1) * (onboard ? 0.85 : 1);

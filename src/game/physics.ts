@@ -20,7 +20,10 @@ export type Control = {
   slide: boolean;
   boost: boolean;
   nitro?: boolean;
+  repair?: boolean;
 };
+// Seconds to change a burst tire beside the track. A pit stop takes 5.2.
+export const roadside = 15;
 export class Driver {
   d = 0;
   x = 0;
@@ -32,6 +35,8 @@ export class Driver {
   rpm = 3500;
   gear = 1;
   wear = 0;
+  repairing = 0;
+  held = 0;
   fuel = 100;
   damage = 0;
   dents = [0, 0, 0, 0];
@@ -54,7 +59,7 @@ export class Driver {
       : ["FL", "RL", "FR", "RR"][this.flat] + " puncture";
   }
   get punctureWarning() {
-    return this.punctureLabel ? this.punctureLabel + " · pit for tires" : "";
+    return this.punctureLabel ? this.punctureLabel + " · pit or R" : "";
   }
   replaceTires() {
     this.punctures.fill(false);
@@ -119,6 +124,11 @@ export class Driver {
     left = -10.9,
     right = 10.9,
   ) {
+    // Keep holding the brake after stopping to reverse.
+    const stopped = this.speed < 0.3 && input.brake > 0.5 && !input.throttle;
+    this.held = stopped && !this.pit ? this.held + dt : 0;
+    if (this.speed < 0 || this.held > 0.35)
+      return this.reverse(dt, input, k, left, right);
     const { throttle, slide, boost } = input;
     // A hydraulic pressure response smooths digital inputs and permits trail braking.
     const target = clamp(input.brake, 0, 1);
@@ -355,6 +365,29 @@ export class Driver {
       this.yaw = -s * 0.074;
       this.side = -s * Math.min(4, Math.abs(this.side) * 0.18);
     }
+  }
+  reverse(dt: number, input: Control, k: number, left: number, right: number) {
+    this.speed =
+      input.brake > 0.5 && !input.throttle
+        ? Math.max(-8, this.speed - 5 * dt)
+        : Math.min(0, this.speed + (input.throttle ? 14 : 4) * dt);
+    this.steer += (input.steer - this.steer) * (1 - Math.exp(-dt * 12));
+    this.slip = this.spin = this.lock = this.scrape = this.brakePressure = 0;
+    this.skid = this.firing = this.drs = this.braking = false;
+    this.gear = 1;
+    this.rpm = 3500 - this.speed * 600;
+    this.impact = Math.max(0, this.impact - dt);
+    const v = this.speed,
+      advance = (v * Math.cos(this.yaw)) / Math.max(0.6, 1 - k * this.x);
+    this.yaw = clamp(
+      this.yaw + (this.steer * v * 0.12 - k * advance) * dt,
+      -1.42,
+      1.42,
+    );
+    this.side = v * Math.sin(this.yaw);
+    this.x = clamp(this.x + this.side * dt, left, right);
+    this.d += advance * dt;
+    this.roll += (v * dt) / 0.36;
   }
   hit(normalSpeed: number, side = 1, rear = false, reducedMass = this.mass) {
     if (this.impact > 0 || normalSpeed < 0.6) return;

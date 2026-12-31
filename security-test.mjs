@@ -191,6 +191,62 @@ const checks = {
     assert(x.speed > 10);
     assert(Math.abs(x.speed - y.speed) < 0.001, `${x.speed} ${y.speed}`);
   },
+  async "a guest can only become one account"() {
+    const cookie = "apex_session=" + (await guest());
+    const mine = async (action, body = {}) =>
+      (await raw(action, JSON.stringify(body), { cookie })).data;
+    await mine("solo", { mode: 3, track: 0 });
+    skew += 35000;
+    assert.equal((await mine("progress", { laps: 1 })).xp, 50);
+    const join = (name) =>
+      mine("register", { name, password: "local-test-only" });
+    const both = await Promise.all([join("Upgrade1"), join("Upgrade2")]);
+    assert.deepEqual(both.map((a) => a.profile?.xp).sort(), [0, 50]);
+  },
+  async "scripts cannot read the session cookie's token"() {
+    const cookie = "apex_session=" + (await guest());
+    for (const action of ["guest", "restore"]) {
+      const { data } = await raw(action, "{}", { cookie });
+      assert.match(data.name, /^Guest-/);
+      assert.equal(data.token, undefined);
+    }
+  },
+  async "one account cannot be saved in a flood"() {
+    const token = await guest();
+    let last;
+    for (let i = 0; i < 121; i++)
+      last = await raw("save", '{"profile":{}}', { token });
+    assert.equal(last.statusCode, 429);
+    assert.deepEqual(await call("save", await guest(), { profile: {} }), {});
+  },
+  async "guest saves have a size limit"() {
+    const save = async (n) =>
+      call("save", await guest(), { profile: { ghost: "x".repeat(n) } });
+    assert.deepEqual(await save(500000), {});
+    assert.match((await save(1100000)).error, /large/);
+  },
+  async "guessing one password or a party code is limited"() {
+    skew += 60000;
+    const tries = async (n, action, body, token) => {
+      let last;
+      for (let i = 0; i < n; i++)
+        last = (await call(action, token, body)).error;
+      return last;
+    };
+    const login = { name: "TwoTabs", password: "wrong-password" };
+    assert.match(await tries(20, "login", login), /Incorrect/);
+    assert.match(
+      await tries(1, "login", { ...login, name: "twotabs" }),
+      /Too many/,
+    );
+    const token = await guest();
+    assert.match(
+      await tries(100, "join", { code: "000000" }, token),
+      /not found/,
+    );
+    assert.match(await tries(1, "join", { code: "000000" }, token), /Too many/);
+    skew += 60000;
+  },
   async "guest names cannot be registered"() {
     const body = { name: "Guest-12ab34", password: "local-test-only" };
     assert.match((await call("register", "", body)).error, /reserved/);

@@ -6,6 +6,13 @@ export const renderer = new T.WebGLRenderer({
   powerPreference: "high-performance",
 });
 document.body.prepend(renderer.domElement);
+export const aspect = () =>
+  renderer.domElement.width / renderer.domElement.height;
+// Scenes are framed for 16:9. Narrower screens need a taller view to keep both sides visible.
+export function widen(fov: number) {
+  const narrow = Math.min(1.5, Math.max(1, 16 / 9 / aspect()));
+  return (Math.atan(Math.tan((fov * Math.PI) / 360) * narrow) * 360) / Math.PI;
+}
 renderer.shadowMap.type = T.PCFShadowMap;
 const pm = new T.PMREMGenerator(renderer),
   room = new RoomEnvironment();

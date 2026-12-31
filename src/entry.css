@@ -4,10 +4,10 @@
     linear-gradient(0deg, #040507aa, transparent 45%);
 }
 .entry {
-  left: 5cqw;
+  left: calc(5 * var(--w));
   top: 50%;
-  width: 28cqw;
-  font-size: 2.1cqh;
+  width: calc(28 * var(--w));
+  font-size: calc(2.1 * var(--h));
   margin-top: 0;
   pointer-events: auto;
 }
@@ -19,40 +19,40 @@
 .profileLine b,
 .code,
 .changeTeam {
-  font: italic 700 3cqh "Barlow Condensed";
+  font: italic 700 calc(3 * var(--h)) "Barlow Condensed";
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 .entry h1 {
-  font-size: 15.5cqh;
+  font-size: calc(15.5 * var(--h));
   letter-spacing: -0.02em;
   line-height: 0.95;
-  margin: 0 0 6cqh;
+  margin: 0 0 calc(6 * var(--h));
 }
 .wordmark {
-  font-size: 1.78cqh;
+  font-size: calc(1.78 * var(--h));
   letter-spacing: 0.25em;
   font-weight: 800;
   display: flex;
   align-items: center;
-  gap: 1.5cqw;
+  gap: calc(1.5 * var(--w));
 }
 .wordmark i {
-  width: 0.42cqw;
-  height: 1.7cqh;
+  width: calc(0.42 * var(--w));
+  height: calc(1.7 * var(--h));
   transform: skew(-18deg);
   background: #ffda32;
   box-shadow:
-    0.65cqw 0 #ffda32,
-    1.3cqw 0 #ffda32;
-  margin-right: 1cqw;
+    calc(0.65 * var(--w)) 0 #ffda32,
+    calc(1.3 * var(--w)) 0 #ffda32;
+  margin-right: calc(1 * var(--w));
 }
 .entry h2 {
-  font-size: 6.4cqh;
-  margin: 1.5cqh 0 2.8cqh;
+  font-size: calc(6.4 * var(--h));
+  margin: calc(1.5 * var(--h)) 0 calc(2.8 * var(--h));
 }
 .entry p {
-  font-size: 1.83cqh;
+  font-size: calc(1.83 * var(--h));
   color: #bfcbda;
   line-height: 1.55;
 }
@@ -67,8 +67,8 @@
 .lineAction {
   width: 100%;
   justify-content: start;
-  height: 7cqh;
-  padding: 0 1.35cqw;
+  height: calc(7 * var(--h));
+  padding: 0 calc(1.35 * var(--w));
 }
 .launch {
   background: #ffda32;
@@ -98,35 +98,35 @@
   border: 1px solid #ffffff40;
   font: inherit;
   width: 100%;
-  padding: 1.2cqh 0.85cqw;
-  margin: 1cqh 0;
+  padding: calc(1.2 * var(--h)) calc(0.85 * var(--w));
+  margin: calc(1 * var(--h)) 0;
   outline-color: #ffe241;
 }
 .entry label {
-  font-size: 1.95cqh;
+  font-size: calc(1.95 * var(--h));
   display: block;
-  margin-bottom: 1.4cqh;
+  margin-bottom: calc(1.4 * var(--h));
 }
 .profileLine,
 .teamStamp,
 .changeTeam {
   position: absolute;
-  right: 4cqw;
-  top: 4cqh;
+  right: calc(4 * var(--w));
+  top: calc(4 * var(--h));
 }
 .profileLine {
   display: flex;
   align-items: center;
-  gap: 1.1cqw;
-  font-size: 1.7cqh;
+  gap: calc(1.1 * var(--w));
+  font-size: calc(1.7 * var(--h));
   font-weight: 650;
   color: #d9e3f1;
 }
 .profileLine progress {
-  width: 8cqw;
+  width: calc(8 * var(--w));
   accent-color: #ffda32;
   margin: 0;
-  height: 0.9cqh;
+  height: calc(0.9 * var(--h));
 }
 .profileLine span,
 .teamStamp small,
@@ -136,28 +136,28 @@
 .teamStamp,
 .changeTeam {
   top: auto;
-  bottom: 5cqh;
+  bottom: calc(5 * var(--h));
   display: grid;
   text-align: right;
-  font-size: 2.3cqh;
+  font-size: calc(2.3 * var(--h));
 }
 .teams {
-  width: 31cqw;
+  width: calc(31 * var(--w));
 }
 .choices {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.52cqw;
+  gap: calc(0.52 * var(--w));
 }
 .choices button,
 .builder,
 .member {
   display: flex;
-  height: 5.7cqh;
+  height: calc(5.7 * var(--h));
   align-items: center;
-  padding: 0 0.7cqw;
+  padding: 0 calc(0.7 * var(--w));
   justify-content: start;
-  font-size: 1.73cqh;
+  font-size: calc(1.73 * var(--h));
   font-weight: 650;
   background: #151a24de;
   border: 1px solid #ffffff20;
@@ -167,8 +167,8 @@
   background: #282619;
 }
 .choices i {
-  width: 0.42cqw;
-  height: 2.6cqh;
+  width: calc(0.42 * var(--w));
+  height: calc(2.6 * var(--h));
   transform: skew(-10deg);
 }
 .choices svg {
@@ -177,29 +177,29 @@
 }
 .builder {
   width: 100%;
-  margin: 1.45cqh 0;
+  margin: calc(1.45 * var(--h)) 0;
   justify-content: center;
 }
 .teamSpec {
   position: absolute;
-  bottom: 4cqh;
-  left: 42cqw;
-  right: 4cqw;
+  bottom: calc(4 * var(--h));
+  left: calc(42 * var(--w));
+  right: calc(4 * var(--w));
   background: #090d14ef;
-  padding: 1.5cqh 1.7cqw;
-  font-size: 1.65cqh;
+  padding: calc(1.5 * var(--h)) calc(1.7 * var(--w));
+  font-size: calc(1.65 * var(--h));
 }
 .teamSpec p {
   position: absolute;
-  right: 1.7cqw;
-  top: 0.6cqh;
+  right: calc(1.7 * var(--w));
+  top: calc(0.6 * var(--h));
   color: #dde6f4;
 }
 .teamSpec > div,
 .online > div {
   display: flex;
-  gap: 1cqw;
-  margin-top: 1cqh;
+  gap: calc(1 * var(--w));
+  margin-top: calc(1 * var(--h));
 }
 .teamSpec span {
   flex: 1;
@@ -209,20 +209,20 @@
 }
 .teamSpec progress {
   width: 100%;
-  height: 0.65cqh;
+  height: calc(0.65 * var(--h));
   accent-color: #ffda32;
 }
 .online h3 {
-  margin-top: 3.6cqh;
+  margin-top: calc(3.6 * var(--h));
 }
 .online .join {
   background: #ffda32;
   color: black;
-  padding: 0 2cqw;
-  margin: 1cqh 0;
+  padding: 0 calc(2 * var(--w));
+  margin: calc(1 * var(--h)) 0;
 }
 .online .code {
-  font-size: 5cqh;
+  font-size: calc(5 * var(--h));
   letter-spacing: 0.15em;
   color: #ffda32;
 }
@@ -231,8 +231,8 @@
 }
 .member {
   justify-content: space-between;
-  font-size: 1.65cqh;
-  height: 4.8cqh;
+  font-size: calc(1.65 * var(--h));
+  height: calc(4.8 * var(--h));
 }
 .teamQuick,
 .teamHeading,
@@ -249,33 +249,33 @@
 }
 .teamQuick small {
   margin-left: auto;
-  font: 700 1.85cqh "Inter Variable";
+  font: 700 calc(1.85 * var(--h)) "Inter Variable";
   color: #ffda32;
 }
 .teamQuick button:not(.lineAction),
 .teamHeading button,
 .teamCameras button {
-  width: 5.6cqh;
-  height: 5.6cqh;
+  width: calc(5.6 * var(--h));
+  height: calc(5.6 * var(--h));
   background: #101723d9;
   border: 1px solid #ffffff40;
 }
 .teamQuick button:not(.lineAction) {
-  margin-left: 0.55cqh;
+  margin-left: calc(0.55 * var(--h));
 }
 .teamHeading {
-  gap: 1.5cqh;
-  margin-bottom: 2.8cqh;
+  gap: calc(1.5 * var(--h));
+  margin-bottom: calc(2.8 * var(--h));
 }
 .teamHeading h2 {
   margin: 0;
 }
 .teamCameras {
   position: absolute;
-  top: 5cqh;
-  right: 4cqw;
-  gap: 0.8cqh;
-  font-size: 2cqh;
+  top: calc(5 * var(--h));
+  right: calc(4 * var(--w));
+  gap: calc(0.8 * var(--h));
+  font-size: calc(2 * var(--h));
 }
 .teamCameras button[aria-pressed="true"],
 .teamQuick button:not(.lineAction):hover,
@@ -284,25 +284,25 @@
   color: #0a111b;
 }
 .entry .brand {
-  width: 23cqw;
+  width: calc(23 * var(--w));
 }
 .online h2 {
-  margin: 1cqh 0 2cqh;
+  margin: calc(1 * var(--h)) 0 calc(2 * var(--h));
 }
 .online p {
-  margin: 0.7cqh 0;
+  margin: calc(0.7 * var(--h)) 0;
 }
 .online h3 {
-  margin: 2.3cqh 0 1.2cqh;
+  margin: calc(2.3 * var(--h)) 0 calc(1.2 * var(--h));
 }
 .partySettings {
   display: grid;
-  gap: 0.8cqh;
-  margin-bottom: 1.4cqh;
+  gap: calc(0.8 * var(--h));
+  margin-bottom: calc(1.4 * var(--h));
 }
 .partySettings > div {
   display: flex;
-  gap: 0.35cqw;
+  gap: calc(0.35 * var(--w));
 }
 .partySettings button,
 .partyTrack b {
@@ -310,9 +310,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 5.2cqh;
+  height: calc(5.2 * var(--h));
   font-weight: 650;
-  font-size: 1.68cqh;
+  font-size: calc(1.68 * var(--h));
   background: #141a23;
   border: 1px solid #ffffff24;
 }
@@ -321,17 +321,17 @@
 }
 .partyTrack b {
   gap: 0.6em;
-  font-size: 1.9cqh;
+  font-size: calc(1.9 * var(--h));
   border-inline: 0;
 }
 .partyTrack b svg {
   color: #ffda32;
 }
 .partyTrack button {
-  flex: 0 0 5.2cqh;
+  flex: 0 0 calc(5.2 * var(--h));
 }
 .partySettings > div:last-child button {
-  height: 7cqh;
+  height: calc(7 * var(--h));
   flex-direction: column;
   gap: 0.28em;
 }
@@ -344,7 +344,7 @@
 .online .lineAction {
   border: 1px solid #ffda32;
   color: #ffda32;
-  height: 6cqh;
+  height: calc(6 * var(--h));
 }
 .online .lineAction:hover {
   background: #ffda32;
@@ -369,17 +369,17 @@
   display: flex;
   position: relative;
   align-items: center;
-  margin-bottom: 1.4cqh;
+  margin-bottom: calc(1.4 * var(--h));
 }
 .passwordField input {
-  padding-right: 5.7cqh;
-  font-size: 1.95cqh;
+  padding-right: calc(5.7 * var(--h));
+  font-size: calc(1.95 * var(--h));
 }
 .passwordField button {
   position: absolute;
-  right: 0.3cqh;
-  width: 5cqh;
-  height: 5cqh;
+  right: calc(0.3 * var(--h));
+  width: calc(5 * var(--h));
+  height: calc(5 * var(--h));
   color: #cad6e4;
 }
 .passwordField button:hover,
@@ -387,13 +387,13 @@
   color: #ffda32;
 }
 .authForm h2 {
-  font-size: 3.9cqh;
-  margin-bottom: 2.5cqh;
+  font-size: calc(3.9 * var(--h));
+  margin-bottom: calc(2.5 * var(--h));
 }
 .authForm input {
   background: #111822;
   color: white;
-  padding-block: 1.55cqh;
+  padding-block: calc(1.55 * var(--h));
   border-color: #ffffff30;
 }
 .authForm input:focus {
@@ -402,34 +402,34 @@
 .authForm .lineAction {
   justify-content: start;
   padding-left: 0;
-  font-size: 2.4cqh;
+  font-size: calc(2.4 * var(--h));
   border: 0;
 }
 .authForm .lineAction svg:last-child {
   margin: 0;
 }
 .authForm .launch {
-  margin-top: 2cqh;
+  margin-top: calc(2 * var(--h));
 }
 .levelButton {
-  height: 4cqh;
-  gap: 1cqw;
+  height: calc(4 * var(--h));
+  gap: calc(1 * var(--w));
 }
 .levelList {
-  width: 43cqw;
+  width: calc(43 * var(--w));
   background: #0c121d;
   color: white;
   border: 1px solid #ffffff36;
-  padding: 3cqh 2cqw;
+  padding: calc(3 * var(--h)) calc(2 * var(--w));
   border-top: 3px solid #ffda32;
 }
 .levelList::backdrop {
   background: #05080dcc;
 }
 .levelList h2 {
-  font: italic 700 4.6cqh "Barlow Condensed";
+  font: italic 700 calc(4.6 * var(--h)) "Barlow Condensed";
   text-transform: uppercase;
-  margin: 1.8cqh 0;
+  margin: calc(1.8 * var(--h)) 0;
 }
 .levelList p {
   color: #b2bfd2;
@@ -440,47 +440,53 @@
 }
 .levelList section {
   overflow: auto;
-  height: 52cqh;
-  margin-top: 2cqh;
+  height: calc(52 * var(--h));
+  margin-top: calc(2 * var(--h));
   scrollbar-color: #475469 transparent;
 }
 .levelList section div {
   display: flex;
-  gap: 1.2cqw;
+  gap: calc(1.2 * var(--w));
   align-items: center;
-  height: 5.6cqh;
+  height: calc(5.6 * var(--h));
   border-bottom: 1px solid #fff2;
-  padding: 0 1cqw;
+  padding: 0 calc(1 * var(--w));
 }
 .levelList strong {
-  width: 4cqw;
+  width: calc(4 * var(--w));
 }
 .levelList svg {
   margin-left: auto;
-  width: 1.7cqh;
+  width: calc(1.7 * var(--h));
 }
 .levelList .currentLevel {
   background: #ffda32;
   color: #080c10;
 }
 .moreParts {
-  font-size: 1.24cqh;
+  font-size: calc(1.24 * var(--h));
   color: #ffda32;
   margin-left: 0.4em;
 }
 
 .hub > :is(.launch, .lineAction, .teamQuick) {
-  margin-top: 0.85cqh;
-  height: 6.9cqh;
-  clip-path: polygon(0 0, 100% 0, 100% 72%, calc(100% - 1.9cqh) 100%, 0 100%);
+  margin-top: calc(0.85 * var(--h));
+  height: calc(6.9 * var(--h));
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 72%,
+    calc(100% - calc(1.9 * var(--h))) 100%,
+    0 100%
+  );
 }
 .hub > :is(.lineAction, .teamQuick) {
   background: linear-gradient(110deg, #1b293afb, #0e1521ef);
   border: 1px solid #ffffff29;
-  box-shadow: inset 0.32cqh 0 #99b0cf;
+  box-shadow: inset calc(0.32 * var(--h)) 0 #99b0cf;
 }
 .hub .teamQuick {
-  padding-right: 1.4cqh;
+  padding-right: calc(1.4 * var(--h));
 }
 .hub .teamQuick .lineAction {
   height: 100%;
@@ -488,15 +494,15 @@
 .hub > .lineAction:enabled:is(:hover, :focus-visible),
 .hub .teamQuick:is(:hover, :focus-within) {
   background: linear-gradient(115deg, #164ab7, #103383);
-  box-shadow: inset 0.38cqh 0 #ffda32;
+  box-shadow: inset calc(0.38 * var(--h)) 0 #ffda32;
   color: white;
 }
 .hub > .lineAction:disabled {
-  box-shadow: inset 0.32cqh 0 #667285;
+  box-shadow: inset calc(0.32 * var(--h)) 0 #667285;
 }
 
 .entry.online {
-  width: 31cqw;
+  width: calc(31 * var(--w));
 }
 .onlineHeading,
 .roomTrack,
@@ -510,16 +516,16 @@
   align-items: center;
 }
 .onlineHeading {
-  gap: 1cqw;
-  margin-bottom: 2.6cqh;
+  gap: calc(1 * var(--w));
+  margin-bottom: calc(2.6 * var(--h));
 }
 .online .onlineHeading h2 {
   margin: 0;
   line-height: 1;
 }
 .onlineHeading button {
-  width: 5cqh;
-  height: 5cqh;
+  width: calc(5 * var(--h));
+  height: calc(5 * var(--h));
   background: #151d29;
   border: 1px solid #ffffff45;
 }
@@ -530,52 +536,52 @@
 }
 .gridLobby {
   display: grid;
-  gap: 1.45cqh;
+  gap: calc(1.45 * var(--h));
 }
 .invitePanel,
 .rivalSearch {
   background: linear-gradient(110deg, #202a39, #0f1623e8);
-  border-left: 0.4cqh solid #ffda32;
-  padding: 1.6cqh 1.15cqw;
+  border-left: calc(0.4 * var(--h)) solid #ffda32;
+  padding: calc(1.6 * var(--h)) calc(1.15 * var(--w));
   position: relative;
   clip-path: polygon(0 0, 100% 0, 100% 82%, 96% 100%, 0 100%);
 }
 .invitePanel small,
 .gridCount {
-  font-size: 1.55cqh;
+  font-size: calc(1.55 * var(--h));
   letter-spacing: 0.12em;
   font-weight: 700;
   color: #becce1;
   text-transform: uppercase;
 }
 .online .code {
-  gap: 1cqw;
+  gap: calc(1 * var(--w));
   line-height: 1.1;
-  margin-top: 0.4cqh;
+  margin-top: calc(0.4 * var(--h));
 }
 .code span {
   user-select: text;
 }
 .invitePanel [role="status"] {
   position: absolute;
-  right: 1.2cqw;
+  right: calc(1.2 * var(--w));
   top: 42%;
-  font-size: 1.6cqh;
+  font-size: calc(1.6 * var(--h));
 }
 .rivalSearch {
-  gap: 1.2cqh;
-  font: italic 700 3.3cqh "Barlow Condensed";
+  gap: calc(1.2 * var(--h));
+  font: italic 700 calc(3.3 * var(--h)) "Barlow Condensed";
   text-transform: uppercase;
-  height: 9cqh;
+  height: calc(9 * var(--h));
 }
 .rivalSearch svg {
   animation: rivalSpin 1.25s linear infinite;
   color: #ffda32;
-  width: 3.3cqh;
+  width: calc(3.3 * var(--h));
 }
 .rivalSearch time {
   margin-left: auto;
-  font: 650 2.3cqh "Inter Variable";
+  font: 650 calc(2.3 * var(--h)) "Inter Variable";
   color: #ffda32;
   font-variant-numeric: tabular-nums;
 }
@@ -591,22 +597,22 @@
 }
 .roomTrack {
   justify-content: space-between;
-  font-size: 1.68cqh;
-  padding: 0.7cqh 0 1.85cqh;
+  font-size: calc(1.68 * var(--h));
+  padding: calc(0.7 * var(--h)) 0 calc(1.85 * var(--h));
   border-bottom: 1px solid #ffffff32;
 }
 .roomTrack > * {
-  gap: 0.55cqh;
+  gap: calc(0.55 * var(--h));
 }
 .roomTrack svg,
 .roomRules svg {
   color: #98b1d4;
-  width: 1.95cqh;
-  height: 1.95cqh;
+  width: calc(1.95 * var(--h));
+  height: calc(1.95 * var(--h));
 }
 .gridCount {
-  gap: 1cqh;
-  margin-top: 0.6cqh;
+  gap: calc(1 * var(--h));
+  margin-top: calc(0.6 * var(--h));
 }
 .gridCount b {
   margin-left: auto;
@@ -615,26 +621,26 @@
 }
 .gridRoster {
   display: grid;
-  gap: 0.55cqh;
+  gap: calc(0.55 * var(--h));
 }
 .gridRoster .member,
 .openSlot {
-  height: 5.7cqh;
-  padding: 0 1.1cqh;
-  gap: 1cqh;
+  height: calc(5.7 * var(--h));
+  padding: 0 calc(1.1 * var(--h));
+  gap: calc(1 * var(--h));
   justify-content: start;
   background: linear-gradient(100deg, #202b3c, #121a27);
 }
 .member i {
-  width: 0.65cqh;
-  height: 3cqh;
+  width: calc(0.65 * var(--h));
+  height: calc(3 * var(--h));
   transform: skew(-12deg);
   border: 1px solid #ffffff40;
   flex: none;
 }
 .member strong {
-  font: italic 700 2.55cqh "Barlow Condensed";
-  min-width: 3.4cqh;
+  font: italic 700 calc(2.55 * var(--h)) "Barlow Condensed";
+  min-width: calc(3.4 * var(--h));
 }
 .member b,
 .member span {
@@ -643,10 +649,10 @@
   white-space: nowrap;
 }
 .member em {
-  font: italic 700 1.8cqh "Barlow Condensed";
+  font: italic 700 calc(1.8 * var(--h)) "Barlow Condensed";
   background: #ffda32;
   color: #0a101c;
-  padding: 0.15cqh 0.8cqh;
+  padding: calc(0.15 * var(--h)) calc(0.8 * var(--h));
   text-transform: uppercase;
 }
 .member span {
@@ -658,11 +664,11 @@
   background: #121c2980;
   border: 1px dashed #99acc65e;
   color: #afbed1;
-  font-size: 1.72cqh;
+  font-size: calc(1.72 * var(--h));
 }
 .gridLobby .launch,
 .gridLobby .cancelSearch {
-  margin-top: 0.8cqh;
+  margin-top: calc(0.8 * var(--h));
 }
 .entry .gridLobby .launch:disabled {
   opacity: 1;
@@ -672,7 +678,7 @@
 .online .minGrid {
   margin: 0;
   text-align: center;
-  font-size: 1.67cqh;
+  font-size: calc(1.67 * var(--h));
 }
 .online .cancelSearch {
   justify-content: center;
@@ -681,24 +687,24 @@
   margin: 0;
 }
 .roomRules {
-  margin-top: 2.5cqh;
+  margin-top: calc(2.5 * var(--h));
   border-top: 1px solid #ffffff28;
-  padding-top: 1.65cqh;
+  padding-top: calc(1.65 * var(--h));
   justify-content: space-between;
   color: #becbdd;
-  font-size: 1.53cqh;
+  font-size: calc(1.53 * var(--h));
   white-space: nowrap;
 }
 .roomRules span {
-  gap: 0.6cqh;
+  gap: calc(0.6 * var(--h));
 }
 .gridRoster:has(.member:nth-child(7)) .member {
-  height: 4.7cqh;
+  height: calc(4.7 * var(--h));
 }
 .builderForm {
   display: grid;
-  gap: 1.15cqh;
-  margin: 1.3cqh 0 2cqh;
+  gap: calc(1.15 * var(--h));
+  margin: calc(1.3 * var(--h)) 0 calc(2 * var(--h));
 }
 .builderForm label {
   margin: 0;
@@ -707,7 +713,7 @@
 .teamColors,
 .designs {
   display: grid;
-  gap: 0.5cqw;
+  gap: calc(0.5 * var(--w));
   align-items: center;
 }
 .chassisPick {
@@ -716,7 +722,7 @@
   background: #101824;
 }
 .chassisPick button {
-  padding: 1.2cqh;
+  padding: calc(1.2 * var(--h));
 }
 .teamColors {
   grid-template-columns: 1fr 1fr;
@@ -731,10 +737,10 @@
   align-items: center;
   background: #192537;
   border: 1px solid #35465c;
-  padding: 0.74cqh 0.7cqw;
-  gap: 0.8cqw;
-  height: 5.7cqh;
-  font: 600 1.68cqh Arial;
+  padding: calc(0.74 * var(--h)) calc(0.7 * var(--w));
+  gap: calc(0.8 * var(--w));
+  height: calc(5.7 * var(--h));
+  font: 600 calc(1.68 * var(--h)) Arial;
   color: white;
   letter-spacing: 0;
   text-transform: none;
@@ -748,8 +754,8 @@
 }
 .teamColors input[type="color"],
 .designDialog input[type="color"] {
-  width: 3.3cqw;
-  height: 4.5cqh;
+  width: calc(3.3 * var(--w));
+  height: calc(4.5 * var(--h));
   padding: 0;
   border: none;
   background: none;
@@ -764,7 +770,7 @@
   color: white;
   padding: 0;
   margin: auto;
-  width: 54cqw;
+  width: calc(54 * var(--w));
 }
 .designDialog::backdrop {
   background: #040810dc;
@@ -773,24 +779,24 @@
 .pilotGrid {
   display: grid;
   grid-template-columns: 55% 45%;
-  height: 60cqh;
+  height: calc(60 * var(--h));
   text-align: left;
 }
 .pilotGrid section {
   display: grid;
-  padding: 2cqh 2cqw 4cqh;
-  gap: 1.2cqh;
+  padding: calc(2 * var(--h)) calc(2 * var(--w)) calc(4 * var(--h));
+  gap: calc(1.2 * var(--h));
 }
 .pilotGrid .back {
   place-self: start;
-  min-height: 4.5cqh;
+  min-height: calc(4.5 * var(--h));
   gap: 0.55em;
-  font-size: 2.1cqh;
+  font-size: calc(2.1 * var(--h));
 }
 .pilotGrid section h2,
 .ceremony h2 {
   font:
-    italic 800 4.8cqh Barlow,
+    italic 800 calc(4.8 * var(--h)) Barlow,
     Arial,
     sans-serif;
   letter-spacing: -0.04em;
@@ -801,7 +807,7 @@
   display: flex;
   justify-content: space-between;
   margin: 0;
-  font-size: 2.1cqh;
+  font-size: calc(2.1 * var(--h));
 }
 .pilotGrid > div,
 .ceremony > div {
@@ -816,19 +822,19 @@ canvas.driverCanvas {
 }
 .panel.Results {
   position: relative;
-  width: 90cqw;
+  width: calc(90 * var(--w));
   max-width: none;
-  padding-left: 49cqw;
-  min-height: 73cqh;
+  padding-left: calc(49 * var(--w));
+  min-height: calc(73 * var(--h));
 }
 .ceremony {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 46cqw;
+  width: calc(46 * var(--w));
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   text-align: center;
-  padding: 4cqh 1cqw;
+  padding: calc(4 * var(--h)) calc(1 * var(--w));
   background: radial-gradient(ellipse at top, #2d507d, #0a1321 75%);
 }
 .ceremony small,
@@ -838,8 +844,8 @@ canvas.driverCanvas {
   font-weight: 800;
 }
 .ceremony h2 {
-  margin-top: 1.2cqh;
-  font-size: 3.65cqh;
+  margin-top: calc(1.2 * var(--h));
+  font-size: calc(3.65 * var(--h));
 }
 .ceremony .finishLabels {
   display: flex;

@@ -9,7 +9,7 @@ import { TireSmoke } from "./smoke";
 import { pitScene } from "./pit";
 import { track } from "./track";
 import { vehicle } from "./car";
-import { dispose, renderer, mat } from "./render";
+import { aspect, dispose, renderer, mat, widen } from "./render";
 import { Race } from "./race";
 import { clamp } from "./physics";
 export class View {
@@ -355,7 +355,8 @@ export class View {
       this.target.lerp(look, smooth);
     }
     this.cam.lookAt(this.target);
-    this.cam.aspect = 16 / 9;
+    this.cam.aspect = aspect();
+    f = widen(f);
     this.cam.fov +=
       (f - this.cam.fov) *
       (this.first || dt === 0 ? 1 : 1 - Math.exp(-dt * 10));

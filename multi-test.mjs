@@ -34,7 +34,7 @@ try {
   const b = await api("login", "", credentials);
   assert.equal(b.profile.xp, 0); // The client cannot grant XP.
   const g = await api("guest", "");
-  assert((await api("save", g.token, { profile: {} })).error);
+  assert.deepEqual(await api("save", g.token, { profile: {} }), {});
   const party = await api("create", b.token, {
     car: 9,
     track: 3,
@@ -123,9 +123,11 @@ try {
     await click("Save team");
     assert.match(await page.locator(".teamStamp").textContent(), /Falcons/);
     await page.reload();
-    await click("Play as guest");
+    await page.waitForSelector(".hub");
+    assert.match(await page.locator(".teamStamp").textContent(), /Falcons/);
+    await click("My team");
     assert(await page.locator(".builder").isDisabled());
-    await click("Select team");
+    await click("Back");
     await click("Multiplayer");
     await click("Create party");
     await page.waitForSelector(".code");

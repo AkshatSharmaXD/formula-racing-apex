@@ -658,15 +658,10 @@ function Setup() {
 function SettingsPage() {
   const [tab, select] = useState(0);
   const { c } = useUI();
-  const [width, resize] = useState(0);
+  const size = () => `${innerWidth} × ${innerHeight}`;
+  const [screen, resize] = useState(size);
   useEffect(() => {
-    const measure = () =>
-      resize(
-        Math.round(
-          document.querySelector("#root")!.getBoundingClientRect().width,
-        ),
-      );
-    measure();
+    const measure = () => resize(size());
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, []);
@@ -690,11 +685,9 @@ function SettingsPage() {
         <div className={tab === 1 ? "options mix" : "options"} key={tab}>
           {tab === 0 ? (
             <>
-              <h3>Display　 /　16:9</h3>
+              <h3>Display</h3>
               <p className="displayStatus">
-                <span>
-                  {width} × {Math.round((width * 9) / 16)}
-                </span>
+                <span>{screen}</span>
                 <span aria-hidden="true">•</span>
                 <span>
                   {document.fullscreenElement ? "Fullscreen" : "Windowed"}
@@ -741,14 +734,14 @@ function SettingsPage() {
               <h3>Controls</h3>
               <div className="keyChart">
                 {[
-                  "W / S|Throttle / brake",
+                  "W / S|Throttle / brake, reverse",
                   "A / D|Steer",
                   "Space|Handbrake",
-                  "Shift / Ctrl|Gear up / down",
+                  "Shift / Ctrl|Nitro, or gear up / down in Manual",
                   "M|Gearbox",
                   "E|Hold DRS",
                   "T / P|Tires / reminder",
-                  "R / C|Reset / camera",
+                  "R / C|Reset or change burst tire / camera",
                   "B|Pit strategy",
                   "G|Engine mode",
                   "N|Hold nitro",
@@ -1710,13 +1703,18 @@ function HUD() {
         </small>
         <progress max={15300} value={p.rpm} />
         <h2>
-          <u>{p.gear}</u> {Math.round(p.speed * 3.6)} <em>KM/H</em>
+          <u>{p.speed < 0 ? "R" : p.gear}</u>{" "}
+          {Math.round(Math.abs(p.speed) * 3.6)} <em>KM/H</em>
         </h2>
         <section>
           <i style={{ background: compounds[p.compound].color }} />{" "}
           {p.flat >= 0 ? (
             <strong style={{ color: "#ff6951" }}>
-              {r.pitsOpen ? p.punctureWarning : p.punctureLabel}
+              {p.repairing
+                ? `New tires in ${Math.ceil(p.repairing)} s`
+                : r.pitsOpen
+                  ? p.punctureWarning
+                  : p.punctureLabel + " · press R"}
             </strong>
           ) : (
             tires[p.compound] + " " + Math.round(100 - 100 * p.wear) + "%"
@@ -1727,7 +1725,7 @@ function HUD() {
         </section>
         {c.nitro > 0 && (
           <div className="nitrous">
-            <b>N · N₂O</b>
+            <b>{c.auto ? "SHIFT" : "N"} · N₂O</b>
             <span>
               <i
                 style={{

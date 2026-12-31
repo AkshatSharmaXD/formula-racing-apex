@@ -76,12 +76,12 @@ footer,
 }
 header {
   position: absolute;
-  left: 5cqw;
-  right: 4cqw;
-  top: 4cqh;
+  left: calc(5 * var(--w));
+  right: calc(4 * var(--w));
+  top: calc(4 * var(--h));
   justify-content: space-between;
   font-weight: 750;
-  font-size: clamp(11px, 0.92cqw, 16px);
+  font-size: clamp(11px, calc(0.92 * var(--w)), 16px);
   letter-spacing: 1.4px;
 }
 .emblem {
@@ -112,14 +112,14 @@ header {
 }
 main {
   position: absolute;
-  left: 6cqw;
+  left: calc(6 * var(--w));
   top: 50%;
   transform: translateY(-50%);
-  width: min(26cqw, 41cqh);
-  margin-top: 1.2cqh;
+  width: min(calc(26 * var(--w)), calc(41 * var(--h)));
+  margin-top: calc(1.2 * var(--h));
 }
 .brand {
-  margin-bottom: 5.2cqh;
+  margin-bottom: calc(5.2 * var(--h));
 }
 .brand svg {
   width: 100%;
@@ -127,11 +127,11 @@ main {
   display: block;
 }
 .small {
-  font-size: min(1.05cqw, 1.65cqh);
+  font-size: min(calc(1.05 * var(--w)), calc(1.65 * var(--h)));
   letter-spacing: 0.35em;
   font-weight: 850;
   font-style: italic;
-  margin: 0 0 0.95cqh 0.6cqw;
+  margin: 0 0 calc(0.95 * var(--h)) calc(0.6 * var(--w));
   gap: 0.85em;
 }
 .small i {
@@ -149,18 +149,20 @@ main {
 }
 nav {
   display: grid;
-  gap: 0.65cqh;
+  gap: calc(0.65 * var(--h));
   width: 93%;
 }
 nav button,
 .primary {
-  font: italic 700 clamp(17px, min(1.76cqw, 2.88cqh), 40px) "Barlow Condensed";
+  font: italic 700
+    clamp(17px, min(calc(1.76 * var(--w)), calc(2.88 * var(--h))), 40px)
+    "Barlow Condensed";
   text-transform: uppercase;
   letter-spacing: 0.03em;
   justify-content: start;
   gap: 1.1em;
   position: relative;
-  height: 6.35cqh;
+  height: calc(6.35 * var(--h));
   padding: 0 9%;
   isolation: isolate;
   color: #e1e5ec;
@@ -203,12 +205,12 @@ nav .active svg:last-child {
   visibility: visible;
 }
 nav button:nth-child(5) {
-  margin-top: 2.25cqh;
+  margin-top: calc(2.25 * var(--h));
 }
 nav button:nth-child(4):not(.active):after {
   content: "";
   position: absolute;
-  bottom: -1.4cqh;
+  bottom: calc(-1.4 * var(--h));
   left: 4%;
   right: 8%;
   height: 1px;
@@ -216,9 +218,9 @@ nav button:nth-child(4):not(.active):after {
 }
 footer {
   position: absolute;
-  bottom: 4.2cqh;
-  left: 5.8cqw;
-  font-size: clamp(10px, 0.85cqw, 15px);
+  bottom: calc(4.2 * var(--h));
+  left: calc(5.8 * var(--w));
+  font-size: clamp(10px, calc(0.85 * var(--w)), 15px);
   gap: 0.45em;
   color: #bbc1cd;
 }
@@ -248,13 +250,13 @@ footer .menuReturn {
   position: absolute;
   left: 67.2%;
   transform: translateX(-50%);
-  bottom: 9.4cqh;
+  bottom: calc(9.4 * var(--h));
   text-transform: uppercase;
-  gap: 2cqw;
+  gap: calc(2 * var(--w));
   text-align: center;
 }
 .selector strong {
-  font: italic 700 clamp(20px, 1.8cqw, 42px) "Barlow Condensed";
+  font: italic 700 clamp(20px, calc(1.8 * var(--w)), 42px) "Barlow Condensed";
   letter-spacing: 0.045em;
 }
 .selector strong span {
@@ -279,27 +281,27 @@ footer .menuReturn {
 .selector section {
   display: flex;
   justify-content: center;
-  margin-top: 0.65cqh;
+  margin-top: calc(0.65 * var(--h));
   gap: 5px;
   transform: skew(-18deg);
 }
 .selector section button {
   height: 4px;
-  width: 1.7cqw;
+  width: calc(1.7 * var(--w));
   background: #ffffff3a;
 }
 .selector section button.lit {
   background: #2073ff;
 }
 .garage {
-  width: 27cqw;
+  width: calc(27 * var(--w));
 }
 .garage p,
 .controls p {
   color: #adb9cc;
 }
 .stat {
-  margin: 2.6cqh 0;
+  margin: calc(2.6 * var(--h)) 0;
   font-weight: 600;
 }
 .stat span {
@@ -307,9 +309,9 @@ footer .menuReturn {
 }
 .stat section,
 progress {
-  margin-top: 0.8cqh;
+  margin-top: calc(0.8 * var(--h));
   background: #273045;
-  height: 0.6cqh;
+  height: calc(0.6 * var(--h));
 }
 .stat div {
   background: #1c71ff;
@@ -325,11 +327,11 @@ progress {
   overflow: auto;
 }
 .panel {
-  width: min(90cqw, 920px);
-  padding: 4cqh 3cqw;
+  width: min(calc(90 * var(--w)), 920px);
+  padding: calc(4 * var(--h)) calc(3 * var(--w));
   background: linear-gradient(140deg, #111d30f7, #070e1af5);
   border-top: 3px solid #267aff;
-  font-size: clamp(12px, 1.8cqh, 18px);
+  font-size: clamp(12px, calc(1.8 * var(--h)), 18px);
   box-shadow: 0 20px 90px #0009;
 }
 .back,
@@ -343,9 +345,10 @@ progress {
 }
 .panel h1,
 .garage h1 {
-  font: italic 700 min(6cqh, 6cqw) "Barlow Condensed";
+  font: italic 700 min(calc(6 * var(--h)), calc(6 * var(--w)))
+    "Barlow Condensed";
   text-transform: uppercase;
-  margin: 1.6cqh 0 2.5cqh;
+  margin: calc(1.6 * var(--h)) 0 calc(2.5 * var(--h));
 }
 .setup {
   display: flex;
@@ -366,7 +369,7 @@ aside {
 }
 aside svg {
   width: 80%;
-  height: 28cqh;
+  height: calc(28 * var(--h));
 }
 aside b,
 h3 {
@@ -385,7 +388,7 @@ small {
 .standing {
   justify-content: space-between;
   border-bottom: 1px solid #8294b330;
-  min-height: 5.9cqh;
+  min-height: calc(5.9 * var(--h));
   gap: 5px;
 }
 .setting span {
@@ -406,7 +409,7 @@ small {
 }
 .primary {
   width: 98%;
-  margin: 2.4cqh auto 0;
+  margin: calc(2.4 * var(--h)) auto 0;
   justify-content: space-between;
   color: white;
 }
@@ -422,10 +425,10 @@ small {
   background: #213354;
 }
 .standing {
-  min-height: 3.95cqh;
+  min-height: calc(3.95 * var(--h));
 }
 .panel h3 {
-  margin: 1.5cqh 0;
+  margin: calc(1.5 * var(--h)) 0;
 }
 .you {
   color: #73acff;
@@ -440,12 +443,12 @@ small {
   width: 30%;
   text-align: center;
   background: #24334c;
-  padding: 1cqh;
+  padding: calc(1 * var(--h));
   animation: rise 0.7s both;
 }
 .podium div:nth-child(2) {
   background: #125dea;
-  padding-top: 3cqh;
+  padding-top: calc(3 * var(--h));
 }
 .podium svg {
   display: block;
@@ -466,7 +469,7 @@ small {
 }
 .hud {
   font-variant-numeric: tabular-nums;
-  font-size: clamp(11px, 1cqw, 18px);
+  font-size: clamp(11px, calc(1 * var(--w)), 18px);
 }
 .hud > div {
   position: absolute;
@@ -475,12 +478,12 @@ small {
   border-left: 4px solid #1266ff;
 }
 .left {
-  top: 4cqh;
-  left: 3cqw;
+  top: calc(4 * var(--h));
+  left: calc(3 * var(--w));
 }
 .right {
-  top: 4cqh;
-  right: 3cqw;
+  top: calc(4 * var(--h));
+  right: calc(3 * var(--w));
   text-align: right;
 }
 .right button {
@@ -499,15 +502,15 @@ small {
   font-size: 0.62em;
 }
 .hud .map {
-  width: 17cqw;
-  height: 29cqh;
+  width: calc(17 * var(--w));
+  height: calc(29 * var(--h));
   position: absolute;
-  bottom: 5cqh;
-  left: 2cqw;
+  bottom: calc(5 * var(--h));
+  left: calc(2 * var(--w));
 }
 .gauge {
-  right: 3cqw;
-  bottom: 5cqh;
+  right: calc(3 * var(--w));
+  bottom: calc(5 * var(--h));
 }
 .gauge h2 {
   font-size: 4em;
@@ -567,7 +570,7 @@ progress {
 }
 .hud .flag {
   left: 50%;
-  top: 4cqh;
+  top: calc(4 * var(--h));
   transform: translateX(-50%);
   padding: 0.42em 1em;
   border: 0;
@@ -585,24 +588,24 @@ progress {
   color: #ffd34a;
 }
 .garage {
-  font-size: clamp(12px, 1.72cqh, 18px);
-  width: min(31cqw, 440px);
-  left: 5cqw;
-  max-height: 82cqh;
+  font-size: clamp(12px, calc(1.72 * var(--h)), 18px);
+  width: min(calc(31 * var(--w)), 440px);
+  left: calc(5 * var(--w));
+  max-height: calc(82 * var(--h));
   overflow-y: auto;
   pointer-events: auto;
   scrollbar-width: thin;
   padding-right: 0.5em;
 }
 .garage h1 {
-  margin: 1.2cqh 0;
+  margin: calc(1.2 * var(--h)) 0;
 }
 .garage h3 {
   color: #91baff;
-  margin-bottom: 2cqh;
+  margin-bottom: calc(2 * var(--h));
 }
 .garage .setting {
-  min-height: 5cqh;
+  min-height: calc(5 * var(--h));
 }
 .garage .setting section {
   width: 57%;
@@ -612,7 +615,7 @@ progress {
   color: #b8c9e5;
   font-size: 0.88em;
   line-height: 1.5;
-  margin: 1.2cqh 0;
+  margin: calc(1.2 * var(--h)) 0;
 }
 .tabs,
 .rubber {
@@ -620,14 +623,14 @@ progress {
   gap: 0.4em;
 }
 .tabs {
-  margin-bottom: 1.7cqh;
+  margin-bottom: calc(1.7 * var(--h));
   border-bottom: 1px solid #ffffff29;
 }
 .tabs button {
   flex: 1;
   gap: 0.6em;
   font-size: 0.89em;
-  padding: 1.45cqh 0;
+  padding: calc(1.45 * var(--h)) 0;
   text-transform: uppercase;
   font-weight: 750;
   letter-spacing: 0.04em;
@@ -640,7 +643,7 @@ progress {
   color: white;
 }
 .rubber {
-  margin-top: 1.4cqh;
+  margin-top: calc(1.4 * var(--h));
 }
 .rubber button {
   flex: 1;
@@ -649,7 +652,7 @@ progress {
   background: #17243b;
   font-size: 0.82em;
   font-weight: 650;
-  min-height: 9cqh;
+  min-height: calc(9 * var(--h));
   border: 1px solid #ffffff19;
   border-radius: 5px;
   padding: 0.66em 0;
@@ -677,8 +680,8 @@ progress {
   position: relative;
   isolation: isolate;
   background: radial-gradient(ellipse at 55% 20%, var(--route), #0c1728 85%);
-  padding: 2cqh 1cqw;
-  gap: 1.4cqh;
+  padding: calc(2 * var(--h)) calc(1 * var(--w));
+  gap: calc(1.4 * var(--h));
 }
 .routeCard:before {
   content: "";
@@ -704,8 +707,8 @@ progress {
 .estimate {
   width: 87%;
   border-top: 1px solid #ffffff35;
-  margin-top: 1cqh;
-  padding-top: 1cqh;
+  margin-top: calc(1 * var(--h));
+  padding-top: calc(1 * var(--h));
 }
 .estimate div {
   display: flex;
@@ -713,7 +716,7 @@ progress {
   color: #ccd8ec;
   gap: 0.6em;
   font-size: 0.9em;
-  min-height: 3.8cqh;
+  min-height: calc(3.8 * var(--h));
 }
 .estimate svg {
   width: 1.15em;
@@ -730,8 +733,8 @@ progress {
 }
 .pitButton {
   position: absolute;
-  right: 3cqw;
-  bottom: 33cqh;
+  right: calc(3 * var(--w));
+  bottom: calc(33 * var(--h));
   gap: 0.65em;
   padding: 0.72em 1em;
   background: #081225ed;
@@ -756,15 +759,15 @@ progress {
   margin-right: 0.45em;
 }
 .hud .gauge {
-  max-height: 27cqh;
-  font-size: min(1em, 1.64cqh);
+  max-height: calc(27 * var(--h));
+  font-size: min(1em, calc(1.64 * var(--h)));
 }
 .signal progress {
   accent-color: #2084ff;
 }
 .inspect {
   position: absolute;
-  top: 14cqh;
+  top: calc(14 * var(--h));
   left: 70%;
   transform: translateX(-50%);
   display: flex;
@@ -775,7 +778,7 @@ progress {
   overflow: hidden;
 }
 .inspect button {
-  font-size: clamp(10px, 0.9cqw, 16px);
+  font-size: clamp(10px, calc(0.9 * var(--w)), 16px);
   font-weight: 640;
   letter-spacing: 0.02em;
   padding: 0.77em 1.18em;
@@ -806,10 +809,10 @@ progress {
 }
 .hud .gauge {
   max-height: none;
-  font-size: min(1em, 1.51cqh);
+  font-size: min(1em, calc(1.51 * var(--h)));
 }
 .hud .pitButton {
-  bottom: 34cqh;
+  bottom: calc(34 * var(--h));
 }
 #root:has(.garage) {
   background: linear-gradient(
@@ -825,7 +828,7 @@ progress {
   border-radius: 8px;
   background: #020819ae;
   backdrop-filter: blur(8px);
-  bottom: 5cqh;
+  bottom: calc(5 * var(--h));
 }
 
 body {
@@ -833,12 +836,14 @@ body {
 }
 body > canvas,
 #root {
-  margin: auto;
-  width: min(100vw, 177.777778vh);
-  height: min(56.25vw, 100vh);
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
 }
+/* 1% of the largest 16:9 frame that fits. Text and panels keep their shape on any screen. */
 #root {
+  --w: min(1cqw, 1.777778cqh);
+  --h: min(1cqh, 0.5625cqw);
   container-type: size;
 }
 .demoButton {
@@ -849,8 +854,8 @@ body > canvas,
   letter-spacing: 0.04em;
   background: #1563e6;
   width: 100%;
-  padding: 1.4cqh;
-  margin-top: 1.6cqh;
+  padding: calc(1.4 * var(--h));
+  margin-top: calc(1.6 * var(--h));
   border-radius: 4px;
 }
 .demoButton:hover,
@@ -867,8 +872,8 @@ body > canvas,
   );
 }
 .pitTitle {
-  top: 4cqh;
-  left: 3cqw;
+  top: calc(4 * var(--h));
+  left: calc(3 * var(--w));
 }
 .pitTitle h2 {
   text-transform: uppercase;
@@ -876,8 +881,8 @@ body > canvas,
 }
 .pitExit {
   position: absolute;
-  right: 3cqw;
-  top: 4cqh;
+  right: calc(3 * var(--w));
+  top: calc(4 * var(--h));
   gap: 1em;
   background: #060c1add;
   padding: 0.85em 1em;
@@ -885,7 +890,7 @@ body > canvas,
 }
 .hud .pitStrip {
   width: 66%;
-  bottom: 4cqh;
+  bottom: calc(4 * var(--h));
   left: 17%;
   border: 0;
   border-radius: 6px;
@@ -915,25 +920,25 @@ body > canvas,
 
 .hud .pitTitle {
   padding: 0.7em 1.15em;
-  top: 3cqh;
+  top: calc(3 * var(--h));
 }
 .hud .pitStrip {
-  bottom: 3cqh;
+  bottom: calc(3 * var(--h));
   width: 69%;
   left: 15.5%;
-  font-size: min(1.23cqw, 21px);
+  font-size: min(calc(1.23 * var(--w)), 21px);
 }
 .pitExit {
-  top: 3cqh;
+  top: calc(3 * var(--h));
 }
 .pitGuide {
   position: absolute;
-  bottom: 35cqh;
-  left: 3cqw;
+  bottom: calc(35 * var(--h));
+  left: calc(3 * var(--w));
   display: grid;
   gap: 0.45em;
   justify-items: start;
-  font: bold 1.86cqh "Barlow Condensed";
+  font: bold calc(1.86 * var(--h)) "Barlow Condensed";
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -955,7 +960,7 @@ body > canvas,
   color: white;
 }
 .compoundInfo {
-  margin: 1.2cqh 0;
+  margin: calc(1.2 * var(--h)) 0;
   border-left: 0.24em solid;
   padding: 0.4em 0.85em;
   font-size: 0.85em;
@@ -970,36 +975,36 @@ body > canvas,
   position: absolute;
   display: flex;
   align-items: center;
-  gap: 1.1cqw;
-  top: 12cqh;
-  right: 4cqw;
+  gap: calc(1.1 * var(--w));
+  top: calc(12 * var(--h));
+  right: calc(4 * var(--w));
   text-align: right;
   text-transform: uppercase;
-  font-size: 1.63cqh;
+  font-size: calc(1.63 * var(--h));
 }
 .eventLine .map {
-  width: 8cqh;
-  height: 9cqh;
+  width: calc(8 * var(--h));
+  height: calc(9 * var(--h));
   order: 2;
 }
 .eventLine strong {
   display: block;
-  font: italic 700 3.3cqh "Barlow Condensed";
+  font: italic 700 calc(3.3 * var(--h)) "Barlow Condensed";
   letter-spacing: 0.025em;
 }
 .eventLine span {
   font-weight: 600;
-  font-size: 1.45cqh;
+  font-size: calc(1.45 * var(--h));
   color: #d1daec;
 }
 .soundtrack {
   position: absolute;
-  right: 4cqw;
-  bottom: 4.2cqh;
+  right: calc(4 * var(--w));
+  bottom: calc(4.2 * var(--h));
   color: #bdcce1;
-  font-size: 1.65cqh;
+  font-size: calc(1.65 * var(--h));
   gap: 0.6em;
-  max-width: 26cqw;
+  max-width: calc(26 * var(--w));
   overflow: hidden;
   white-space: nowrap;
   justify-content: start;
@@ -1022,7 +1027,7 @@ nav button {
     transform 0.2s;
 }
 nav button.active {
-  transform: translateX(0.6cqw);
+  transform: translateX(calc(0.6 * var(--w)));
 }
 .panel {
   animation: reveal 0.18s ease-out;
@@ -1030,7 +1035,7 @@ nav button.active {
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(1.1cqh);
+    transform: translateY(calc(1.1 * var(--h)));
   }
   to {
     opacity: 1;
@@ -1039,17 +1044,22 @@ nav button.active {
 }
 body > canvas,
 #root {
-  aspect-ratio: 16/9;
-  width: min(100dvw, 177.7777778dvh);
-  height: min(56.25dvw, 100dvh);
-  max-height: 100dvh;
+  width: 100dvw;
+  height: 100dvh;
+}
+/* Labels on these screens sit on top of a picture, so they stay in a centred 16:9 frame. */
+.desk.Statistics,
+.strategy {
+  margin: auto;
+  width: calc(100 * var(--w));
+  height: calc(100 * var(--h));
 }
 .desk {
   position: absolute;
   inset: 0;
   pointer-events: auto;
   background: linear-gradient(117deg, #101318 40%, #20242b);
-  font-size: 2.13cqh;
+  font-size: calc(2.13 * var(--h));
   animation: reveal 0.22s ease-out;
 }
 .deskHeader,
@@ -1060,7 +1070,7 @@ body > canvas,
 .keyChart div {
   display: flex;
   align-items: center;
-  gap: 1.3cqw;
+  gap: calc(1.3 * var(--w));
 }
 .deskHeader {
   height: 13%;
@@ -1069,19 +1079,19 @@ body > canvas,
   border-bottom: 1px solid #fff2;
 }
 .deskHeader h1 {
-  font: italic 700 5.6cqh "Barlow Condensed";
+  font: italic 700 calc(5.6 * var(--h)) "Barlow Condensed";
   text-transform: uppercase;
 }
 .deskHeader h1:before {
   content: "//";
   color: #ffda32;
-  margin: 0 1.4cqw;
+  margin: 0 calc(1.4 * var(--w));
   font-size: 1.2em;
 }
 .deskHeader strong {
   margin-left: auto;
   text-transform: uppercase;
-  font: italic 700 2.6cqh "Barlow Condensed";
+  font: italic 700 calc(2.6 * var(--h)) "Barlow Condensed";
 }
 .deskHeader button,
 .desk p {
@@ -1090,7 +1100,7 @@ body > canvas,
 .deskBody,
 .book {
   display: grid;
-  margin: 6cqh 5cqw;
+  margin: calc(6 * var(--h)) calc(5 * var(--w));
   grid-template-columns: 31% 61%;
   gap: 8%;
 }
@@ -1098,12 +1108,12 @@ body > canvas,
 .book button {
   width: 100%;
   border-bottom: 1px solid #fff2;
-  height: 9cqh;
-  padding: 0 1.3cqw;
+  height: calc(9 * var(--h));
+  padding: 0 calc(1.3 * var(--w));
   justify-content: start;
 }
 .deskNav button {
-  font: italic 700 3.1cqh "Barlow Condensed";
+  font: italic 700 calc(3.1 * var(--h)) "Barlow Condensed";
   text-transform: uppercase;
 }
 .deskNav svg,
@@ -1123,10 +1133,10 @@ body > canvas,
   color: #141921;
 }
 .deskAction {
-  font: italic 700 2.65cqh "Barlow Condensed";
+  font: italic 700 calc(2.65 * var(--h)) "Barlow Condensed";
   text-transform: uppercase;
-  padding: 1.5cqh 2.1cqw;
-  margin-top: 3cqh;
+  padding: calc(1.5 * var(--h)) calc(2.1 * var(--w));
+  margin-top: calc(3 * var(--h));
 }
 .options {
   animation: reveal 0.2s ease-out;
@@ -1137,7 +1147,7 @@ body > canvas,
   gap: 0.75em;
 }
 .options .setting {
-  min-height: 8.5cqh;
+  min-height: calc(8.5 * var(--h));
 }
 .options input {
   accent-color: #ffda32;
@@ -1145,59 +1155,66 @@ body > canvas,
 .keyChart {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5cqw;
-  margin-top: 3cqh;
-  font-size: 1.8cqh;
+  gap: calc(1.5 * var(--w));
+  margin-top: calc(3 * var(--h));
+  font-size: calc(1.8 * var(--h));
 }
 .keyChart div {
   border-top: 1px solid #fff2;
-  padding: 1.6cqh 0;
+  padding: calc(1.6 * var(--h)) 0;
 }
 .totals {
-  margin: 5cqh 5cqw;
+  margin: calc(5 * var(--h)) calc(5 * var(--w));
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   text-transform: uppercase;
-  font-size: 1.7cqh;
+  font-size: calc(1.7 * var(--h));
   color: #b9c2cc;
   letter-spacing: 0.06em;
 }
 .totals > div {
   border-left: 2px solid #ffda32;
-  padding-left: 1.4cqw;
+  padding-left: calc(1.4 * var(--w));
 }
 .totals b {
   display: block;
   color: white;
-  font: italic 700 4.3cqh "Barlow Condensed";
+  font: italic 700 calc(4.3 * var(--h)) "Barlow Condensed";
 }
 .book {
   grid-template-columns: 46% 46%;
   margin-top: 0;
 }
 .book button {
-  height: 6.55cqh;
-  font-size: 1.92cqh;
+  height: calc(6.55 * var(--h));
+  font-size: calc(1.92 * var(--h));
 }
 .book h3 {
-  margin-bottom: 1.6cqh;
+  margin-bottom: calc(1.6 * var(--h));
 }
 .course {
   text-align: center;
   background:
-    repeating-linear-gradient(#ffffff08 0 1px, transparent 1px 3cqh),
-    repeating-linear-gradient(90deg, #ffffff08 0 1px, transparent 1px 3cqh);
+    repeating-linear-gradient(
+      #ffffff08 0 1px,
+      transparent 1px calc(3 * var(--h))
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #ffffff08 0 1px,
+      transparent 1px calc(3 * var(--h))
+    );
 }
 .course .map {
-  height: 35cqh;
+  height: calc(35 * var(--h));
   width: 80%;
-  margin-bottom: 1cqh;
+  margin-bottom: calc(1 * var(--h));
 }
 .course p {
   margin: 0;
 }
 .course button {
-  margin: 2cqh auto;
+  margin: calc(2 * var(--h)) auto;
   width: auto;
 }
 .selector strong small {
@@ -1206,31 +1223,31 @@ body > canvas,
   color: #ddd;
 }
 .selector section button {
-  width: 1.26cqw;
+  width: calc(1.26 * var(--w));
 }
 .garage {
-  font-size: 1.86cqh;
-  width: 32cqw;
-  max-height: 82cqh;
+  font-size: calc(1.86 * var(--h));
+  width: calc(32 * var(--w));
+  max-height: calc(82 * var(--h));
   top: 51%;
   margin-top: 0;
-  padding-right: 1cqw;
+  padding-right: calc(1 * var(--w));
 }
 .garage .setting {
-  min-height: 4.95cqh;
+  min-height: calc(4.95 * var(--h));
 }
 .garage .tabs button {
-  padding: 0.95cqh 0;
+  padding: calc(0.95 * var(--h)) 0;
 }
 .garage .tabs {
-  margin-bottom: 1cqh;
+  margin-bottom: calc(1 * var(--h));
 }
 .garage .note,
 .garage p {
-  font-size: 1.66cqh;
+  font-size: calc(1.66 * var(--h));
 }
 .livery .setting {
-  min-height: 7.5cqh;
+  min-height: calc(7.5 * var(--h));
 }
 .livery input {
   width: 54%;
@@ -1241,19 +1258,19 @@ body > canvas,
   font: inherit;
 }
 .livery input[type="color"] {
-  height: 4.9cqh;
-  width: 6cqw;
+  height: calc(4.9 * var(--h));
+  width: calc(6 * var(--w));
   cursor: pointer;
   padding: 2px;
 }
 .tuneReadout {
   position: absolute;
-  right: 4cqw;
-  top: 12cqh;
+  right: calc(4 * var(--w));
+  top: calc(12 * var(--h));
   display: grid;
   justify-items: end;
   gap: 0.33em;
-  font-size: 1.78cqh;
+  font-size: calc(1.78 * var(--h));
   color: #e3ebf8;
   text-shadow: 0 1px 5px #000;
 }
@@ -1265,28 +1282,28 @@ body > canvas,
   display: none;
 }
 #root:has(.garage) .inspect {
-  top: 4cqh;
+  top: calc(4 * var(--h));
   bottom: auto;
 }
 .garage .demoButton {
-  margin-top: 1.15cqh;
+  margin-top: calc(1.15 * var(--h));
 }
 .selector {
   width: max-content;
 }
 .selector strong {
   white-space: nowrap;
-  font-size: 2.95cqh;
+  font-size: calc(2.95 * var(--h));
 }
 .selector section {
-  gap: 0.42cqw;
+  gap: calc(0.42 * var(--w));
 }
 .tuneReadout {
-  padding: 1.05cqh 1cqw;
+  padding: calc(1.05 * var(--h)) calc(1 * var(--w));
   background: #070b13cc;
-  border-right: 0.23cqw solid #438aff;
-  top: 10.5cqh;
-  right: 3cqw;
+  border-right: calc(0.23 * var(--w)) solid #438aff;
+  top: calc(10.5 * var(--h));
+  right: calc(3 * var(--w));
 }
 .tuneReadout strong {
   filter: brightness(1.45);
@@ -1298,8 +1315,8 @@ body > canvas,
   white-space: nowrap;
 }
 .garage.components .setting {
-  min-height: 4.03cqh;
-  font-size: 1.78cqh;
+  min-height: calc(4.03 * var(--h));
+  font-size: calc(1.78 * var(--h));
 }
 .garage.components .setting section {
   width: 58%;
@@ -1308,24 +1325,24 @@ body > canvas,
   padding: 0.25em 0.4em;
 }
 .garage.components h1 {
-  font-size: 5.3cqh;
-  margin: 0.65cqh 0;
+  font-size: calc(5.3 * var(--h));
+  margin: calc(0.65 * var(--h)) 0;
 }
 .garage.components h3 {
-  margin-bottom: 0.9cqh;
+  margin-bottom: calc(0.9 * var(--h));
 }
 .garage.components .demoButton {
-  height: 4.75cqh;
+  height: calc(4.75 * var(--h));
 }
 .ratioChart {
   display: flex;
-  gap: 0.33cqw;
+  gap: calc(0.33 * var(--w));
 }
 .ratioChart div {
   display: grid;
-  gap: 0.4cqh;
+  gap: calc(0.4 * var(--h));
   text-align: center;
-  padding: 0.45cqh 0.51cqw;
+  padding: calc(0.45 * var(--h)) calc(0.51 * var(--w));
   background: #1b3558;
 }
 .ratioChart small {
@@ -1338,13 +1355,13 @@ body > canvas,
 .shiftMode {
   display: flex;
   align-items: center;
-  gap: 0.3cqw;
+  gap: calc(0.3 * var(--w));
 }
 .shiftMode b {
-  margin-right: 1cqw;
+  margin-right: calc(1 * var(--w));
 }
 .shiftMode button {
-  padding: 0.45cqh 0.7cqw;
+  padding: calc(0.45 * var(--h)) calc(0.7 * var(--w));
   background: #152640;
   border: 1px solid #526681;
 }
@@ -1360,14 +1377,14 @@ body > canvas,
   transform: none;
 }
 header .emblem button {
-  width: 4.5cqh;
-  height: 4.5cqh;
+  width: calc(4.5 * var(--h));
+  height: calc(4.5 * var(--h));
   border: 1px solid #fff3;
   margin-right: 0.4em;
 }
 header .emblem button svg {
-  width: 2.6cqh;
-  height: 2.6cqh;
+  width: calc(2.6 * var(--h));
+  height: calc(2.6 * var(--h));
 }
 header .driver {
   border-left: 1px solid #ffffff38;
@@ -1375,9 +1392,9 @@ header .driver {
   letter-spacing: 0.06em;
 }
 .garage {
-  max-height: 92cqh;
+  max-height: calc(92 * var(--h));
   top: 50%;
-  left: 4.6cqw;
+  left: calc(4.6 * var(--w));
 }
 .garageTeam {
   display: flex;
@@ -1385,12 +1402,12 @@ header .driver {
   width: 100%;
   justify-content: flex-start;
   text-transform: uppercase;
-  font: italic 700 2.85cqh "Barlow Condensed";
-  margin: 0 0 1.6cqh;
+  font: italic 700 calc(2.85 * var(--h)) "Barlow Condensed";
+  margin: 0 0 calc(1.6 * var(--h));
 }
 .garageTeam i {
-  width: 0.5cqw;
-  height: 2.6cqh;
+  width: calc(0.5 * var(--w));
+  height: calc(2.6 * var(--h));
   transform: skew(-12deg);
   filter: brightness(1.7);
 }
@@ -1436,9 +1453,9 @@ header .driver {
   border-radius: 2px;
 }
 .inspect button {
-  font-size: 1.65cqh;
+  font-size: calc(1.65 * var(--h));
   gap: 0.5em;
-  height: 5.8cqh;
+  height: calc(5.8 * var(--h));
   padding: 0 1em;
 }
 .inspect .selected {
@@ -1447,29 +1464,29 @@ header .driver {
 }
 .tuneReadout {
   border-color: #ffda32;
-  top: 11.8cqh;
+  top: calc(11.8 * var(--h));
 }
 .tuneReadout:empty {
   display: none;
 }
 .tuneReadout.setupStrip {
   top: auto;
-  bottom: 5.6cqh;
-  left: 40cqw;
-  right: 4cqw;
+  bottom: calc(5.6 * var(--h));
+  left: calc(40 * var(--w));
+  right: calc(4 * var(--w));
   grid-template-columns: 1.25fr 1fr 1.1fr 0.95fr;
   justify-items: stretch;
   gap: 0;
-  padding: 2cqh 0;
+  padding: calc(2 * var(--h)) 0;
   border: 0;
   border-top: 1px solid #fff4;
   background: linear-gradient(90deg, #090d13eb, #090d1399);
-  font-size: 1.55cqh;
+  font-size: calc(1.55 * var(--h));
 }
 .setupStrip > div {
   display: grid;
   gap: 0.35em;
-  padding-left: 1.4cqw;
+  padding-left: calc(1.4 * var(--w));
 }
 .setupStrip > div + div {
   border-left: 1px solid #fff3;
@@ -1481,25 +1498,33 @@ header .driver {
   text-transform: uppercase;
 }
 .setupStrip b {
-  font: italic 700 2.9cqh "Barlow Condensed";
+  font: italic 700 calc(2.9 * var(--h)) "Barlow Condensed";
 }
 .setupStrip span {
   color: #c4cedc;
 }
 .desk.Statistics {
-  background:
-    linear-gradient(90deg, #090c11 0%, #090c11fa 39%, transparent 56%),
-    linear-gradient(
-      180deg,
-      #070a10 12%,
-      #070a10ed 25%,
-      transparent 35%,
-      transparent 69%,
-      #070a10f5 83%
-    );
+  background: none;
   animation: none;
 }
-.Statistics.flatMap {
+#root:has(.Statistics) {
+  background:
+    linear-gradient(
+      90deg,
+      #090c11 calc(50% - 50 * var(--w)),
+      #090c11fa calc(50% - 11 * var(--w)),
+      transparent calc(50% + 6 * var(--w))
+    ),
+    linear-gradient(
+      180deg,
+      #070a10 calc(50% - 38 * var(--h)),
+      #070a10ed calc(50% - 25 * var(--h)),
+      transparent calc(50% - 15 * var(--h)),
+      transparent calc(50% + 19 * var(--h)),
+      #070a10f5 calc(50% + 33 * var(--h))
+    );
+}
+#root:has(.flatMap) {
   background: #10151d;
 }
 .Statistics .book {
@@ -1526,15 +1551,15 @@ header .driver {
 .Statistics .mapTools {
   position: absolute;
   right: 0;
-  top: -3cqh;
+  top: calc(-3 * var(--h));
   display: flex;
-  gap: 0.3cqw;
+  gap: calc(0.3 * var(--w));
 }
 .Statistics .mapTools button {
-  height: 5cqh;
+  height: calc(5 * var(--h));
   margin: 0;
   padding: 0;
-  width: 6cqh;
+  width: calc(6 * var(--h));
   background: #0c111beb;
   justify-content: center;
   font-weight: 700;
@@ -1546,9 +1571,9 @@ header .driver {
   background: #ffda32;
 }
 .Statistics .course .map {
-  height: 38cqh;
+  height: calc(38 * var(--h));
   width: 75%;
-  margin-top: 4cqh;
+  margin-top: calc(4 * var(--h));
 }
 .unlock,
 nav .unlock {
@@ -1557,7 +1582,7 @@ nav .unlock {
   gap: 0.4em;
   margin-left: auto;
   color: #ffda32;
-  font: 700 1.58cqh "Inter Variable";
+  font: 700 calc(1.58 * var(--h)) "Inter Variable";
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -1577,13 +1602,13 @@ nav button.active .unlock {
   color: #aebacd;
 }
 .lockedPart .unlock {
-  margin-left: 1.15cqw;
-  font-size: 1.46cqh;
+  margin-left: calc(1.15 * var(--w));
+  font-size: calc(1.46 * var(--h));
 }
 .rewardLine {
   color: #ffda32;
   text-align: center;
-  font-size: 1.7cqh;
+  font-size: calc(1.7 * var(--h));
   font-weight: 650;
 }
 .exitPrompt {
@@ -1591,43 +1616,43 @@ nav button.active .unlock {
   color: white;
   border: 1px solid #fff3;
   border-top: 3px solid #ffda32;
-  width: 32cqw;
-  padding: 3cqh;
+  width: calc(32 * var(--w));
+  padding: calc(3 * var(--h));
 }
 .exitPrompt::backdrop {
   background: #03070cc9;
 }
 .homeNav {
-  width: 26cqw;
-  left: 5cqw;
+  width: calc(26 * var(--w));
+  left: calc(5 * var(--w));
 }
 .homeNav .brand {
-  width: 22cqw;
-  margin-bottom: 4cqh;
+  width: calc(22 * var(--w));
+  margin-bottom: calc(4 * var(--h));
 }
 .homeNav nav {
   width: 100%;
   grid-template-columns: 1fr 1fr;
-  gap: 1cqh;
+  gap: calc(1 * var(--h));
 }
 .homeNav nav button {
   margin: 0;
   transform: none;
   grid-column: span 2;
-  height: 6.1cqh;
+  height: calc(6.1 * var(--h));
   background: #111923e0;
   border: 1px solid #ffffff29;
-  font-size: 2.5cqh;
-  padding: 0 1.2cqw;
+  font-size: calc(2.5 * var(--h));
+  padding: 0 calc(1.2 * var(--w));
   gap: 1em;
 }
 .homeNav nav button:nth-child(-n + 4) {
-  height: 12cqh;
+  height: calc(12 * var(--h));
   grid-column: span 1;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 0.76cqh;
+  gap: calc(0.76 * var(--h));
   background: linear-gradient(125deg, #1d2939ed, #101621ee);
 }
 .homeNav nav button:before,
@@ -1643,13 +1668,13 @@ nav button.active .unlock {
 }
 .homeNav nav button:nth-child(-n + 4) > svg:last-child {
   position: absolute;
-  right: 1cqw;
-  top: 1.6cqh;
+  right: calc(1 * var(--w));
+  top: calc(1.6 * var(--h));
 }
 .homeNav nav button.active {
   background: linear-gradient(120deg, #1a68ff, #1246c7);
   border-color: #73adff;
-  box-shadow: inset 0.24cqw 0 white;
+  box-shadow: inset calc(0.24 * var(--w)) 0 white;
   color: white;
 }
 .homeNav nav button.active svg:first-child {
@@ -1660,10 +1685,10 @@ nav button.active .unlock {
 }
 .partList {
   display: block;
-  min-height: 43cqh;
+  min-height: calc(43 * var(--h));
 }
 .garage.components .partList .setting {
-  min-height: 4.85cqh;
+  min-height: calc(4.85 * var(--h));
 }
 .activePart {
   background: linear-gradient(90deg, #ffda321a, transparent);
@@ -1674,10 +1699,10 @@ nav button.active .unlock {
 }
 .garage .partEffect {
   line-height: 1.55;
-  margin: 1.3cqh 0 0;
+  margin: calc(1.3 * var(--h)) 0 0;
 }
 .options.mix .setting {
-  min-height: 7cqh;
+  min-height: calc(7 * var(--h));
 }
 /* Parts workbench */
 #root:has(.garage.components) {
@@ -1690,34 +1715,34 @@ nav button.active .unlock {
   );
 }
 .garage.components {
-  left: 3.6cqw;
-  top: 4.4cqh;
-  width: 35.5cqw;
-  max-height: 92cqh;
-  padding-right: 0.7cqw;
+  left: calc(3.6 * var(--w));
+  top: calc(4.4 * var(--h));
+  width: calc(35.5 * var(--w));
+  max-height: calc(92 * var(--h));
+  padding-right: calc(0.7 * var(--w));
 }
 .garage.components .partNav {
   display: grid;
   grid-template-columns: 1.26fr 1.08fr 1fr 1.15fr 0.88fr 0.78fr;
-  margin: 1.8cqh 0 1.4cqh;
-  gap: 0.4cqh;
+  margin: calc(1.8 * var(--h)) 0 calc(1.4 * var(--h));
+  gap: calc(0.4 * var(--h));
 }
 .garage.components .partNav button {
   display: flex;
   flex-direction: column;
-  gap: 0.55cqh;
+  gap: calc(0.55 * var(--h));
   align-items: center;
   justify-content: center;
   font-weight: 650;
   padding: 0;
-  font-size: 1.52cqh;
-  height: 7.6cqh;
+  font-size: calc(1.52 * var(--h));
+  height: calc(7.6 * var(--h));
   color: #d2dbe7;
   background: #161e29;
 }
 .garage.components .partNav svg {
-  width: 2.55cqh;
-  height: 2.55cqh;
+  width: calc(2.55 * var(--h));
+  height: calc(2.55 * var(--h));
 }
 .garage.components .partNav button:is(:hover, :focus-visible) {
   background: #2a394d;
@@ -1727,43 +1752,43 @@ nav button.active .unlock {
   color: #080e15;
 }
 .garage.components .partList .setting {
-  min-height: 5.25cqh;
-  font-size: 1.9cqh;
-  padding: 0 0.65cqw;
+  min-height: calc(5.25 * var(--h));
+  font-size: calc(1.9 * var(--h));
+  padding: 0 calc(0.65 * var(--w));
   border-color: #ffffff20;
 }
 .garage.components .lockedPart {
   display: grid;
-  grid-template-columns: 1fr 1.16fr 7.3cqh;
-  gap: 1cqw;
+  grid-template-columns: 1fr 1.16fr calc(7.3 * var(--h));
+  gap: calc(1 * var(--w));
 }
 .garage.components .lockedPart small {
   margin: 0;
   letter-spacing: 0;
   text-transform: none;
-  font-size: 1.72cqh;
+  font-size: calc(1.72 * var(--h));
   font-weight: 540;
   text-align: right;
   color: #d6dfeb;
 }
 .garage.components .lockedPart .unlock {
   color: #f6d65e;
-  font-size: 1.54cqh;
+  font-size: calc(1.54 * var(--h));
   justify-content: start;
-  gap: 0.6cqh;
+  gap: calc(0.6 * var(--h));
   font-weight: 680;
 }
 .garage.components .activePart {
-  box-shadow: inset 0.32cqh 0 #ffda32;
+  box-shadow: inset calc(0.32 * var(--h)) 0 #ffda32;
 }
 .garage.components .partEffect {
   display: grid;
-  gap: 0.88cqh;
-  margin: 1.38cqh 0 0;
-  padding: 1.25cqh 0.72cqw;
+  gap: calc(0.88 * var(--h));
+  margin: calc(1.38 * var(--h)) 0 0;
+  padding: calc(1.25 * var(--h)) calc(0.72 * var(--w));
   background: #141d29;
   color: #ccd7e5;
-  font-size: 1.71cqh;
+  font-size: calc(1.71 * var(--h));
 }
 .partEffect div {
   display: flex;
@@ -1782,37 +1807,37 @@ nav button.active .unlock {
   color: #ffa57a;
 }
 .garage.components .demoButton {
-  height: 5.5cqh;
-  margin-top: 1.7cqh;
+  height: calc(5.5 * var(--h));
+  margin-top: calc(1.7 * var(--h));
 }
 #root:has(.garage) .inspect {
-  top: 4.4cqh;
-  right: 3.6cqw;
+  top: calc(4.4 * var(--h));
+  right: calc(3.6 * var(--w));
   left: auto;
   transform: none;
   border: 1px solid #ffffff29;
   background: #080d16ed;
   align-items: center;
-  border-radius: 0.5cqh;
+  border-radius: calc(0.5 * var(--h));
 }
 .inspect .viewName {
-  font: italic 700 2.65cqh "Barlow Condensed";
+  font: italic 700 calc(2.65 * var(--h)) "Barlow Condensed";
   text-transform: uppercase;
-  min-width: 8.2cqw;
+  min-width: calc(8.2 * var(--w));
   text-align: center;
-  padding: 0 0.8cqw;
+  padding: 0 calc(0.8 * var(--w));
 }
 .inspect button {
-  width: 5.65cqh;
-  height: 5.65cqh;
-  font-size: 2.3cqh;
+  width: calc(5.65 * var(--h));
+  height: calc(5.65 * var(--h));
+  font-size: calc(2.3 * var(--h));
   border: 0;
   border-left: 1px solid #ffffff24;
   padding: 0;
 }
 .inspect button svg {
-  width: 2.6cqh;
-  height: 2.6cqh;
+  width: calc(2.6 * var(--h));
+  height: calc(2.6 * var(--h));
 }
 .inspect button:not(.selected):hover {
   background: #35425a;
@@ -1820,33 +1845,33 @@ nav button.active .unlock {
 }
 .tuneReadout.engineTotals {
   top: auto;
-  bottom: 4.8cqh;
-  left: 45cqw;
-  right: 3.6cqw;
+  bottom: calc(4.8 * var(--h));
+  left: calc(45 * var(--w));
+  right: calc(3.6 * var(--w));
   grid-template-columns: 1.45fr 1fr 1fr 1fr;
   justify-items: stretch;
   border: 0;
-  border-left: 0.42cqh solid #ffda32;
+  border-left: calc(0.42 * var(--h)) solid #ffda32;
   background: #090e16ef;
-  padding: 1.65cqh 0;
+  padding: calc(1.65 * var(--h)) 0;
   text-align: left;
   gap: 0;
 }
 .engineTotals div {
   display: grid;
-  gap: 0.45cqh;
-  padding-left: 1.55cqw;
+  gap: calc(0.45 * var(--h));
+  padding-left: calc(1.55 * var(--w));
 }
 .engineTotals div + div {
   border-left: 1px solid #ffffff36;
 }
 .engineTotals small {
-  font-size: 1.55cqh;
+  font-size: calc(1.55 * var(--h));
   letter-spacing: 0.11em;
   color: #b6c7db;
 }
 .engineTotals b {
-  font: italic 700 3.05cqh "Barlow Condensed";
+  font: italic 700 calc(3.05 * var(--h)) "Barlow Condensed";
 }
 .engineTotals div:first-child b {
   color: #ffda32;
@@ -1871,18 +1896,24 @@ nav button.active .unlock {
     box-shadow 0.15s;
 }
 .garage.components .partNav button {
-  clip-path: polygon(0 0, 100% 0, 100% 86%, calc(100% - 1.1cqh) 100%, 0 100%);
-  font: italic 700 1.88cqh "Barlow Condensed";
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 86%,
+    calc(100% - calc(1.1 * var(--h))) 100%,
+    0 100%
+  );
+  font: italic 700 calc(1.88 * var(--h)) "Barlow Condensed";
   text-transform: uppercase;
-  box-shadow: inset 0 0.22cqh #ffffff29;
+  box-shadow: inset 0 calc(0.22 * var(--h)) #ffffff29;
 }
 .garage.components .partNav button[aria-pressed="true"] {
   background: linear-gradient(115deg, #ffea72, #ffcc19);
-  box-shadow: inset 0 0.3cqh #fff4b7;
+  box-shadow: inset 0 calc(0.3 * var(--h)) #fff4b7;
 }
 .garage.components .partList:not(.engineGrid) .setting {
-  margin-bottom: 0.48cqh;
-  min-height: 4.85cqh;
+  margin-bottom: calc(0.48 * var(--h));
+  min-height: calc(4.85 * var(--h));
   background: linear-gradient(105deg, #1c2839, #101925);
   border: 1px solid #91aaca36;
 }
@@ -1894,7 +1925,7 @@ nav button.active .unlock {
 .garage.components .engineGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.78cqh;
+  gap: calc(0.78 * var(--h));
 }
 .engineCard {
   position: relative;
@@ -1903,8 +1934,8 @@ nav button.active .unlock {
   clip-path: polygon(
     0 0,
     100% 0,
-    100% calc(100% - 1.3cqh),
-    calc(100% - 1.3cqh) 100%,
+    100% calc(100% - calc(1.3 * var(--h))),
+    calc(100% - calc(1.3 * var(--h))) 100%,
     0 100%
   );
   transition:
@@ -1917,31 +1948,31 @@ nav button.active .unlock {
 }
 .engineCard .partIcon {
   position: absolute;
-  top: 1cqh;
-  left: 1.3cqh;
-  width: 2.25cqh;
-  height: 2.25cqh;
+  top: calc(1 * var(--h));
+  left: calc(1.3 * var(--h));
+  width: calc(2.25 * var(--h));
+  height: calc(2.25 * var(--h));
   color: #a3b8d2;
   pointer-events: none;
 }
 .garage.components .engineGrid .setting {
-  height: 10cqh;
-  padding: 0.8cqh 1.1cqh;
+  height: calc(10 * var(--h));
+  padding: calc(0.8 * var(--h)) calc(1.1 * var(--h));
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-rows: 2.55cqh 1fr;
-  row-gap: 1.85cqh;
+  grid-template-rows: calc(2.55 * var(--h)) 1fr;
+  row-gap: calc(1.85 * var(--h));
   border: none;
 }
 .garage.components .engineGrid:has(.engineCard:nth-child(7)) .setting {
-  height: 9.3cqh;
-  row-gap: 1.5cqh;
+  height: calc(9.3 * var(--h));
+  row-gap: calc(1.5 * var(--h));
 }
 .garage.components .engineGrid .setting > span {
   grid-area: 1/1/2/3;
-  padding-left: 3.25cqh;
+  padding-left: calc(3.25 * var(--h));
   color: #bfcfe1;
-  font: italic 700 2.22cqh "Barlow Condensed";
+  font: italic 700 calc(2.22 * var(--h)) "Barlow Condensed";
   text-transform: uppercase;
   letter-spacing: 0.035em;
 }
@@ -1954,15 +1985,15 @@ nav button.active .unlock {
   grid-area: 2/1/3/3;
   width: 100%;
   color: #fff;
-  font: 650 1.84cqh "Inter Variable";
+  font: 650 calc(1.84 * var(--h)) "Inter Variable";
   text-align: left;
 }
 .garage.components .engineGrid .setting > small:not(.unlock) {
-  padding-left: 3.25cqh;
+  padding-left: calc(3.25 * var(--h));
 }
 .garage.components .engineGrid .setting button {
-  width: 3.6cqh;
-  height: 3.6cqh;
+  width: calc(3.6 * var(--h));
+  height: calc(3.6 * var(--h));
   padding: 0;
   background: #ffffff10;
   color: white;
@@ -1980,28 +2011,28 @@ nav button.active .unlock {
 }
 .garage.components .engineGrid .partEffect {
   margin: 0;
-  border-left: 0.3cqh solid #ffda32;
+  border-left: calc(0.3 * var(--h)) solid #ffda32;
 }
 .garage.components .engineGrid .moreParts {
   float: right;
-  line-height: 2.4cqh;
+  line-height: calc(2.4 * var(--h));
 }
 #root:has(.garage) .inspect {
   background: none;
   border: 0;
-  gap: 0.38cqh;
+  gap: calc(0.38 * var(--h));
   border-radius: 0;
 }
 .inspect .viewName,
 .inspect button {
   background: #0d1624f5;
   border: 1px solid #ffffff3d;
-  height: 5.6cqh;
+  height: calc(5.6 * var(--h));
 }
 .inspect .viewName {
   display: grid;
   place-content: center;
-  border-left: 0.4cqh solid #ffda32;
+  border-left: calc(0.4 * var(--h)) solid #ffda32;
 }
 .inspect button.selected {
   background: #ffda32;
@@ -2010,14 +2041,20 @@ nav button.active .unlock {
 .tuneReadout.engineTotals {
   background: none;
   border: none;
-  gap: 0.6cqh;
+  gap: calc(0.6 * var(--h));
   padding: 0;
 }
 .engineTotals div {
   background: linear-gradient(120deg, #101a28fa, #070d17f2);
-  padding: 1.42cqh 0 1.42cqh 1.2cqw;
-  border-top: 0.26cqh solid #8ca7ca;
-  clip-path: polygon(0 0, 100% 0, 100% 82%, calc(100% - 1.6cqh) 100%, 0 100%);
+  padding: calc(1.42 * var(--h)) 0 calc(1.42 * var(--h)) calc(1.2 * var(--w));
+  border-top: calc(0.26 * var(--h)) solid #8ca7ca;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 82%,
+    calc(100% - calc(1.6 * var(--h))) 100%,
+    0 100%
+  );
 }
 .engineTotals div:first-child {
   border-color: #ffda32;
@@ -2027,8 +2064,8 @@ nav button.active .unlock {
   clip-path: polygon(
     0 0,
     100% 0,
-    100% calc(100% - 1.55cqh),
-    calc(100% - 1.55cqh) 100%,
+    100% calc(100% - calc(1.55 * var(--h))),
+    calc(100% - calc(1.55 * var(--h))) 100%,
     0 100%
   );
 }
@@ -2036,8 +2073,8 @@ nav button.active .unlock {
   background:
     repeating-linear-gradient(
         115deg,
-        transparent 0 1.1cqh,
-        #ffffff08 1.1cqh 1.6cqh
+        transparent 0 calc(1.1 * var(--h)),
+        #ffffff08 calc(1.1 * var(--h)) calc(1.6 * var(--h))
       )
       right / 32% 100% no-repeat,
     linear-gradient(120deg, #202d40, #101923eb);
@@ -2046,7 +2083,7 @@ nav button.active .unlock {
   background: linear-gradient(110deg, #ffe978, #ffca12);
   color: #0b111a;
   border-color: #ffea88;
-  box-shadow: inset 0.28cqw 0 #fff5c2;
+  box-shadow: inset calc(0.28 * var(--w)) 0 #fff5c2;
 }
 .homeNav nav button.active svg:first-child,
 .homeNav nav button.active .unlock {
