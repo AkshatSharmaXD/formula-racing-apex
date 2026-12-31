@@ -54,6 +54,7 @@ Open the URL printed by Vite, then create an account or choose **Play as guest**
 | Space             | Handbrake                                    |
 | E                 | DRS                                          |
 | Shift or Ctrl     | Nitro in automatic, gear up / down in manual |
+| X or Z            | Gear up / down in manual                     |
 | B                 | Pit strategy                                 |
 | C                 | Change camera                                |
 | R                 | Reset to the road, or change a burst tire    |

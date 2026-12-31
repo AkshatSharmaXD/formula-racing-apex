@@ -738,6 +738,7 @@ function SettingsPage() {
                   "A / D|Steer",
                   "Space|Handbrake",
                   "Shift / Ctrl|Nitro, or gear up / down in Manual",
+                  "X / Z|Gear up / down in Manual",
                   "M|Gearbox",
                   "E|Hold DRS",
                   "T / P|Tires / reminder",

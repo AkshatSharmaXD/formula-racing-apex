@@ -454,8 +454,9 @@ function key(k: string) {
     race.alert(c.auto ? "Automatic" : "Manual");
   }
   if (!c.auto) {
-    if (k.startsWith("Shift")) p.gear = Math.min(8, p.gear + 1);
-    if (k.startsWith("Control")) p.gear = Math.max(1, p.gear - 1);
+    if (k.startsWith("Shift") || k === "KeyX") p.shift(1, c);
+    if ((k.startsWith("Control") || k === "KeyZ") && !p.shift(-1, c))
+      race.alert("Too fast for gear " + (p.gear - 1));
   }
 }
 addEventListener("keydown", (e) => {
@@ -478,8 +479,12 @@ addEventListener("keydown", (e) => {
   )
     e.preventDefault();
   held.add(e.code);
-  modifier = e.shiftKey || e.ctrlKey;
   if (!e.repeat) key(e.code);
+  // A swallowed key still has to change gear once.
+  if (!modifier && !down("ShiftLeft", "ShiftRight") && e.shiftKey) key("Shift");
+  if (!modifier && !down("ControlLeft", "ControlRight") && e.ctrlKey)
+    key("Control");
+  modifier = e.shiftKey || e.ctrlKey;
 });
 addEventListener("keyup", (e) => {
   held.delete(e.code);

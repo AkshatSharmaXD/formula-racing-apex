@@ -115,6 +115,14 @@ export class Driver {
     this.d = -grid * 7 - 3;
     this.x = grid % 2 ? 2.7 : -2.7;
   }
+  // Manual shift. The gearbox refuses a gear that would over-rev the engine.
+  shift(by: number, c: Config) {
+    const next = clamp(this.gear + by, 1, 8),
+      limit = transmissions[c.transmission].speeds[next - 1] * 1.15;
+    if (by < 0 && this.speed * finalDrive(c.ratio) > limit) return false;
+    this.gear = next;
+    return true;
+  }
   drive(
     dt: number,
     input: Control,
@@ -209,7 +217,15 @@ export class Driver {
         this.charge - (dt * 100) / (c.nitro * boosts[c.boostType].seconds),
       );
     const tune = output(c);
+    // In manual, a tall gear pulls less than the lowest gear that is under the redline.
+    // Off the throttle, the engine slows the car more at high revs.
+    const best = ratios.find((s) => v * gearing <= s) ?? ratios[7];
+    const pull = manual ? Math.min(1, best / ratios[this.gear - 1]) ** 0.8 : 1;
+    const engineBrake = manual
+      ? 5.5 * Math.min(1.2, ratio) ** 2 * (ratio > 1.02 ? 1 : 1 - throttle)
+      : 0;
     const torque =
+      pull *
       gearing *
       (box.launch + (box.high - box.launch) * clamp((v - 32) / 44, 0, 1)) *
       (9.8 + (acc - 80 + (power - acc) * clamp((v - 40) / 42, 0, 1)) * 0.097) *
@@ -265,6 +281,7 @@ export class Driver {
         throttle *
         (ratio > 1.02 || (this.fuel <= 0 && v > 12) ? 0 : 1) -
       brakingForce -
+      engineBrake -
       drag -
       (slide ? 7 : 0);
     this.speed = clamp(v + force * dt, 0, this.pit ? 20 : 100);
