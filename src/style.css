@@ -1,0 +1,2063 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    500 14px "Inter Variable",
+    Arial,
+    sans-serif;
+  color: #fff;
+  overflow: hidden;
+  user-select: none;
+}
+canvas,
+#root {
+  position: fixed;
+  inset: 0;
+}
+#root {
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 6, 13, 0.99) 0%,
+      rgba(4, 8, 15, 0.98) 22%,
+      rgba(5, 8, 14, 0.78) 28%,
+      transparent 46%
+    ),
+    linear-gradient(180deg, #00071940, transparent 45%, #01040b80);
+}
+#root:has(.hud) {
+  background: none;
+}
+button,
+input,
+.panel,
+.overlay {
+  pointer-events: auto;
+}
+button {
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  transition:
+    background 0.17s,
+    color 0.17s;
+}
+button:hover {
+  color: #6eacff;
+}
+svg {
+  height: 1.43em;
+  width: 1.43em;
+  stroke-width: 1.8;
+}
+header,
+.row,
+.emblem,
+.driver,
+footer,
+.selector,
+.small,
+.back,
+.primary,
+.setting,
+.setting section,
+.standing,
+.gauge section {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: absolute;
+  left: 5cqw;
+  right: 4cqw;
+  top: 4cqh;
+  justify-content: space-between;
+  font-weight: 750;
+  font-size: clamp(11px, 0.92cqw, 16px);
+  letter-spacing: 1.4px;
+}
+.emblem {
+  gap: 1em;
+}
+.emblem svg {
+  width: 3.1em;
+  height: 1.8em;
+}
+.emblem em {
+  color: #4786ff;
+  margin: 0 0.45em;
+}
+.row {
+  gap: 1.4em;
+}
+.row button {
+  font-size: 1.1em;
+  padding: 5px;
+}
+.driver {
+  border-left: 1px solid #ffffff36;
+  padding-left: 1.75em;
+  gap: 0.8em;
+}
+.driver svg {
+  font-size: 1.38em;
+}
+main {
+  position: absolute;
+  left: 6cqw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(26cqw, 41cqh);
+  margin-top: 1.2cqh;
+}
+.brand {
+  margin-bottom: 5.2cqh;
+}
+.brand svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.small {
+  font-size: min(1.05cqw, 1.65cqh);
+  letter-spacing: 0.35em;
+  font-weight: 850;
+  font-style: italic;
+  margin: 0 0 0.95cqh 0.6cqw;
+  gap: 0.85em;
+}
+.small i {
+  width: 2.15em;
+  background: linear-gradient(
+    90deg,
+    #105dff 26%,
+    transparent 26% 36%,
+    #266cff 36% 63%,
+    transparent 63% 73%,
+    #4f94ff 73%
+  );
+  height: 0.94em;
+  transform: skew(-24deg);
+}
+nav {
+  display: grid;
+  gap: 0.65cqh;
+  width: 93%;
+}
+nav button,
+.primary {
+  font: italic 700 clamp(17px, min(1.76cqw, 2.88cqh), 40px) "Barlow Condensed";
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  justify-content: start;
+  gap: 1.1em;
+  position: relative;
+  height: 6.35cqh;
+  padding: 0 9%;
+  isolation: isolate;
+  color: #e1e5ec;
+}
+nav button:before,
+.primary:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: skew(-11deg);
+  z-index: -1;
+}
+nav button.active:before,
+.primary:before {
+  background: linear-gradient(103deg, #0745de, #117aff);
+  box-shadow: 0 5px 30px #0051ff40;
+}
+nav button.active:after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  background: white;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  transform: skew(-11deg);
+}
+nav button.active {
+  color: white;
+}
+nav svg {
+  font-size: 0.67em;
+}
+nav svg:last-child {
+  margin-left: auto;
+  visibility: hidden;
+  font-size: 0.65em;
+}
+nav .active svg:last-child {
+  visibility: visible;
+}
+nav button:nth-child(5) {
+  margin-top: 2.25cqh;
+}
+nav button:nth-child(4):not(.active):after {
+  content: "";
+  position: absolute;
+  bottom: -1.4cqh;
+  left: 4%;
+  right: 8%;
+  height: 1px;
+  background: #ffffff26;
+}
+footer {
+  position: absolute;
+  bottom: 4.2cqh;
+  left: 5.8cqw;
+  font-size: clamp(10px, 0.85cqw, 15px);
+  gap: 0.45em;
+  color: #bbc1cd;
+}
+kbd {
+  border: 1px solid #ffffff4d;
+  padding: 0.21em 0.46em;
+  border-radius: 4px;
+  font: 600 1em "Inter Variable";
+  color: #e5ebf5;
+  background: #ffffff06;
+}
+footer .menuReturn {
+  gap: 0.45em;
+  padding: 0.45em;
+  margin: -0.45em;
+  border-radius: 4px;
+}
+footer .menuReturn:is(:hover, :focus-visible) {
+  background: #1562e6;
+  color: white;
+}
+kbd:nth-child(3),
+footer .menuReturn {
+  margin-left: 1.25em;
+}
+.selector {
+  position: absolute;
+  left: 67.2%;
+  transform: translateX(-50%);
+  bottom: 9.4cqh;
+  text-transform: uppercase;
+  gap: 2cqw;
+  text-align: center;
+}
+.selector strong {
+  font: italic 700 clamp(20px, 1.8cqw, 42px) "Barlow Condensed";
+  letter-spacing: 0.045em;
+}
+.selector strong span {
+  color: #619eff;
+  margin-left: 0.16em;
+}
+.selector > button {
+  font-size: 1.2em;
+  width: 2.18em;
+  height: 2.18em;
+  transform: skew(-10deg);
+  border: 1px solid #ffffff42;
+  background: #ffffff08;
+}
+.selector > button:hover {
+  background: #145aff;
+  color: white;
+}
+.selector svg {
+  transform: skew(10deg);
+}
+.selector section {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.65cqh;
+  gap: 5px;
+  transform: skew(-18deg);
+}
+.selector section button {
+  height: 4px;
+  width: 1.7cqw;
+  background: #ffffff3a;
+}
+.selector section button.lit {
+  background: #2073ff;
+}
+.garage {
+  width: 27cqw;
+}
+.garage p,
+.controls p {
+  color: #adb9cc;
+}
+.stat {
+  margin: 2.6cqh 0;
+  font-weight: 600;
+}
+.stat span {
+  float: right;
+}
+.stat section,
+progress {
+  margin-top: 0.8cqh;
+  background: #273045;
+  height: 0.6cqh;
+}
+.stat div {
+  background: #1c71ff;
+  height: 100%;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: #020713ab;
+  backdrop-filter: blur(13px);
+  display: grid;
+  place-items: center;
+  overflow: auto;
+}
+.panel {
+  width: min(90cqw, 920px);
+  padding: 4cqh 3cqw;
+  background: linear-gradient(140deg, #111d30f7, #070e1af5);
+  border-top: 3px solid #267aff;
+  font-size: clamp(12px, 1.8cqh, 18px);
+  box-shadow: 0 20px 90px #0009;
+}
+.back,
+.sub {
+  color: #becee7;
+  gap: 0.7em;
+  font-weight: 600;
+}
+.sub {
+  margin: 1em auto 0;
+}
+.panel h1,
+.garage h1 {
+  font: italic 700 min(6cqh, 6cqw) "Barlow Condensed";
+  text-transform: uppercase;
+  margin: 1.6cqh 0 2.5cqh;
+}
+.setup {
+  display: flex;
+  gap: 4%;
+}
+aside,
+article {
+  flex: 1;
+  min-width: 0;
+}
+aside {
+  background: linear-gradient(150deg, #183262, #0a1426);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1em;
+}
+aside svg {
+  width: 80%;
+  height: 28cqh;
+}
+aside b,
+h3 {
+  font: bold italic 1.65em "Barlow Condensed";
+  text-transform: uppercase;
+  margin: 0;
+}
+small {
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #84b3ff;
+}
+.setting,
+.standing {
+  justify-content: space-between;
+  border-bottom: 1px solid #8294b330;
+  min-height: 5.9cqh;
+  gap: 5px;
+}
+.setting span {
+  color: #b3c1da;
+}
+.setting section {
+  justify-content: space-between;
+  width: 62%;
+  text-align: center;
+}
+.setting button {
+  padding: 0.33em;
+  font-size: 0.88em;
+}
+.setting input {
+  accent-color: #176fff;
+  width: 66%;
+}
+.primary {
+  width: 98%;
+  margin: 2.4cqh auto 0;
+  justify-content: space-between;
+  color: white;
+}
+.primary:hover {
+  color: white;
+  filter: brightness(1.22);
+}
+.Pause,
+.Results {
+  max-width: 590px;
+}
+.Pause .primary:not(:first-of-type):before {
+  background: #213354;
+}
+.standing {
+  min-height: 3.95cqh;
+}
+.panel h3 {
+  margin: 1.5cqh 0;
+}
+.you {
+  color: #73acff;
+}
+.podium {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 3px;
+}
+.podium div {
+  width: 30%;
+  text-align: center;
+  background: #24334c;
+  padding: 1cqh;
+  animation: rise 0.7s both;
+}
+.podium div:nth-child(2) {
+  background: #125dea;
+  padding-top: 3cqh;
+}
+.podium svg {
+  display: block;
+  margin: 0 auto 0.5em;
+}
+.podium b {
+  display: block;
+  font-size: 1.3em;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}
+.panel {
+  animation: rise 0.22s ease-out;
+}
+.hud {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(11px, 1cqw, 18px);
+}
+.hud > div {
+  position: absolute;
+  background: #060c1add;
+  padding: 1em 1.5em;
+  border-left: 4px solid #1266ff;
+}
+.left {
+  top: 4cqh;
+  left: 3cqw;
+}
+.right {
+  top: 4cqh;
+  right: 3cqw;
+  text-align: right;
+}
+.right button {
+  float: right;
+  margin-left: 1em;
+}
+.right b {
+  font-size: 1.6em;
+}
+.hud h2 {
+  font: italic 700 2.5em "Barlow Condensed";
+  margin: 0.1em 0;
+}
+.hud em {
+  color: #bec9d8;
+  font-size: 0.62em;
+}
+.hud .map {
+  width: 17cqw;
+  height: 29cqh;
+  position: absolute;
+  bottom: 5cqh;
+  left: 2cqw;
+}
+.gauge {
+  right: 3cqw;
+  bottom: 5cqh;
+}
+.gauge h2 {
+  font-size: 4em;
+}
+.gauge u {
+  display: inline-block;
+  background: #1769f9;
+  padding: 0 0.23em;
+  text-decoration: none;
+}
+.gauge section {
+  font-weight: bold;
+  font-size: 0.86em;
+}
+.gauge svg {
+  margin-right: 0.3em;
+}
+progress {
+  display: block;
+  width: 100%;
+  accent-color: #2175ff;
+}
+.hud .signal {
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%);
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 800;
+  border: 0;
+}
+.signal:empty {
+  display: none;
+}
+.signal i {
+  display: inline-block;
+  width: 2.4em;
+  height: 2.4em;
+  margin: 0.4em;
+  background: #313746;
+  border-radius: 50%;
+}
+.signal .red {
+  background: #ff142a;
+  box-shadow: 0 0 18px #ff1028;
+}
+.signal strong,
+.green {
+  color: #65fc94;
+}
+.signal strong {
+  font-size: 3em;
+}
+.hud {
+  position: absolute;
+  inset: 0;
+}
+.hud .flag {
+  left: 50%;
+  top: 4cqh;
+  transform: translateX(-50%);
+  padding: 0.42em 1em;
+  border: 0;
+  font-size: 0.86em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.flag svg {
+  vertical-align: middle;
+  margin-right: 0.7em;
+  fill: currentColor;
+}
+.yellow {
+  color: #ffd34a;
+}
+.garage {
+  font-size: clamp(12px, 1.72cqh, 18px);
+  width: min(31cqw, 440px);
+  left: 5cqw;
+  max-height: 82cqh;
+  overflow-y: auto;
+  pointer-events: auto;
+  scrollbar-width: thin;
+  padding-right: 0.5em;
+}
+.garage h1 {
+  margin: 1.2cqh 0;
+}
+.garage h3 {
+  color: #91baff;
+  margin-bottom: 2cqh;
+}
+.garage .setting {
+  min-height: 5cqh;
+}
+.garage .setting section {
+  width: 57%;
+}
+.note,
+.garage p {
+  color: #b8c9e5;
+  font-size: 0.88em;
+  line-height: 1.5;
+  margin: 1.2cqh 0;
+}
+.tabs,
+.rubber {
+  display: flex;
+  gap: 0.4em;
+}
+.tabs {
+  margin-bottom: 1.7cqh;
+  border-bottom: 1px solid #ffffff29;
+}
+.tabs button {
+  flex: 1;
+  gap: 0.6em;
+  font-size: 0.89em;
+  padding: 1.45cqh 0;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  color: #adb9ce;
+  border-bottom: 2px solid transparent;
+}
+.tabs .current {
+  border-color: #3988ff;
+  background: #2071ff26;
+  color: white;
+}
+.rubber {
+  margin-top: 1.4cqh;
+}
+.rubber button {
+  flex: 1;
+  flex-direction: column;
+  gap: 0.55em;
+  background: #17243b;
+  font-size: 0.82em;
+  font-weight: 650;
+  min-height: 9cqh;
+  border: 1px solid #ffffff19;
+  border-radius: 5px;
+  padding: 0.66em 0;
+}
+.rubber b {
+  display: grid;
+  place-items: center;
+  height: 2.15em;
+  width: 2.15em;
+  font-size: 1.25em;
+  background: #080c14;
+  border: 3px solid var(--compound);
+  box-shadow: 0 0 0 3px #080c14;
+  color: var(--compound);
+  border-radius: 50%;
+  font-weight: 800;
+}
+.rubber .chosen,
+.rubber button:hover {
+  background: #15366b;
+  border-color: var(--compound);
+  color: white;
+}
+.routeCard {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 55% 20%, var(--route), #0c1728 85%);
+  padding: 2cqh 1cqw;
+  gap: 1.4cqh;
+}
+.routeCard:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(#060e1d48, #050c1abb),
+    repeating-linear-gradient(#ffffff18 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, #ffffff18 0 1px, transparent 1px 26px);
+}
+.routeCard small {
+  color: #d6e6ff;
+}
+.routeCard polygon:nth-child(2) {
+  stroke: white;
+}
+.routeCard circle {
+  fill: #006aff;
+  stroke: #fff;
+  stroke-width: 7;
+}
+.estimate {
+  width: 87%;
+  border-top: 1px solid #ffffff35;
+  margin-top: 1cqh;
+  padding-top: 1cqh;
+}
+.estimate div {
+  display: flex;
+  align-items: center;
+  color: #ccd8ec;
+  gap: 0.6em;
+  font-size: 0.9em;
+  min-height: 3.8cqh;
+}
+.estimate svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.estimate strong {
+  margin-left: auto;
+  color: white;
+}
+.advice {
+  font-weight: 650;
+  color: #97bfff;
+  font-size: 0.86em;
+}
+.pitButton {
+  position: absolute;
+  right: 3cqw;
+  bottom: 33cqh;
+  gap: 0.65em;
+  padding: 0.72em 1em;
+  background: #081225ed;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.9em;
+}
+.pitButton:hover {
+  background: #165df5;
+  color: white;
+}
+.engineStatus {
+  font-size: 0.84em;
+  color: #b8ceeb;
+  margin-top: 0.45em;
+}
+.gauge i {
+  width: 0.76em;
+  height: 0.76em;
+  border-radius: 50%;
+  margin-right: 0.45em;
+}
+.hud .gauge {
+  max-height: 27cqh;
+  font-size: min(1em, 1.64cqh);
+}
+.signal progress {
+  accent-color: #2084ff;
+}
+.inspect {
+  position: absolute;
+  top: 14cqh;
+  left: 70%;
+  transform: translateX(-50%);
+  display: flex;
+  border: 1px solid #ffffff36;
+  background: #061223c9;
+  white-space: nowrap;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.inspect button {
+  font-size: clamp(10px, 0.9cqw, 16px);
+  font-weight: 640;
+  letter-spacing: 0.02em;
+  padding: 0.77em 1.18em;
+  border-right: 1px solid #ffffff21;
+}
+.inspect .selected {
+  background: #1369fa;
+  color: white;
+}
+.nitrous {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  color: #87edff;
+  font-size: 0.84em;
+  margin-top: 0.66em;
+}
+.nitrous span {
+  background: #193340;
+  flex: 1;
+  height: 0.5em;
+}
+.nitrous span i {
+  display: block;
+  height: 100%;
+  border-radius: 0;
+  margin: 0;
+}
+.hud .gauge {
+  max-height: none;
+  font-size: min(1em, 1.51cqh);
+}
+.hud .pitButton {
+  bottom: 34cqh;
+}
+#root:has(.garage) {
+  background: linear-gradient(
+    90deg,
+    #040812 0%,
+    #040812f5 21%,
+    #040812ca 33%,
+    transparent 46%
+  );
+}
+#root:has(.garage) .selector {
+  padding: 0.55em 1.25em;
+  border-radius: 8px;
+  background: #020819ae;
+  backdrop-filter: blur(8px);
+  bottom: 5cqh;
+}
+
+body {
+  background: #000 !important;
+}
+body > canvas,
+#root {
+  margin: auto;
+  width: min(100vw, 177.777778vh);
+  height: min(56.25vw, 100vh);
+  overflow: hidden;
+}
+#root {
+  container-type: size;
+}
+.demoButton {
+  font-weight: 700;
+  font-size: 1em;
+  gap: 1em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #1563e6;
+  width: 100%;
+  padding: 1.4cqh;
+  margin-top: 1.6cqh;
+  border-radius: 4px;
+}
+.demoButton:hover,
+.pitExit:hover {
+  background: #2984ff;
+  color: white;
+}
+.serviceHud {
+  background: linear-gradient(
+    #05081150,
+    transparent 23%,
+    transparent 73%,
+    #0409149c
+  );
+}
+.pitTitle {
+  top: 4cqh;
+  left: 3cqw;
+}
+.pitTitle h2 {
+  text-transform: uppercase;
+  font-size: 2em !important;
+}
+.pitExit {
+  position: absolute;
+  right: 3cqw;
+  top: 4cqh;
+  gap: 1em;
+  background: #060c1add;
+  padding: 0.85em 1em;
+  border-radius: 4px;
+}
+.hud .pitStrip {
+  width: 66%;
+  bottom: 4cqh;
+  left: 17%;
+  border: 0;
+  border-radius: 6px;
+  background: #080f20ed;
+}
+.jobs {
+  display: flex;
+  align-items: center;
+  gap: 1.8em;
+  color: #b5c5dc;
+  font-size: 1.06em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.jobs .on {
+  color: #70e4ff;
+}
+.jobs strong {
+  margin-left: auto;
+  color: white;
+  font-size: 1.32em;
+}
+.pitStrip progress {
+  height: 0.45em;
+  accent-color: #1c80ff;
+}
+
+.hud .pitTitle {
+  padding: 0.7em 1.15em;
+  top: 3cqh;
+}
+.hud .pitStrip {
+  bottom: 3cqh;
+  width: 69%;
+  left: 15.5%;
+  font-size: min(1.23cqw, 21px);
+}
+.pitExit {
+  top: 3cqh;
+}
+.pitGuide {
+  position: absolute;
+  bottom: 35cqh;
+  left: 3cqw;
+  display: grid;
+  gap: 0.45em;
+  justify-items: start;
+  font: bold 1.86cqh "Barlow Condensed";
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.pitGuide strong,
+.pitGuide span,
+.pitGuide button {
+  background: #091221e6;
+  color: #ffda68;
+  padding: 0.45em 0.8em;
+}
+.pitGuide button {
+  background: #ffcf46;
+  color: #0b111e;
+  gap: 0.5em;
+  text-transform: uppercase;
+}
+.pitGuide kbd {
+  background: #121a29;
+  color: white;
+}
+.compoundInfo {
+  margin: 1.2cqh 0;
+  border-left: 0.24em solid;
+  padding: 0.4em 0.85em;
+  font-size: 0.85em;
+  line-height: 1.55;
+  background: #121e32;
+  color: #c6d2e5;
+}
+.compoundInfo strong {
+  color: #fff;
+}
+.eventLine {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+  top: 12cqh;
+  right: 4cqw;
+  text-align: right;
+  text-transform: uppercase;
+  font-size: 1.63cqh;
+}
+.eventLine .map {
+  width: 8cqh;
+  height: 9cqh;
+  order: 2;
+}
+.eventLine strong {
+  display: block;
+  font: italic 700 3.3cqh "Barlow Condensed";
+  letter-spacing: 0.025em;
+}
+.eventLine span {
+  font-weight: 600;
+  font-size: 1.45cqh;
+  color: #d1daec;
+}
+.soundtrack {
+  position: absolute;
+  right: 4cqw;
+  bottom: 4.2cqh;
+  color: #bdcce1;
+  font-size: 1.65cqh;
+  gap: 0.6em;
+  max-width: 26cqw;
+  overflow: hidden;
+  white-space: nowrap;
+  justify-content: start;
+}
+.soundtrack span {
+  color: #70aeff;
+  font-size: 1.5em;
+}
+nav button.active:before {
+  background: #1259ed;
+  box-shadow: none;
+}
+nav button:before,
+nav button.active:after {
+  transform: skew(-7deg);
+}
+nav button {
+  transition:
+    color 0.16s,
+    transform 0.2s;
+}
+nav button.active {
+  transform: translateX(0.6cqw);
+}
+.panel {
+  animation: reveal 0.18s ease-out;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.1cqh);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+body > canvas,
+#root {
+  aspect-ratio: 16/9;
+  width: min(100dvw, 177.7777778dvh);
+  height: min(56.25dvw, 100dvh);
+  max-height: 100dvh;
+}
+.desk {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: linear-gradient(117deg, #101318 40%, #20242b);
+  font-size: 2.13cqh;
+  animation: reveal 0.22s ease-out;
+}
+.deskHeader,
+.deskHeader button,
+.deskNav button,
+.deskAction,
+.book button,
+.keyChart div {
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+}
+.deskHeader {
+  height: 13%;
+  padding: 0 5%;
+  background: #090c10;
+  border-bottom: 1px solid #fff2;
+}
+.deskHeader h1 {
+  font: italic 700 5.6cqh "Barlow Condensed";
+  text-transform: uppercase;
+}
+.deskHeader h1:before {
+  content: "//";
+  color: #ffda32;
+  margin: 0 1.4cqw;
+  font-size: 1.2em;
+}
+.deskHeader strong {
+  margin-left: auto;
+  text-transform: uppercase;
+  font: italic 700 2.6cqh "Barlow Condensed";
+}
+.deskHeader button,
+.desk p {
+  color: #b8c4d0;
+}
+.deskBody,
+.book {
+  display: grid;
+  margin: 6cqh 5cqw;
+  grid-template-columns: 31% 61%;
+  gap: 8%;
+}
+.deskNav button,
+.book button {
+  width: 100%;
+  border-bottom: 1px solid #fff2;
+  height: 9cqh;
+  padding: 0 1.3cqw;
+  justify-content: start;
+}
+.deskNav button {
+  font: italic 700 3.1cqh "Barlow Condensed";
+  text-transform: uppercase;
+}
+.deskNav svg,
+.book button b {
+  margin-left: auto;
+}
+.desk button.chosen,
+.deskAction {
+  background: #ffda32;
+  color: #111;
+}
+.desk button.chosen small {
+  color: #111;
+}
+.desk button:hover {
+  background: white;
+  color: #141921;
+}
+.deskAction {
+  font: italic 700 2.65cqh "Barlow Condensed";
+  text-transform: uppercase;
+  padding: 1.5cqh 2.1cqw;
+  margin-top: 3cqh;
+}
+.options {
+  animation: reveal 0.2s ease-out;
+}
+.displayStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+}
+.options .setting {
+  min-height: 8.5cqh;
+}
+.options input {
+  accent-color: #ffda32;
+}
+.keyChart {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5cqw;
+  margin-top: 3cqh;
+  font-size: 1.8cqh;
+}
+.keyChart div {
+  border-top: 1px solid #fff2;
+  padding: 1.6cqh 0;
+}
+.totals {
+  margin: 5cqh 5cqw;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  text-transform: uppercase;
+  font-size: 1.7cqh;
+  color: #b9c2cc;
+  letter-spacing: 0.06em;
+}
+.totals > div {
+  border-left: 2px solid #ffda32;
+  padding-left: 1.4cqw;
+}
+.totals b {
+  display: block;
+  color: white;
+  font: italic 700 4.3cqh "Barlow Condensed";
+}
+.book {
+  grid-template-columns: 46% 46%;
+  margin-top: 0;
+}
+.book button {
+  height: 6.55cqh;
+  font-size: 1.92cqh;
+}
+.book h3 {
+  margin-bottom: 1.6cqh;
+}
+.course {
+  text-align: center;
+  background:
+    repeating-linear-gradient(#ffffff08 0 1px, transparent 1px 3cqh),
+    repeating-linear-gradient(90deg, #ffffff08 0 1px, transparent 1px 3cqh);
+}
+.course .map {
+  height: 35cqh;
+  width: 80%;
+  margin-bottom: 1cqh;
+}
+.course p {
+  margin: 0;
+}
+.course button {
+  margin: 2cqh auto;
+  width: auto;
+}
+.selector strong small {
+  font-size: 0.73em;
+  margin-left: 1em;
+  color: #ddd;
+}
+.selector section button {
+  width: 1.26cqw;
+}
+.garage {
+  font-size: 1.86cqh;
+  width: 32cqw;
+  max-height: 82cqh;
+  top: 51%;
+  margin-top: 0;
+  padding-right: 1cqw;
+}
+.garage .setting {
+  min-height: 4.95cqh;
+}
+.garage .tabs button {
+  padding: 0.95cqh 0;
+}
+.garage .tabs {
+  margin-bottom: 1cqh;
+}
+.garage .note,
+.garage p {
+  font-size: 1.66cqh;
+}
+.livery .setting {
+  min-height: 7.5cqh;
+}
+.livery input {
+  width: 54%;
+  padding: 0.6em;
+  background: #172336;
+  border: 1px solid #ffffff38;
+  color: white;
+  font: inherit;
+}
+.livery input[type="color"] {
+  height: 4.9cqh;
+  width: 6cqw;
+  cursor: pointer;
+  padding: 2px;
+}
+.tuneReadout {
+  position: absolute;
+  right: 4cqw;
+  top: 12cqh;
+  display: grid;
+  justify-items: end;
+  gap: 0.33em;
+  font-size: 1.78cqh;
+  color: #e3ebf8;
+  text-shadow: 0 1px 5px #000;
+}
+.tuneReadout b {
+  text-transform: uppercase;
+  color: white;
+}
+#root:has(.garage) header {
+  display: none;
+}
+#root:has(.garage) .inspect {
+  top: 4cqh;
+  bottom: auto;
+}
+.garage .demoButton {
+  margin-top: 1.15cqh;
+}
+.selector {
+  width: max-content;
+}
+.selector strong {
+  white-space: nowrap;
+  font-size: 2.95cqh;
+}
+.selector section {
+  gap: 0.42cqw;
+}
+.tuneReadout {
+  padding: 1.05cqh 1cqw;
+  background: #070b13cc;
+  border-right: 0.23cqw solid #438aff;
+  top: 10.5cqh;
+  right: 3cqw;
+}
+.tuneReadout strong {
+  filter: brightness(1.45);
+}
+.deskNav button:hover small {
+  color: #111;
+}
+.totals b {
+  white-space: nowrap;
+}
+.garage.components .setting {
+  min-height: 4.03cqh;
+  font-size: 1.78cqh;
+}
+.garage.components .setting section {
+  width: 58%;
+}
+.garage.components .setting button {
+  padding: 0.25em 0.4em;
+}
+.garage.components h1 {
+  font-size: 5.3cqh;
+  margin: 0.65cqh 0;
+}
+.garage.components h3 {
+  margin-bottom: 0.9cqh;
+}
+.garage.components .demoButton {
+  height: 4.75cqh;
+}
+.ratioChart {
+  display: flex;
+  gap: 0.33cqw;
+}
+.ratioChart div {
+  display: grid;
+  gap: 0.4cqh;
+  text-align: center;
+  padding: 0.45cqh 0.51cqw;
+  background: #1b3558;
+}
+.ratioChart small {
+  color: #8fbfff;
+}
+.inspect button {
+  padding: 0.77em 0.85em;
+}
+
+.shiftMode {
+  display: flex;
+  align-items: center;
+  gap: 0.3cqw;
+}
+.shiftMode b {
+  margin-right: 1cqw;
+}
+.shiftMode button {
+  padding: 0.45cqh 0.7cqw;
+  background: #152640;
+  border: 1px solid #526681;
+}
+.shiftMode button[aria-pressed="true"] {
+  background: #1265ea;
+  border-color: #348aff;
+}
+.soundtrack {
+  display: flex;
+  align-items: center;
+}
+.homeNav nav button.active {
+  transform: none;
+}
+header .emblem button {
+  width: 4.5cqh;
+  height: 4.5cqh;
+  border: 1px solid #fff3;
+  margin-right: 0.4em;
+}
+header .emblem button svg {
+  width: 2.6cqh;
+  height: 2.6cqh;
+}
+header .driver {
+  border-left: 1px solid #ffffff38;
+  padding-left: 1.45em;
+  letter-spacing: 0.06em;
+}
+.garage {
+  max-height: 92cqh;
+  top: 50%;
+  left: 4.6cqw;
+}
+.garageTeam {
+  display: flex;
+  gap: 1em;
+  width: 100%;
+  justify-content: flex-start;
+  text-transform: uppercase;
+  font: italic 700 2.85cqh "Barlow Condensed";
+  margin: 0 0 1.6cqh;
+}
+.garageTeam i {
+  width: 0.5cqw;
+  height: 2.6cqh;
+  transform: skew(-12deg);
+  filter: brightness(1.7);
+}
+.garageTeam svg {
+  margin-left: auto;
+  font-size: 0.64em;
+  color: #ffda32;
+}
+.garageTeam span {
+  color: #afbdcc;
+}
+.garage .tabs .current {
+  color: #ffe052;
+  border-color: #ffda32;
+  background: linear-gradient(transparent, #ffda321b);
+}
+.garage .rubber button {
+  background: #131923;
+  border-radius: 2px;
+}
+.garage .rubber .chosen,
+.garage .rubber button:hover {
+  background: color-mix(in srgb, var(--compound) 12%, #10141b);
+  box-shadow: inset 0 -2px var(--compound);
+}
+.garage .compoundInfo {
+  background: linear-gradient(90deg, #ffffff0e, transparent);
+}
+.garage input {
+  accent-color: #ffda32;
+}
+.garage .demoButton {
+  background: #ffda32;
+  color: #080b10;
+  border-radius: 0;
+  clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%);
+}
+.garage .demoButton:hover {
+  background: white;
+}
+.inspect {
+  background: #080c12d9;
+  border-radius: 2px;
+}
+.inspect button {
+  font-size: 1.65cqh;
+  gap: 0.5em;
+  height: 5.8cqh;
+  padding: 0 1em;
+}
+.inspect .selected {
+  background: #ffda32;
+  color: #080b10;
+}
+.tuneReadout {
+  border-color: #ffda32;
+  top: 11.8cqh;
+}
+.tuneReadout:empty {
+  display: none;
+}
+.tuneReadout.setupStrip {
+  top: auto;
+  bottom: 5.6cqh;
+  left: 40cqw;
+  right: 4cqw;
+  grid-template-columns: 1.25fr 1fr 1.1fr 0.95fr;
+  justify-items: stretch;
+  gap: 0;
+  padding: 2cqh 0;
+  border: 0;
+  border-top: 1px solid #fff4;
+  background: linear-gradient(90deg, #090d13eb, #090d1399);
+  font-size: 1.55cqh;
+}
+.setupStrip > div {
+  display: grid;
+  gap: 0.35em;
+  padding-left: 1.4cqw;
+}
+.setupStrip > div + div {
+  border-left: 1px solid #fff3;
+}
+.setupStrip small {
+  color: #ffda32;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.setupStrip b {
+  font: italic 700 2.9cqh "Barlow Condensed";
+}
+.setupStrip span {
+  color: #c4cedc;
+}
+.desk.Statistics {
+  background:
+    linear-gradient(90deg, #090c11 0%, #090c11fa 39%, transparent 56%),
+    linear-gradient(
+      180deg,
+      #070a10 12%,
+      #070a10ed 25%,
+      transparent 35%,
+      transparent 69%,
+      #070a10f5 83%
+    );
+  animation: none;
+}
+.Statistics.flatMap {
+  background: #10151d;
+}
+.Statistics .book {
+  grid-template-columns: 43% 55%;
+  gap: 2%;
+}
+.Statistics .course {
+  position: relative;
+  background: none;
+}
+.Statistics .courseInfo {
+  position: absolute;
+  bottom: 0;
+  left: 8%;
+  right: 0;
+  text-align: left;
+}
+.Statistics .courseInfo button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+}
+.Statistics .mapTools {
+  position: absolute;
+  right: 0;
+  top: -3cqh;
+  display: flex;
+  gap: 0.3cqw;
+}
+.Statistics .mapTools button {
+  height: 5cqh;
+  margin: 0;
+  padding: 0;
+  width: 6cqh;
+  background: #0c111beb;
+  justify-content: center;
+  font-weight: 700;
+  border: 1px solid #fff4;
+}
+.Statistics .mapTools button[aria-pressed="true"],
+.Statistics .mapTools button:hover {
+  color: #080b10;
+  background: #ffda32;
+}
+.Statistics .course .map {
+  height: 38cqh;
+  width: 75%;
+  margin-top: 4cqh;
+}
+.unlock,
+nav .unlock {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-left: auto;
+  color: #ffda32;
+  font: 700 1.58cqh "Inter Variable";
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+nav .unlock svg:last-child {
+  visibility: visible;
+  font-size: 0.95em;
+}
+nav button.active .unlock {
+  color: white;
+}
+.hub button:disabled {
+  opacity: 1;
+  color: #9daabb;
+}
+.lockedPart small:not(.unlock) {
+  margin-left: auto;
+  color: #aebacd;
+}
+.lockedPart .unlock {
+  margin-left: 1.15cqw;
+  font-size: 1.46cqh;
+}
+.rewardLine {
+  color: #ffda32;
+  text-align: center;
+  font-size: 1.7cqh;
+  font-weight: 650;
+}
+.exitPrompt {
+  background: #0d131d;
+  color: white;
+  border: 1px solid #fff3;
+  border-top: 3px solid #ffda32;
+  width: 32cqw;
+  padding: 3cqh;
+}
+.exitPrompt::backdrop {
+  background: #03070cc9;
+}
+.homeNav {
+  width: 26cqw;
+  left: 5cqw;
+}
+.homeNav .brand {
+  width: 22cqw;
+  margin-bottom: 4cqh;
+}
+.homeNav nav {
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: 1cqh;
+}
+.homeNav nav button {
+  margin: 0;
+  transform: none;
+  grid-column: span 2;
+  height: 6.1cqh;
+  background: #111923e0;
+  border: 1px solid #ffffff29;
+  font-size: 2.5cqh;
+  padding: 0 1.2cqw;
+  gap: 1em;
+}
+.homeNav nav button:nth-child(-n + 4) {
+  height: 12cqh;
+  grid-column: span 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.76cqh;
+  background: linear-gradient(125deg, #1d2939ed, #101621ee);
+}
+.homeNav nav button:before,
+.homeNav nav button:after {
+  display: none;
+}
+.homeNav nav button svg:first-child {
+  font-size: 0.82em;
+  color: #b6c8db;
+}
+.homeNav nav button:nth-child(-n + 4) > svg:first-child {
+  font-size: 1.06em;
+}
+.homeNav nav button:nth-child(-n + 4) > svg:last-child {
+  position: absolute;
+  right: 1cqw;
+  top: 1.6cqh;
+}
+.homeNav nav button.active {
+  background: linear-gradient(120deg, #1a68ff, #1246c7);
+  border-color: #73adff;
+  box-shadow: inset 0.24cqw 0 white;
+  color: white;
+}
+.homeNav nav button.active svg:first-child {
+  color: white;
+}
+.garage.components {
+  transform: none;
+}
+.partList {
+  display: block;
+  min-height: 43cqh;
+}
+.garage.components .partList .setting {
+  min-height: 4.85cqh;
+}
+.activePart {
+  background: linear-gradient(90deg, #ffda321a, transparent);
+}
+.activePart .setting > span,
+.partEffect strong {
+  color: #ffda32;
+}
+.garage .partEffect {
+  line-height: 1.55;
+  margin: 1.3cqh 0 0;
+}
+.options.mix .setting {
+  min-height: 7cqh;
+}
+/* Parts workbench */
+#root:has(.garage.components) {
+  background: linear-gradient(
+    90deg,
+    #060b12 0%,
+    #080d15 35%,
+    #080d15ed 39%,
+    transparent 51%
+  );
+}
+.garage.components {
+  left: 3.6cqw;
+  top: 4.4cqh;
+  width: 35.5cqw;
+  max-height: 92cqh;
+  padding-right: 0.7cqw;
+}
+.garage.components .partNav {
+  display: grid;
+  grid-template-columns: 1.26fr 1.08fr 1fr 1.15fr 0.88fr 0.78fr;
+  margin: 1.8cqh 0 1.4cqh;
+  gap: 0.4cqh;
+}
+.garage.components .partNav button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55cqh;
+  align-items: center;
+  justify-content: center;
+  font-weight: 650;
+  padding: 0;
+  font-size: 1.52cqh;
+  height: 7.6cqh;
+  color: #d2dbe7;
+  background: #161e29;
+}
+.garage.components .partNav svg {
+  width: 2.55cqh;
+  height: 2.55cqh;
+}
+.garage.components .partNav button:is(:hover, :focus-visible) {
+  background: #2a394d;
+}
+.garage.components .partNav [aria-pressed="true"] {
+  background: #ffda32;
+  color: #080e15;
+}
+.garage.components .partList .setting {
+  min-height: 5.25cqh;
+  font-size: 1.9cqh;
+  padding: 0 0.65cqw;
+  border-color: #ffffff20;
+}
+.garage.components .lockedPart {
+  display: grid;
+  grid-template-columns: 1fr 1.16fr 7.3cqh;
+  gap: 1cqw;
+}
+.garage.components .lockedPart small {
+  margin: 0;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 1.72cqh;
+  font-weight: 540;
+  text-align: right;
+  color: #d6dfeb;
+}
+.garage.components .lockedPart .unlock {
+  color: #f6d65e;
+  font-size: 1.54cqh;
+  justify-content: start;
+  gap: 0.6cqh;
+  font-weight: 680;
+}
+.garage.components .activePart {
+  box-shadow: inset 0.32cqh 0 #ffda32;
+}
+.garage.components .partEffect {
+  display: grid;
+  gap: 0.88cqh;
+  margin: 1.38cqh 0 0;
+  padding: 1.25cqh 0.72cqw;
+  background: #141d29;
+  color: #ccd7e5;
+  font-size: 1.71cqh;
+}
+.partEffect div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.partEffect b {
+  margin-left: 0.35em;
+  font-variant-numeric: tabular-nums;
+  color: white;
+}
+.partEffect .gain {
+  color: #6de8bf;
+}
+.partEffect .cost {
+  color: #ffa57a;
+}
+.garage.components .demoButton {
+  height: 5.5cqh;
+  margin-top: 1.7cqh;
+}
+#root:has(.garage) .inspect {
+  top: 4.4cqh;
+  right: 3.6cqw;
+  left: auto;
+  transform: none;
+  border: 1px solid #ffffff29;
+  background: #080d16ed;
+  align-items: center;
+  border-radius: 0.5cqh;
+}
+.inspect .viewName {
+  font: italic 700 2.65cqh "Barlow Condensed";
+  text-transform: uppercase;
+  min-width: 8.2cqw;
+  text-align: center;
+  padding: 0 0.8cqw;
+}
+.inspect button {
+  width: 5.65cqh;
+  height: 5.65cqh;
+  font-size: 2.3cqh;
+  border: 0;
+  border-left: 1px solid #ffffff24;
+  padding: 0;
+}
+.inspect button svg {
+  width: 2.6cqh;
+  height: 2.6cqh;
+}
+.inspect button:not(.selected):hover {
+  background: #35425a;
+  color: white;
+}
+.tuneReadout.engineTotals {
+  top: auto;
+  bottom: 4.8cqh;
+  left: 45cqw;
+  right: 3.6cqw;
+  grid-template-columns: 1.45fr 1fr 1fr 1fr;
+  justify-items: stretch;
+  border: 0;
+  border-left: 0.42cqh solid #ffda32;
+  background: #090e16ef;
+  padding: 1.65cqh 0;
+  text-align: left;
+  gap: 0;
+}
+.engineTotals div {
+  display: grid;
+  gap: 0.45cqh;
+  padding-left: 1.55cqw;
+}
+.engineTotals div + div {
+  border-left: 1px solid #ffffff36;
+}
+.engineTotals small {
+  font-size: 1.55cqh;
+  letter-spacing: 0.11em;
+  color: #b6c7db;
+}
+.engineTotals b {
+  font: italic 700 3.05cqh "Barlow Condensed";
+}
+.engineTotals div:first-child b {
+  color: #ffda32;
+}
+
+.garage.components .partNav button[aria-pressed="true"]:hover {
+  background: #ffe36a;
+  color: #080e15;
+}
+.lockedPart:focus-visible {
+  outline: 1px solid #ffda32;
+  outline-offset: -1px;
+}
+
+/* Garage component selection and inspection dock */
+.garage.components .partNav button,
+.garage .tabs button,
+.inspect button {
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+.garage.components .partNav button {
+  clip-path: polygon(0 0, 100% 0, 100% 86%, calc(100% - 1.1cqh) 100%, 0 100%);
+  font: italic 700 1.88cqh "Barlow Condensed";
+  text-transform: uppercase;
+  box-shadow: inset 0 0.22cqh #ffffff29;
+}
+.garage.components .partNav button[aria-pressed="true"] {
+  background: linear-gradient(115deg, #ffea72, #ffcc19);
+  box-shadow: inset 0 0.3cqh #fff4b7;
+}
+.garage.components .partList:not(.engineGrid) .setting {
+  margin-bottom: 0.48cqh;
+  min-height: 4.85cqh;
+  background: linear-gradient(105deg, #1c2839, #101925);
+  border: 1px solid #91aaca36;
+}
+.garage.components
+  .partList:not(.engineGrid)
+  .setting:is(:hover, :focus-within) {
+  border-color: #ffda32;
+}
+.garage.components .engineGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.78cqh;
+}
+.engineCard {
+  position: relative;
+  background: linear-gradient(110deg, #202d40, #131d2b);
+  border: 1px solid #a4bddd47;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 1.3cqh),
+    calc(100% - 1.3cqh) 100%,
+    0 100%
+  );
+  transition:
+    background-color 0.14s,
+    border-color 0.14s;
+}
+.oddGrid .engineCard:first-child,
+.engineGrid .partEffect {
+  grid-column: 1/-1;
+}
+.engineCard .partIcon {
+  position: absolute;
+  top: 1cqh;
+  left: 1.3cqh;
+  width: 2.25cqh;
+  height: 2.25cqh;
+  color: #a3b8d2;
+  pointer-events: none;
+}
+.garage.components .engineGrid .setting {
+  height: 10cqh;
+  padding: 0.8cqh 1.1cqh;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 2.55cqh 1fr;
+  row-gap: 1.85cqh;
+  border: none;
+}
+.garage.components .engineGrid:has(.engineCard:nth-child(7)) .setting {
+  height: 9.3cqh;
+  row-gap: 1.5cqh;
+}
+.garage.components .engineGrid .setting > span {
+  grid-area: 1/1/2/3;
+  padding-left: 3.25cqh;
+  color: #bfcfe1;
+  font: italic 700 2.22cqh "Barlow Condensed";
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+.garage.components .engineGrid .setting .unlock {
+  grid-area: 1/2;
+  align-self: center;
+}
+.garage.components .engineGrid .setting section,
+.garage.components .engineGrid .setting small:not(.unlock, .moreParts) {
+  grid-area: 2/1/3/3;
+  width: 100%;
+  color: #fff;
+  font: 650 1.84cqh "Inter Variable";
+  text-align: left;
+}
+.garage.components .engineGrid .setting > small:not(.unlock) {
+  padding-left: 3.25cqh;
+}
+.garage.components .engineGrid .setting button {
+  width: 3.6cqh;
+  height: 3.6cqh;
+  padding: 0;
+  background: #ffffff10;
+  color: white;
+}
+.garage.components .engineGrid .setting button:is(:hover, :focus-visible) {
+  background: #ffda32;
+  color: #080d15;
+}
+.garage.components .engineGrid .activePart {
+  border-color: #ffda32;
+  background: linear-gradient(110deg, #493d1a, #252319);
+}
+.garage.components .engineGrid .activePart :is(.partIcon, .setting > span) {
+  color: #ffdf4e;
+}
+.garage.components .engineGrid .partEffect {
+  margin: 0;
+  border-left: 0.3cqh solid #ffda32;
+}
+.garage.components .engineGrid .moreParts {
+  float: right;
+  line-height: 2.4cqh;
+}
+#root:has(.garage) .inspect {
+  background: none;
+  border: 0;
+  gap: 0.38cqh;
+  border-radius: 0;
+}
+.inspect .viewName,
+.inspect button {
+  background: #0d1624f5;
+  border: 1px solid #ffffff3d;
+  height: 5.6cqh;
+}
+.inspect .viewName {
+  display: grid;
+  place-content: center;
+  border-left: 0.4cqh solid #ffda32;
+}
+.inspect button.selected {
+  background: #ffda32;
+  color: #0d1420;
+}
+.tuneReadout.engineTotals {
+  background: none;
+  border: none;
+  gap: 0.6cqh;
+  padding: 0;
+}
+.engineTotals div {
+  background: linear-gradient(120deg, #101a28fa, #070d17f2);
+  padding: 1.42cqh 0 1.42cqh 1.2cqw;
+  border-top: 0.26cqh solid #8ca7ca;
+  clip-path: polygon(0 0, 100% 0, 100% 82%, calc(100% - 1.6cqh) 100%, 0 100%);
+}
+.engineTotals div:first-child {
+  border-color: #ffda32;
+}
+
+.homeNav nav button {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 1.55cqh),
+    calc(100% - 1.55cqh) 100%,
+    0 100%
+  );
+}
+.homeNav nav button:nth-child(-n + 4) {
+  background:
+    repeating-linear-gradient(
+        115deg,
+        transparent 0 1.1cqh,
+        #ffffff08 1.1cqh 1.6cqh
+      )
+      right / 32% 100% no-repeat,
+    linear-gradient(120deg, #202d40, #101923eb);
+}
+.homeNav nav button.active {
+  background: linear-gradient(110deg, #ffe978, #ffca12);
+  color: #0b111a;
+  border-color: #ffea88;
+  box-shadow: inset 0.28cqw 0 #fff5c2;
+}
+.homeNav nav button.active svg:first-child,
+.homeNav nav button.active .unlock {
+  color: inherit;
+}
+.garage.components .engineGrid {
+  align-content: start;
+}
+.engineCard:hover {
+  border-color: #ffda32;
+}
+.engineCard {
+  cursor: pointer;
+}

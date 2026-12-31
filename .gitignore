@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-server/
+*.log
+.apex-data/
+previews/
+# Third-party songs are not ours to redistribute
+src/music/*
+!src/music/.gitkeep

@@ -1,0 +1,23 @@
+[Unit]
+Description=Formula Racing: Apex race API
+After=network.target
+
+[Service]
+ExecStart=/opt/formula-apex-node/bin/node dist-server/server.js
+WorkingDirectory=/opt/formula-apex
+Environment=NODE_ENV=production PORT=3100 APEX_DATA=/var/lib/formula-apex
+StateDirectory=formula-apex
+StateDirectoryMode=0700
+DynamicUser=yes
+Restart=always
+RestartSec=2
+MemoryMax=2G
+ProtectHome=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

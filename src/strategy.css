@@ -1,0 +1,405 @@
+.strategy {
+  position: absolute;
+  inset: 0;
+  background: #171a1e;
+  isolation: isolate;
+  pointer-events: auto;
+  color: #f8f9fa;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.9cqh;
+  --accent: #ffda32;
+  --muted: #b1b8c1;
+  --line: #ffffff24;
+  --cond: italic 700 2.55cqh "Barlow Condensed", sans-serif;
+  animation: pitIn 0.24s ease-out;
+}
+@keyframes pitIn {
+  from {
+    opacity: 0;
+    transform: translateY(1cqh);
+  }
+}
+.strategy > *,
+.strategy canvas {
+  position: absolute;
+}
+.strategy canvas,
+.strategy .leaders {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.strategy .technical {
+  inset: 12% 52% 15% 0;
+  border-right: 1px solid var(--line);
+  background:
+    linear-gradient(#ffffff08 1px, transparent 1px) 50% 50%/3cqw 3cqw,
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px) 50% 50%/3cqw 3cqw,
+    radial-gradient(ellipse at center, #bdd4e209, transparent 74%);
+}
+.engineerHead,
+.serviceTotal,
+.compoundHead,
+.strategy h4,
+.fuelSet > div,
+.repairSet > div,
+.strategy button,
+.carLabel,
+.metrics,
+.instructions,
+.engineerHead b {
+  display: flex;
+  align-items: center;
+}
+.strategy button {
+  font: inherit;
+  gap: 0.65em;
+  color: inherit;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+.strategy button:hover {
+  color: var(--accent);
+}
+.strategy button:focus-visible {
+  outline: 2px solid white;
+}
+.engineerHead {
+  inset: 0 0 auto;
+  height: 12%;
+  padding: 0 3.8%;
+  gap: 2.3cqw;
+  background: #0f1114;
+  border-bottom: 1px solid var(--line);
+}
+.engineerHead h1,
+.carLabel,
+.compoundHead,
+.strategy h4,
+.reading,
+.serviceTotal,
+.instructions b {
+  font: var(--cond);
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  margin: 0;
+}
+.engineerHead h1 {
+  font-size: 5cqh;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.9cqw;
+}
+.engineerHead h1:before {
+  content: "";
+  width: 0.45cqw;
+  height: 4.3cqh;
+  transform: skew(-16deg);
+  background: var(--accent);
+  box-shadow: -0.65cqw 0 var(--accent);
+}
+.engineerHead button {
+  color: var(--muted);
+  margin-right: 1cqw;
+}
+.engineerHead span {
+  margin-left: auto;
+  color: var(--muted);
+}
+.engineerHead b {
+  gap: 0.65em;
+  border-left: 1px solid var(--line);
+  padding-left: 2cqw;
+}
+.engineerHead b svg {
+  color: var(--accent);
+}
+.carLabel {
+  top: 16%;
+  left: 3.8%;
+  width: 40.5%;
+  font-size: 3.2cqh;
+  gap: 0.65em;
+}
+.carLabel em {
+  color: var(--accent);
+}
+.carLabel span {
+  margin-left: auto;
+  font-size: 2.1cqh;
+}
+.reading {
+  font-size: 2.05cqh;
+  color: var(--muted);
+  width: 9%;
+  line-height: 1;
+}
+.reading strong,
+.serviceTotal strong {
+  display: block;
+  font: italic 700 4.1cqh "Barlow Condensed";
+  letter-spacing: 0;
+}
+.reading em {
+  font-size: 0.65em;
+  margin-left: 0.1em;
+}
+.read0,
+.read2 {
+  left: 4.35%;
+}
+.read1,
+.read3 {
+  right: 56.35%;
+  text-align: right;
+}
+.read0,
+.read1 {
+  top: 27.4%;
+}
+.read2,
+.read3 {
+  top: 63.6%;
+}
+.instructions {
+  left: 3.8%;
+  bottom: 19.2%;
+  gap: 1.3em;
+  color: #d6dae0;
+  font-size: 1.86cqh;
+}
+.instructions b {
+  color: var(--accent);
+  font-size: 2.3cqh;
+}
+.compoundHead,
+.sets,
+.tireData,
+.repairSet,
+.fuelSet {
+  left: 50.7%;
+  width: 45.5%;
+}
+.compoundHead {
+  top: 15%;
+  justify-content: space-between;
+}
+.compoundHead button {
+  font: 600 1.8cqh "Inter Variable";
+  color: var(--muted);
+}
+.compoundHead i {
+  background: #535861;
+  width: 3.6cqh;
+  height: 2cqh;
+  border-radius: 2cqh;
+  padding: 0.3cqh;
+}
+.compoundHead i:after {
+  content: "";
+  display: block;
+  background: #171a1e;
+  width: 1.4cqh;
+  height: 1.4cqh;
+  border-radius: 50%;
+  transition: transform 0.16s;
+}
+.compoundHead [aria-checked="true"] i {
+  background: var(--accent);
+}
+.compoundHead [aria-checked="true"] i:after {
+  transform: translateX(1.6cqh);
+}
+.sets {
+  top: 21%;
+  height: 17.7%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.sets button {
+  position: relative;
+  align-items: end;
+  padding-bottom: 0.7cqh;
+  font: var(--cond);
+  font-size: 2.1cqh;
+  text-transform: uppercase;
+  border-bottom: 0.4cqh solid #ffffff24;
+  gap: 0.4em;
+}
+.sets button:hover,
+.sets button[aria-pressed="true"] {
+  background: linear-gradient(
+    transparent 55%,
+    color-mix(in srgb, var(--ink) 17%, transparent)
+  );
+  border-color: var(--ink);
+  color: white;
+}
+.sets button span,
+.sets button svg {
+  color: var(--ink);
+}
+.sets button span {
+  font-style: normal;
+}
+.sets button svg {
+  position: absolute;
+  right: 5%;
+  top: 1%;
+  width: 1.15em;
+  stroke-width: 3;
+}
+.tireData {
+  top: 41.1%;
+  color: #c6cbd0;
+  font-size: 1.86cqh;
+}
+.metrics {
+  margin-top: 1.45cqh;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 1.75cqh;
+}
+.metrics b {
+  margin-left: 0.3em;
+  color: white;
+}
+.strategy h4 {
+  gap: 0.7em;
+  font-size: 2.35cqh;
+}
+.strategy h4 svg {
+  height: 1em;
+  width: 1em;
+  color: #dce2e8;
+}
+.strategy h4 small {
+  margin-left: auto;
+  font: 500 1.78cqh "Inter Variable";
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.fuelSet,
+.repairSet {
+  border-top: 1px solid var(--line);
+  padding-top: 1.9cqh;
+  top: 50.2%;
+}
+.fuelSet > div,
+.repairSet > div {
+  margin-top: 1.4cqh;
+  gap: 0.7cqw;
+}
+.fuelSet button,
+.repairSet button {
+  height: 4.6cqh;
+  background: #282c32;
+  font-weight: 650;
+}
+.fuelSet button {
+  width: 2.9cqw;
+  font-size: 2.7cqh;
+}
+.fuelSet strong {
+  width: 5.6cqw;
+  text-align: right;
+  font: var(--cond);
+  font-size: 3.15cqh;
+}
+.fuelSet input {
+  appearance: none;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    var(--accent) var(--level),
+    #464b54 var(--level)
+  );
+  height: 0.55cqh;
+  flex: 1;
+  margin: 0 0.3cqw;
+  cursor: pointer;
+}
+.fuelSet input::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.6cqw;
+  height: 2.7cqh;
+  background: white;
+  transform: skew(-9deg);
+}
+.repairSet {
+  top: 64.8%;
+}
+.repairSet button {
+  flex: 1;
+  border: 1px solid var(--line);
+  height: 5.7cqh;
+  font-size: 1.82cqh;
+}
+.repairSet button[aria-pressed="true"] {
+  border-color: #fff;
+  color: #101214;
+  background: #f5f6f8;
+}
+.serviceTotal {
+  inset: auto 0 0;
+  height: 15%;
+  background: #0e1013;
+  border-top: 1px solid var(--line);
+  gap: 1.2cqw;
+  padding: 0 3.8%;
+  color: var(--muted);
+  font-size: 1.95cqh;
+}
+.serviceTotal > svg {
+  font-size: 3cqh;
+  color: var(--accent);
+}
+.serviceTotal > div {
+  width: 8.4cqw;
+}
+.serviceTotal strong {
+  font-size: 3.25cqh;
+  color: white;
+}
+.serviceTotal > div:first-of-type {
+  width: 10cqw;
+  border-right: 1px solid var(--line);
+  margin-right: 1cqw;
+}
+.serviceTotal > div:first-of-type strong {
+  font-size: 4.4cqh;
+  color: var(--accent);
+  line-height: 1;
+}
+.serviceTotal .recommend {
+  margin-left: auto;
+  width: 13cqw;
+}
+.serviceTotal .savePlan {
+  font: var(--cond);
+  font-size: 2.9cqh;
+  color: #141514;
+  background: var(--accent);
+  width: 22cqw;
+  height: 8cqh;
+  justify-content: space-between;
+  padding: 0 1.8cqw;
+  text-transform: uppercase;
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+}
+.serviceTotal .savePlan:hover {
+  background: white;
+  color: black;
+}
+
+.tireData > div:first-child > b {
+  margin-right: 0.65em;
+}
+.sets button[aria-pressed="true"] svg {
+  animation: pitIn 0.15s ease-out;
+}

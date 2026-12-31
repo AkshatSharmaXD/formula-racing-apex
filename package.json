@@ -1,0 +1,46 @@
+{
+  "name": "formula-racing-apex",
+  "version": "1.0.0",
+  "description": "Browser-based 3D formula racing game with live multiplayer, manual pit stops and a tuning garage. Built with Three.js, TypeScript, React and Node.js.",
+  "scripts": {
+    "test": "node damage-test.mjs && node steering-test.mjs && node progression-test.mjs && node check.mjs && node drive.mjs && node security-test.mjs && node session-test.mjs",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:server": "vite build --ssr server.mjs --outDir dist-server",
+    "start": "node server.mjs",
+    "preview": "vite preview",
+    "test:browser": "node qa.mjs",
+    "test:season": "node season.mjs",
+    "test:dist": "node smoke.mjs",
+    "test:tuning": "node tuning.mjs",
+    "test:pit": "node pit-test.mjs",
+    "test:garage": "node garage-test.mjs",
+    "test:display": "node display-test.mjs",
+    "test:security": "node security-test.mjs",
+    "test:multi": "node multi-test.mjs",
+    "test:balance": "node balance.mjs",
+    "test:online": "node multi-test.mjs && node multiplayer-drive.mjs && node multiplayer-lap.mjs"
+  },
+  "private": true,
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/racing-sans-one": "^6.0.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
