@@ -80,6 +80,10 @@ export const cars = [
     stats: [99, 92, 82, 85, 83],
   },
 ];
+// Multiplayer cars differ in looks only. Everyone gets the grid average.
+export const equalStats = cars[0].stats.map((_, i) =>
+  Math.round(cars.reduce((sum, car) => sum + car.stats[i], 0) / cars.length),
+);
 export const boosts = [
   { name: "Blue", color: "#128bff", force: 6, seconds: 4 },
   { name: "Purple", color: "#a039ff", force: 7.5, seconds: 3.2 },

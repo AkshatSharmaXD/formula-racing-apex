@@ -876,7 +876,7 @@ function Multiplayer() {
         </span>
         <span>
           <SlidersHorizontal />
-          Standard upgrades
+          Equal cars
         </span>
       </section>
       {error && <p role="alert">{error}</p>}

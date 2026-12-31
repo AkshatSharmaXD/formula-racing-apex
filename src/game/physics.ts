@@ -95,6 +95,7 @@ export class Driver {
   id: number;
   grid: number;
   line = 0;
+  stats: number[];
   passing?: Driver;
   passLine = 0;
   braking = false;
@@ -103,6 +104,7 @@ export class Driver {
   constructor(grid: number, id: number, name: string) {
     this.name = name;
     this.id = id;
+    this.stats = cars[id].stats;
     this.grid = grid;
     this.d = -grid * 7 - 3;
     this.x = grid % 2 ? 2.7 : -2.7;
@@ -131,7 +133,7 @@ export class Driver {
       height = steps[c.ride];
     const flatSide = flat < 0 ? 0 : flat < 2 ? -1 : 1;
     this.load = throttle;
-    const [power, acc, turn, stop, aero] = cars[this.id].stats;
+    const [power, acc, turn, stop, aero] = this.stats;
     const v = this.speed,
       off = Math.abs(this.x) > 7 && !this.pit && !(right > 11 && this.x > 0),
       wet = damp > 0.35;

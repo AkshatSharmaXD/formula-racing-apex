@@ -4,7 +4,13 @@ import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { mkdirSync } from "node:fs";
 import { Race } from "./src/game/race.ts";
-import { defaults, cars, circuits, patterns } from "./src/game/data.ts";
+import {
+  defaults,
+  cars,
+  circuits,
+  equalStats,
+  patterns,
+} from "./src/game/data.ts";
 import { clamp } from "./src/game/physics.ts";
 import { Route } from "./src/game/path.ts";
 import {
@@ -139,6 +145,7 @@ export function gameService(path = ".apex-data", proxied = false) {
         d: -3 - 7 * i,
         x: i % 2 ? 2.7 : -2.7,
         name: m.name,
+        stats: equalStats,
       });
     });
   }
@@ -226,6 +233,7 @@ export function gameService(path = ".apex-data", proxied = false) {
             ? {
                 ...p,
                 passing: undefined,
+                stats: undefined,
                 finish: m.left && !p.finish ? 999999 : p.finish,
               }
             : undefined,

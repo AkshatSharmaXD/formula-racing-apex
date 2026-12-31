@@ -19,7 +19,7 @@ Every car, circuit and pit crew member is built from code. There are no download
 
 - **Eight circuits** with day, night, rain and dynamic weather
 - **Ten cars**, each with its own bodywork, engine cover and handling
-- **Multiplayer** for 2–8 drivers through a party code or public matchmaking, simulated on the server
+- **Multiplayer** for 2–8 drivers through a party code or public matchmaking, with equal car performance, simulated on the server
 - **Championship, Quick Race, Time Trial and Practice**, with AI rivals and ghost laps
 - **Pit stops** you drive yourself, with tire, fuel and repair choices and an animated crew
 - **Garage** with engines, body kits, gearboxes, nitro and liveries unlocked over 150 levels

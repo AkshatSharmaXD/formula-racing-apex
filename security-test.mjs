@@ -161,6 +161,23 @@ const checks = {
     await call("progress", token, { laps: 200 });
     assert.deepEqual(await mine(), ["Falcons", 3, 1, "#123456"]);
   },
+  async "every multiplayer car performs the same"() {
+    const [a, b] = [await guest(), await guest()];
+    const { code } = await call("create", a, { car: 9, track: 0 });
+    await call("join", b, { code, car: 2 });
+    await call("start", a);
+    const input = { throttle: 1 };
+    let race;
+    do {
+      await call("sync", a, { input });
+      race = await call("sync", b, { input });
+      await settle();
+    } while (race.time < 2.5);
+    const [x, y] = race.members.map((m) => m.state);
+    assert.notEqual(x.id, y.id);
+    assert(x.speed > 10);
+    assert(Math.abs(x.speed - y.speed) < 0.001, `${x.speed} ${y.speed}`);
+  },
   async "guest names cannot be registered"() {
     const body = { name: "Guest-12ab34", password: "local-test-only" };
     assert.match((await call("register", "", body)).error, /reserved/);
