@@ -49,7 +49,7 @@ function number(n, max) {
 // No car averages 60 m/s over a lap, so a faster claim is false.
 const shortestLap = circuits.map((_, i) => new Route(i).length / 60);
 // shortcut: one process simulates every room, run several servers beyond this.
-const capacity = 64;
+const capacity = 100;
 const guestLife = 3 * 86400000;
 const guestCapacity = 20000;
 // Set proxied only when a trusted HTTPS proxy is the sole way in.

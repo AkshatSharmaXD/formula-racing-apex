@@ -75,7 +75,7 @@ deploy/deploy.sh root@SERVER_IP game.example.com
 
 The script tests and builds the game, copies it to `/opt/formula-apex`, starts the race API as a sandboxed systemd service, and adds an nginx site with an HTTPS certificate. It does not edit other nginx sites. Run it again to update. An update ends races in progress.
 
-Accounts are stored in `/var/lib/formula-apex/accounts.sqlite` on the VPS. Include that file in your backups. Use `journalctl -u formula-apex` for logs. One server holds up to 64 online drivers.
+Accounts are stored in `/var/lib/formula-apex/accounts.sqlite` on the VPS. Include that file in your backups. Use `journalctl -u formula-apex` for logs. One server holds up to 100 online drivers.
 
 ## How it works
 
