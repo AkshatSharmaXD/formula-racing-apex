@@ -21,12 +21,13 @@ export function driverHelmet(
   detail: boolean,
   skin = 0,
   glass = 0,
-  identity?: { helmetColor: string; visorColor: string },
+  identity?: { helmetColor: string; visorColor: string; helmetTrim: string },
 ) {
-  const [original, paint, , edge] = skin
+  const [original, graphic, , edge] = skin
     ? [colors[skin], contrasts[skin], "", "#ffffff"]
     : schemes[id];
   const base = (!skin && identity?.helmetColor) || original;
+  const paint = (!skin && identity?.helmetTrim) || graphic;
   const tint = colors[glass] || identity?.visorColor || schemes[id][2];
   const root = new T.Group();
   parent.add(root);

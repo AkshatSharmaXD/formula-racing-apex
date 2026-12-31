@@ -3,14 +3,16 @@ import * as T from "three";
 import { ArrowLeft, Check } from "lucide-react";
 import { mat, mesh, box, label, dispose } from "./game/render";
 import { driverHelmet } from "./game/helmet";
-import { cars, defaults, type Config } from "./game/data";
+import {
+  cars,
+  defaults,
+  driverColors,
+  driverStyles,
+  type Design,
+} from "./game/data";
 import type { Race } from "./game/race";
 import { get, config, set, flush } from "./store";
 
-export type Design = Pick<
-  Config,
-  "suit" | "helmetColor" | "visorColor" | "visor" | "helmetSkin"
->;
 type Pilot = {
   id: number;
   design: Design;
@@ -18,13 +20,62 @@ type Pilot = {
   rank: number;
   self: boolean;
 };
+// Hangs from the helmet, which faces -Z. Falls in front of the shoulders.
+function hair(helmet: T.Group, style: number, color: string) {
+  if (!style) return;
+  const m = mat(color, 0.05, 0.6);
+  const lock = (points: number[][], width: number, braided = false) => {
+    const curve = new T.CatmullRomCurve3(
+      points.map((q) => new T.Vector3(q[0], q[1], q[2])),
+    );
+    const n = braided ? 9 : 14;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n,
+        r = width * (1 - 0.55 * t ** 2),
+        at = curve.getPoint(t);
+      mesh(
+        helmet,
+        new T.SphereGeometry(r, 14, 10),
+        m,
+        at.x,
+        at.y,
+        at.z,
+      ).scale.y = braided ? 0.85 : 1.5;
+    }
+  };
+  for (const s of style === 1 ? [-1] : [-1, 1])
+    lock(
+      [
+        [s * 0.1, -0.1, 0.09],
+        [s * 0.145, -0.2, 0.02],
+        [s * 0.135, -0.31, -0.115],
+        [s * 0.115, -0.47, -0.165],
+      ],
+      style === 3 ? 0.05 : 0.036,
+      style === 2,
+    );
+  if (style === 3)
+    for (const x of [-0.075, 0, 0.075])
+      lock(
+        [
+          [x, -0.08, 0.13],
+          [x * 1.3, -0.25, 0.19],
+          [x * 1.4, -0.45, 0.17],
+        ],
+        0.055,
+      );
+}
 function racer(scene: T.Scene, p: Pilot, x: number, y: number) {
   const root = new T.Group();
   scene.add(root);
   root.position.set(x, y, 0);
   const fabric = mat(p.design.suit || cars[p.id].color, 0.04, 0.68),
     rubber = mat(0x0c111f, 0.12, 0.57),
-    trim = mat(0xf4f6ff, 0.22, 0.34);
+    trim = mat(p.design.trimColor || 0xf4f6ff, 0.22, 0.34),
+    gloves = mat(p.design.gloveColor || 0x0c111f, 0.12, 0.57),
+    boots = mat(p.design.bootColor || 0x0c111f, 0.12, 0.57),
+    woman = p.design.build === 1,
+    style = p.design.suitStyle;
   const helmet = driverHelmet(
     root,
     p.id,
@@ -35,15 +86,26 @@ function racer(scene: T.Scene, p: Pilot, x: number, y: number) {
   );
   helmet.position.set(0, 1.68, 0.03);
   helmet.rotation.y = Math.PI;
+  hair(helmet, p.design.hair, p.design.hairColor || "#3b2419");
   const torso = mesh(
     root,
     new T.LatheGeometry(
       [
         [0.01, 0.84],
-        [0.17, 0.88],
-        [0.155, 1.04],
-        [0.208, 1.31],
-        [0.199, 1.405],
+        ...(woman
+          ? [
+              [0.181, 0.88],
+              [0.172, 0.95],
+              [0.128, 1.09],
+              [0.186, 1.3],
+              [0.169, 1.405],
+            ]
+          : [
+              [0.17, 0.88],
+              [0.155, 1.04],
+              [0.208, 1.31],
+              [0.199, 1.405],
+            ]),
         [0.107, 1.47],
         [0.01, 1.48],
       ].map(([r, h]) => new T.Vector2(r, h)),
@@ -71,56 +133,83 @@ function racer(scene: T.Scene, p: Pilot, x: number, y: number) {
     1.267,
     0.158,
   );
+  if (style === 2)
+    mesh(
+      root,
+      new T.CylinderGeometry(woman ? 0.17 : 0.196, 0.163, 0.05, 32),
+      trim,
+      0,
+      1.185,
+    ).scale.z = 0.72;
   const arms: T.Group[] = [];
   for (const s of [-1, 1]) {
+    const cloth = style === 1 && s > 0 ? trim : fabric,
+      sleeve = style === 3 ? trim : cloth,
+      stripe = cloth === trim ? fabric : trim,
+      cuff = sleeve === trim ? fabric : trim;
     const leg = new T.Group();
     root.add(leg);
     leg.position.set(s * 0.089, 0.91, 0);
     leg.rotation.z = s * 0.086;
     mesh(
       leg,
-      new T.CapsuleGeometry(0.094, 0.276, 6, 16),
-      fabric,
+      new T.CapsuleGeometry(woman ? 0.09 : 0.094, 0.276, 6, 16),
+      cloth,
       0,
       -0.183,
     ).scale.x = 0.91;
-    mesh(leg, new T.CapsuleGeometry(0.079, 0.26, 6, 16), fabric, 0, -0.594);
+    mesh(
+      leg,
+      new T.CapsuleGeometry(woman ? 0.071 : 0.079, 0.26, 6, 16),
+      cloth,
+      0,
+      -0.594,
+    );
+    if (style === 2)
+      mesh(
+        leg,
+        new T.CylinderGeometry(0.096, 0.095, 0.045, 20),
+        trim,
+        0,
+        -0.255,
+      ).scale.x = 0.93;
     box(leg, rubber, 0, -0.397, 0.044, 0.154, 0.18, 0.09, 0.039);
-    box(leg, trim, s * 0.083, -0.187, 0, 0.01, 0.316, 0.036, 0.004);
-    box(leg, rubber, 0, -0.754, 0, 0.153, 0.176, 0.16, 0.035);
-    box(leg, rubber, 0, -0.851, 0.047, 0.164, 0.119, 0.314, 0.047);
+    box(leg, stripe, s * 0.083, -0.187, 0, 0.01, 0.316, 0.036, 0.004);
+    box(leg, boots, 0, -0.754, 0, 0.153, 0.176, 0.16, 0.035);
+    box(leg, boots, 0, -0.851, 0.047, 0.164, 0.119, 0.314, 0.047);
     box(leg, trim, 0, -0.89, 0.047, 0.165, 0.021, 0.31, 0.01);
     box(root, trim, s * 0.145, 1.374, 0.09, 0.064, 0.035, 0.018);
     const arm = new T.Group();
     root.add(arm);
     arms.push(arm);
-    arm.position.set(s * 0.215, 1.354, 0);
+    arm.position.set(s * (woman ? 0.189 : 0.215), 1.354, 0);
+    if (woman) arm.scale.set(0.88, 1, 0.88);
     const up =
       p.rank === 1 || (p.rank === 2 && s < 0) || (p.rank === 3 && s > 0);
     arm.rotation.z = s * (up ? 2.49 : 0.35);
-    mesh(arm, new T.CapsuleGeometry(0.073, 0.183, 6, 16), fabric, 0, -0.094);
-    mesh(arm, new T.CylinderGeometry(0.075, 0.075, 0.035, 20), trim, 0, -0.085);
+    mesh(arm, new T.CapsuleGeometry(0.073, 0.183, 6, 16), sleeve, 0, -0.094);
+    mesh(arm, new T.CylinderGeometry(0.075, 0.075, 0.035, 20), cuff, 0, -0.085);
     const elbow = new T.Group();
     arm.add(elbow);
     elbow.position.y = -0.245;
     elbow.rotation.z = s * (up ? 0.46 : -0.71);
     elbow.rotation.x = up ? -0.26 : -0.47;
-    mesh(elbow, new T.CapsuleGeometry(0.063, 0.185, 5, 16), fabric, 0, -0.099);
+    mesh(elbow, new T.CapsuleGeometry(0.063, 0.185, 5, 16), sleeve, 0, -0.099);
     mesh(
       elbow,
       new T.CylinderGeometry(0.068, 0.065, 0.086, 20),
-      rubber,
+      gloves,
       0,
       -0.192,
     );
     mesh(
       elbow,
       new T.CylinderGeometry(0.069, 0.069, 0.016, 20),
-      trim,
+      cuff,
       0,
       -0.17,
     );
-    box(elbow, rubber, 0, -0.283, 0.01, 0.122, 0.139, 0.119, 0.04);
+    box(elbow, gloves, 0, -0.283, 0.01, 0.122, 0.139, 0.119, 0.04);
     for (let j = 0; j < 4; j++)
       box(
         elbow,
@@ -248,6 +337,14 @@ export function Designer() {
     suit: c.suit || cars[c.car].color,
     helmetColor: c.helmetColor || "#f0f3ff",
     visorColor: c.visorColor || "#ff911b",
+    trimColor: c.trimColor || "#f4f6ff",
+    gloveColor: c.gloveColor || "#0c111f",
+    bootColor: c.bootColor || "#0c111f",
+    helmetTrim: c.helmetTrim || cars[c.car].color,
+    hairColor: c.hairColor || "#3b2419",
+    build: c.build,
+    suitStyle: c.suitStyle,
+    hair: c.hair,
     helmetSkin: 0,
     visor: 0,
   }));
@@ -271,16 +368,44 @@ export function Designer() {
             <ArrowLeft aria-hidden="true" /> Back
           </button>
           <h2>Driver design</h2>
-          {(["suit", "helmetColor", "visorColor"] as const).map((k, i) => (
-            <label key={k}>
-              {["Race suit", "Helmet", "Visor"][i]}
-              <input
-                type="color"
-                value={design[k]}
-                onChange={(e) => setDesign({ ...design, [k]: e.target.value })}
-              />
-            </label>
+          {(["build", "suitStyle", "hair"] as const).map((k, i) => (
+            <div
+              key={k}
+              role="group"
+              aria-label={["Driver", "Suit style", "Hair style"][i]}
+              className="driverStyle"
+            >
+              {driverStyles[k].map((name, j) => (
+                <button
+                  type="button"
+                  key={name}
+                  aria-pressed={design[k] === j}
+                  onClick={() => setDesign({ ...design, [k]: j })}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
           ))}
+          <div className="driverColors">
+            {(
+              Object.entries(driverColors) as [
+                keyof typeof driverColors,
+                string,
+              ][]
+            ).map(([k, name]) => (
+              <label key={k}>
+                {name}
+                <input
+                  type="color"
+                  value={design[k]}
+                  onChange={(e) =>
+                    setDesign({ ...design, [k]: e.target.value })
+                  }
+                />
+              </label>
+            ))}
+          </div>
           <button
             type="button"
             className="launch"

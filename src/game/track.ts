@@ -2,16 +2,24 @@ import { asphalt, hills, wheel } from "./landscape";
 import { skyDome } from "./details";
 import * as T from "three";
 import { Route } from "./path";
-import { mat, mesh, label, scene, box } from "./render";
-export function track(r: Route, weather: number) {
+import { cars } from "./data";
+import { pitBox, pitWidth } from "./strategy";
+import { mat, mesh, label, scene, box, env } from "./render";
+export function track(
+  r: Route,
+  weather: number,
+  teams: { name: string; color: string }[] = cars,
+) {
   const s = scene(),
     night = weather === 3,
-    sea = r.id === 3 || r.id === 7,
+    coast = r.id === 3,
+    port = r.id === 1,
+    sea = coast || port || r.id === 7,
     sand = r.id === 2,
     snow = r.id === 5,
     autumn = r.id === 6,
     marina = r.id === 7,
-    city = r.id === 1 || marina;
+    city = port || marina;
   const sky = [0x81bcf6, 0xc4ced8, 0x758797, 0x122345, 0x96bada][weather];
   s.background = new T.Color(sky);
   s.fog = new T.FogExp2(sky, weather === 2 ? 0.006 : 0.00225);
@@ -52,12 +60,30 @@ export function track(r: Route, weather: number) {
       sea ? 0.23 : 0.95,
     ),
     0,
-    -0.16,
+    sea ? -0.35 : -0.16,
     0,
   );
+  if (sea) {
+    // The studio lights in the shared environment would show as white patches.
+    base.material = Object.assign(mat(0x127c99, 0, 0.23), {
+      envMap: env,
+      envMapIntensity: 0.15,
+    });
+  }
   base.castShadow = false;
   base.receiveShadow = true;
   const road: T.MeshStandardMaterial[] = [];
+  function surface(color: number) {
+    const m = mat(color, 0.06, weather === 2 ? 0.39 : 0.79);
+    // A wet road reflects the sky, not the lights of the shared studio environment.
+    if (weather === 2 || weather === 4) {
+      m.envMap = env;
+      m.envMapIntensity = weather === 2 ? 0.12 : 0.65;
+    }
+    m.side = T.DoubleSide;
+    road.push(m);
+    return m;
+  }
   function strip(
     a: number,
     b: number,
@@ -78,15 +104,13 @@ export function track(r: Route, weather: number) {
     g.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
     g.setIndex(idx);
     g.computeVertexNormals();
-    const m = mat(color, 0.06, weather === 2 ? 0.19 : 0.79);
-    road.push(m);
+    const m = surface(color);
     if (a === -12) {
       const uv = [];
       for (let i = 0; i <= r.length; i++) uv.push(0, i * 0.115, 3, i * 0.115);
       g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
       m.map = asphalt();
     }
-    m.side = T.DoubleSide;
     mesh(s, g, m).castShadow = false;
   }
   strip(-12, 12, 0, 0x414549);
@@ -104,6 +128,7 @@ export function track(r: Route, weather: number) {
       ][r.id],
     );
   }
+  if (port || marina) strip(-33, -12, -0.045, port ? 0x8a9097 : 0x4a515c);
   let seed = 517 + r.id * 71;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const cube = new T.BoxGeometry(),
@@ -226,7 +251,7 @@ export function track(r: Route, weather: number) {
                 );
           }
         }
-      } else if (!sea || side > 0) {
+      } else if (!sea || side > 0 || (coast && rand() < 0.5)) {
         if (city && i % 16 === 0) {
           const h = (marina ? 28 : 10) + rand() * (marina ? 96 : 46);
           if (marina) {
@@ -248,9 +273,9 @@ export function track(r: Route, weather: number) {
             );
         } else if (rand() < 0.55) {
           const h = 4 + rand() * 8,
-            x = side * (18 + rand() * 21);
+            x = side * (18 + rand() * (coast && side < 0 ? 5 : 21));
           add(i, x, h * 0.32, 0.44, h * 0.7, 0.44, 0x58443a);
-          if (sand) {
+          if (sand || coast) {
             for (let j = 0; j < 6; j++)
               add(
                 i + Math.cos(j * 1.047) * 1.4,
@@ -305,9 +330,49 @@ export function track(r: Route, weather: number) {
             }
           }
         }
-      } else if (i % 100 === 0) {
-        const x = -55 - rand() * 25;
-        add(i, x, 0.36, 4, 1.4, 12, white, leaves);
+      } else if (port && i % 16 === 0) {
+        // Quayside: container stacks, a gantry crane and the ship it loads.
+        for (let k = 0; k < 1 + Math.floor(rand() * 3); k++)
+          add(
+            i,
+            -19 - rand() * 1.5,
+            1.2 + k * 2.6,
+            2.5,
+            2.55,
+            12,
+            [0xc8442e, 0x1d6fa5, 0xe0a32e, 0x2f8f6b, 0xd9dde2][
+              Math.floor(rand() * 5)
+            ],
+          );
+        if (i % 160 === 0) {
+          for (const z of [-6, 6]) {
+            for (const x of [-24, -31])
+              add(i + z, x, 11, 0.8, 22, 0.8, 0xd8452c);
+            add(i + z, -27.5, 21, 8, 0.9, 0.9, 0xd8452c);
+          }
+          add(i, -36, 22.4, 34, 1, 1.6, 0xd8452c);
+          add(i, -27.5, 26, 0.7, 8, 0.7, 0xd8452c);
+          add(i, -50, 1.4, 13, 5, 62, 0x263447);
+          add(i, -50, 4.1, 13.2, 0.5, 62.4, 0xc23b2e);
+          add(i + 25, -50, 9, 10, 10, 6, white);
+          for (let z = -22; z < 18; z += 13)
+            for (const x of [-53, -50.2, -47.4])
+              add(
+                i + z,
+                x,
+                6 + rand() * 2.4,
+                2.6,
+                5,
+                12,
+                [0xc8442e, 0x1d6fa5, 0xe0a32e, 0x2f8f6b][
+                  Math.floor(rand() * 4)
+                ],
+              );
+        }
+      }
+      if (sea && side < 0 && i > 122 && i < r.length - 105 && i % 100 === 0) {
+        const x = -72 - rand() * 25;
+        add(i, x, 0.1, 4, 1.4, 12, white, leaves);
         add(i, x, 6, 0.13, 12, 0.13, white);
         add(i + 1.6, x, 6, 0.14, 10, 4, rand() > 0.5 ? white : blue, cone);
       }
@@ -346,28 +411,75 @@ export function track(r: Route, weather: number) {
     s.add(towers, windows);
   }
   hills(s, r, rand);
+  if (port || marina) add(90, -54, -0.4, 36, 1.2, 14, 0x6f7780);
   const ferris = [0, 1, 7].includes(r.id) ? wheel(s, r) : undefined;
 
   // Separate apron, protected fast lane and marked service stalls.
   const yellow = 0xffbc12;
   const pitSign = label("PIT IN  ↗", "#171b22", "#ffcb24");
   const limit = label("72 km/h", "white", "#ad2418");
+  // The pit road leaves the track, widens beside the boxes and joins the track again.
+  const outer = (d: number) => 12 + 11.55 * pitWidth(d);
+  const inner = (d: number) =>
+    d < -91
+      ? 6.95 + (3.5 * (d + 177)) / 86
+      : d > 45
+        ? 6.95 + (3.5 * (141 - d)) / 96
+        : 10.8;
+  function ribbon(
+    from: (d: number) => number,
+    to: (d: number) => number,
+    y: number,
+    color: number,
+  ) {
+    const pts: number[] = [],
+      idx: number[] = [];
+    for (let d = -177; d <= 141; d += 2) {
+      const n = pts.length / 3,
+        h = d < -91 || d > 45 ? y : y - 0.026;
+      pts.push(...r.at(d, from(d), h), ...r.at(d, to(d), h));
+      if (n) idx.push(n - 2, n - 1, n, n, n - 1, n + 1);
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    mesh(s, g, surface(color)).castShadow = false;
+  }
+  ribbon(inner, outer, 0.023, 0x505661);
+  ribbon(
+    (d) => outer(d) - 1.95,
+    (d) => outer(d) - 1.8,
+    0.034,
+    0xe8ebef,
+  );
   for (let d = -177; d <= 141; d += 2) {
-    add(d, 18, -0.073, 12.1, 0.14, 2.38, 0x505661);
-    add(d, 23.55, 0.49, 0.42, 1, 2.24, blue);
+    const slope = Math.atan((outer(d + 1) - outer(d - 1)) / 2);
+    add(d, outer(d), 0.49, 0.42, 1, 2.24 / Math.cos(slope), blue, cube, -slope);
     if (d >= -91 && d <= 45) {
       add(d, 10.5, 0.55, 0.64, 1.1, 2.16, (d + 91) % 12 < 6 ? white : blue);
       add(d, 10.5, 1.115, 0.68, 0.05, 2.14, yellow);
       if ((d + 91) % 6 === 0) add(d, 10.5, 1.72, 0.09, 1.2, 0.09, 0x343940);
       add(d, 10.5, 2.26, 0.08, 0.05, 2.22, 0x485766);
     }
-    for (const x of [12.25, 21.7]) add(d, x, 0.014, 0.15, 0.012, 2.12, white);
-    if ((d + 177) % 6 === 0) add(d, 15.1, 0.025, 0.16, 0.015, 2.8, yellow);
-    if (d < -91 || d > 45) {
-      const join = d < -91 ? (d + 177) / 86 : (141 - d) / 96;
+    const ramp = d < -91 || d > 45;
+    if (!ramp) add(d, 12.25, 0.014, 0.15, 0.012, 2.12, white);
+    if ((d + 177) % 6 === 0)
       add(
         d,
-        6.95 + 3.5 * join,
+        ramp ? (inner(d) + outer(d)) / 2 : 15.1,
+        0.032,
+        0.16,
+        0.012,
+        2.8,
+        yellow,
+        cube,
+        -slope / 2,
+      );
+    if (ramp) {
+      add(
+        d,
+        inner(d),
         0.03,
         0.23,
         0.01,
@@ -378,27 +490,45 @@ export function track(r: Route, weather: number) {
       );
     }
   }
+  const others = ["RACE CONTROL", "MEDICAL", "MARSHALS"];
   for (let d = -84; d < 64; d += 12) {
+    const own = d === -36,
+      team = teams.find((_, i) => pitBox(i) === d),
+      paint = team ? new T.Color(team.color).getHex() : blue,
+      title = team ? team.name.toUpperCase() : others[(d - 36) / 12];
+    if (team) {
+      // Name flag across the lane side of the box, bay lines and a colored floor bar.
+      add(
+        d - 5.7,
+        21.2,
+        3.35,
+        3.2,
+        0.8,
+        0.08,
+        label(title, "#fff", team.color, 256, "#0a0d16"),
+      );
+      add(d, 20.6, 0.012, 0.5, 0.014, 9, paint);
+      if (!own)
+        for (const z of [-4, 4]) add(d + z, 17, 0.012, 5, 0.014, 0.18, paint);
+    }
     add(d, 29, 3.35, 11.6, 6.7, 11.98, 0x242f40);
     add(d, 23.05, 2.25, 0.42, 4.5, 11.94, 0x111826);
     for (let j = 0; j < 3; j++)
       add(d - 5.8 + j * 4, 22.77, 2.15, 0.47, 4.4, 0.23, white);
-    add(d, 23, 5.55, 0.17, 1.5, 11.89, 0x406282);
+    add(d, 23, 5.55, 0.17, 1.5, 11.89, paint);
     add(d, 27, 6.6, 14, 0.26, 12, white);
-    add(d, 22, 4.32, 2.4, 0.18, 12, blue);
+    add(d, 22, 4.32, 2.4, 0.18, 12, paint);
     add(d, 20.79, 4.25, 0.12, 0.09, 10.88, light);
     add(
       d,
       20.71,
-      3.5,
-      5.8,
-      1.15,
+      5.2,
+      6.4,
+      1.6,
       0.08,
-      label(
-        d === -36 ? "YOUR BOX" : "GARAGE " + (8 + d / 12),
-        d === -36 ? "black" : "white",
-        d === -36 ? "#ffce32" : "#142540",
-      ),
+      own
+        ? label("YOUR BOX", "black", "#ffce32")
+        : label(title, "#fff", team?.color ?? "#142540", 512, "#0a0d16"),
       cube,
       -Math.PI / 2,
     );
@@ -406,9 +536,10 @@ export function track(r: Route, weather: number) {
   for (const d of [-40, -32]) add(d, 17, 0.032, 5, 0.014, 0.25, yellow);
   for (const x of [14.5, 19.5]) add(-36, x, 0.032, 0.19, 0.014, 8, yellow);
   for (const d of [-173, -126, -89]) {
-    add(d, 22.5, 2.5, 0.18, 5, 0.16, 0x333846);
-    add(d, 18.4, 4.7, 8.2, 0.16, 0.14, white);
-    add(d, 14, 4.7, 5.2, 1.25, 0.18, d === -89 ? limit : pitSign);
+    const post = outer(d) + 0.5;
+    add(d, post, 2.5, 0.18, 5, 0.16, 0x333846);
+    add(d, post - 4.1, 4.7, 8.2, 0.16, 0.14, white);
+    add(d, post - 6, 4.7, 5.2, 1.25, 0.18, d === -89 ? limit : pitSign);
   }
   add(-36, 17, 4.65, 5.4, 1.25, 0.16, label("STOP  01", "black", "#ffca26"));
   add(-36, 20.3, 4.7, 2, 0.12, 0.14, 0x464e54);

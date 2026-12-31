@@ -26,7 +26,7 @@ try {
         view.sparks[0].root.geometry.drawRange.count,
       ];
       p.speed = 40;
-      p.hit(20, -1);
+      p.hit(27, -1);
       view.draw(0.016, false);
       const damaged = inspect();
       service(p);

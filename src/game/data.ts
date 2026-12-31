@@ -144,6 +144,14 @@ export const defaults = {
   suit: "",
   helmetColor: "",
   visorColor: "",
+  trimColor: "",
+  gloveColor: "",
+  bootColor: "",
+  helmetTrim: "",
+  hairColor: "",
+  build: 0,
+  suitStyle: 0,
+  hair: 0,
   bias: 0,
   rimTint: 0,
   helmetSkin: 0,
@@ -202,6 +210,28 @@ export const defaults = {
   fov: 65,
 };
 export type Config = typeof defaults;
+export const builds = ["Male", "Female"];
+export const suitStyles = ["Classic", "Split", "Bands", "Sleeves"];
+export const hairStyles = ["Hidden", "Ponytail", "Braids", "Long"];
+export const driverStyles = {
+  build: builds,
+  suitStyle: suitStyles,
+  hair: hairStyles,
+};
+export const driverColors = {
+  suit: "Race suit",
+  trimColor: "Suit trim",
+  gloveColor: "Gloves",
+  bootColor: "Boots",
+  helmetColor: "Helmet",
+  helmetTrim: "Helmet graphic",
+  visorColor: "Visor",
+  hairColor: "Hair",
+};
+export type Design = Pick<
+  Config,
+  keyof typeof driverStyles | keyof typeof driverColors | "helmetSkin" | "visor"
+>;
 
 export function livery(id: number, c: Config) {
   const spec = cars[id];

@@ -64,10 +64,15 @@ let syncTime = 0,
   syncGap = 40;
 const down = (a: string, b = "") => Number(held.has(a) || held.has(b));
 // Shift and Ctrl change gears in manual mode, so they fire nitro only in automatic.
+// Some systems and input methods swallow one of these keys. The modifier state on
+// the other key events still shows it.
+let modifier = false;
 const nitroKeys = () =>
   down("KeyN") ||
   (race?.c.auto &&
-    (down("ShiftLeft", "ShiftRight") || down("ControlLeft", "ControlRight")));
+    (modifier ||
+      down("ShiftLeft", "ShiftRight") ||
+      down("ControlLeft", "ControlRight")));
 const brakeInput = (pad: Gamepad | null) =>
   Math.max(down("KeyS", "ArrowDown"), pad?.buttons[6]?.value || 0);
 function controls(sensitivity: number, pad: Gamepad | null): Control {
@@ -473,11 +478,20 @@ addEventListener("keydown", (e) => {
   )
     e.preventDefault();
   held.add(e.code);
+  modifier = e.shiftKey || e.ctrlKey;
   if (!e.repeat) key(e.code);
 });
-addEventListener("keyup", (e) => held.delete(e.code));
+addEventListener("keyup", (e) => {
+  held.delete(e.code);
+  modifier = e.shiftKey || e.ctrlKey;
+  // Releasing two Shift keys together can report only one of them.
+  if (!e.shiftKey) ["ShiftLeft", "ShiftRight"].forEach((k) => held.delete(k));
+  if (!e.ctrlKey)
+    ["ControlLeft", "ControlRight"].forEach((k) => held.delete(k));
+});
 addEventListener("blur", () => {
   held.clear();
+  modifier = false;
   if (get().page === "Drive" && !race?.preview) pause();
 });
 addEventListener("pointerdown", (e) => {

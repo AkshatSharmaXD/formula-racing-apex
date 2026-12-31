@@ -149,6 +149,7 @@ export class Studio {
       c.helmetSkin,
       c.helmetColor,
       c.visorColor,
+      c.helmetTrim,
       c.visor,
       c.finish,
       c.lettering,

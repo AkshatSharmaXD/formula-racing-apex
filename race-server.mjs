@@ -3,13 +3,15 @@ import { DatabaseSync } from "node:sqlite";
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { mkdirSync } from "node:fs";
-import { Race } from "./src/game/race.ts";
+import { Race, dnf, parkGap } from "./src/game/race.ts";
 import {
   defaults,
   cars,
   circuits,
   equalStats,
   patterns,
+  driverColors,
+  driverStyles,
 } from "./src/game/data.ts";
 import { clamp } from "./src/game/physics.ts";
 import { Route } from "./src/game/path.ts";
@@ -202,11 +204,13 @@ export function gameService(path = ".apex-data", proxied = false) {
       return;
     room.time += dt;
     for (const m of room.members) {
-      if (m.left || m.race.p.finish) continue;
-      const lap = m.race.p.lap;
+      const { lap, finish } = m.race.p;
+      if (m.left && !finish) continue;
       m.race.step(dt, Date.now() - m.last > 650 ? neutral : m.input);
       if (m.race.p.lap > lap) credit(m.user, 50);
-      if (m.race.p.finish) {
+      if (!finish && m.race.p.finish) {
+        const ahead = room.members.filter((o) => o !== m && o.race.p.finish);
+        m.race.p.park += parkGap * ahead.length;
         credit(m.user, 100);
         room.deadline ??= room.time + 45;
       }
@@ -219,7 +223,9 @@ export function gameService(path = ".apex-data", proxied = false) {
     if (
       room.time > room.deadline ||
       room.time > 900 ||
-      room.members.every((m) => m.left || m.race.p.finish)
+      room.members.every(({ left, race: { p } }) =>
+        p.finish ? !p.speed : left,
+      )
     ) {
       room.done = true;
       for (const m of room.members) if (!m.race.p.finish) m.left = true;
@@ -278,7 +284,7 @@ export function gameService(path = ".apex-data", proxied = false) {
                 ...p,
                 passing: undefined,
                 stats: undefined,
-                finish: m.left && !p.finish ? 999999 : p.finish,
+                finish: m.left && !p.finish ? dnf : p.finish,
               }
             : undefined,
         };
@@ -513,9 +519,15 @@ export function gameService(path = ".apex-data", proxied = false) {
         car,
         pattern: garage ? number(b.pattern, patterns.length - 1) : 0,
         design: {
-          suit: color(b.suit, ""),
-          helmetColor: color(b.helmetColor, ""),
-          visorColor: color(b.visorColor, ""),
+          ...Object.fromEntries(
+            Object.keys(driverColors).map((k) => [k, color(b[k], "")]),
+          ),
+          ...Object.fromEntries(
+            Object.entries(driverStyles).map(([k, names]) => [
+              k,
+              number(b[k], names.length - 1),
+            ]),
+          ),
           helmetSkin,
           visor,
         },

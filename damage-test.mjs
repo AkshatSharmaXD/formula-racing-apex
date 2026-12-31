@@ -16,7 +16,7 @@ const hit = (s) => {
 };
 const a = hit(6),
   b = hit(12),
-  c = hit(19);
+  c = hit(27);
 assert(a.dents[0] < b.dents[0] && b.damage < c.damage);
 assert.equal(b.flat, -1);
 assert.equal(c.flat, 0);
@@ -127,7 +127,8 @@ for (const [compound, minLaps] of [
     Math.round(v.wear * 100) + "% used",
   );
 }
-assert.equal(hit(15).flat, -1);
+assert.equal(hit(22).flat, -1);
+assert(hit(12).damage < 0.15);
 
 // Burst tires can be changed beside the track, at a higher cost than in the pits.
 {
@@ -172,4 +173,45 @@ assert.equal(hit(15).flat, -1);
   run(60, { brake: 1, steer: 1 });
   assert(Math.abs(p.x) <= 10.9 && p.lap === 0);
   console.log("Roadside tire change and reverse passed");
+}
+// After the flag every car rolls on, parks on the run-off without touching
+// another parked car, and switches its engine off. Results do not change.
+for (const speed of [3, 45, 88]) {
+  const { Race } = await import("./src/game/race.ts");
+  const r = new Race({ ...defaults, laps: 1, track: 7 }, 0);
+  const idle = { throttle: 0, brake: 0, steer: 0, slide: false, boost: false };
+  const L = r.route.length;
+  r.time = 1;
+  r.field.forEach((v, i) => {
+    Object.assign(v, { d: L - 1 - i * 8, x: i % 2 ? 6 : -6, speed, split: 2 });
+  });
+  let last = 0;
+  const finish = new Map();
+  for (
+    let i = 0;
+    i < 40 * 120 && r.field.some((v) => !v.park || v.speed);
+    i++
+  ) {
+    r.step(1 / 120, idle);
+    for (const v of r.field)
+      if (v.finish && !finish.has(v)) finish.set(v, [v.finish, v.d]);
+      else if (v.finish && v.speed) last = r.time;
+    if (!finish.has(r.p)) r.p.speed = speed;
+  }
+  assert.equal(finish.size, 10);
+  const parked = [...r.field].sort((a, b) => a.d - b.d);
+  parked.forEach((v, i) => {
+    assert.equal(finish.get(v)[0], v.finish);
+    assert(v.d > finish.get(v)[1] + 170 && v.lap === 1);
+    assert(v.speed === 0 && v.rpm === 0);
+    assert(v.x > -9.5 && v.x < -7.5, `parked at ${v.x}`);
+    if (i) assert(v.d - parked[i - 1].d > 6);
+  });
+  console.log(
+    "Parked after the flag at",
+    speed,
+    "m/s in",
+    last.toFixed(1),
+    "s",
+  );
 }

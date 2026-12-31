@@ -31,6 +31,29 @@ const snap = async (name) => {
 };
 try {
   await page.goto("http://localhost:5194/");
+  // A guest can design a driver too, and the design survives a reload.
+  await press("Play as guest");
+  await press("Select team");
+  await press("Drivers");
+  await press("Female");
+  await press("Braids");
+  await page.getByLabel("Gloves").fill("#ff2d78");
+  await snap("guest-pilot");
+  await press("Apply design");
+  await page.evaluate(async () => {
+    await (await import("/src/store.ts")).flush();
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Drivers" }).waitFor();
+  assert.deepEqual(
+    await page.evaluate(async () => {
+      const { c } = (await import("/src/store.ts")).get();
+      return [c.build, c.hair, c.gloveColor];
+    }),
+    [1, 2, "#ff2d78"],
+  );
+  await page.context().clearCookies();
+  await page.reload();
   await press("Create account");
   assert.equal(await page.locator(".designDialog").count(), 0);
   await page.locator('[name="name"]').fill("PilotCheck");

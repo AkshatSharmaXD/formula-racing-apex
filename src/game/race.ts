@@ -1,5 +1,12 @@
 import { contacts } from "./contact.ts";
-import { beginService, tickService, burn, progress } from "./strategy.ts";
+import {
+  beginService,
+  tickService,
+  burn,
+  progress,
+  pitBox,
+  pitWidth,
+} from "./strategy.ts";
 import { Driver, roadside, wrap, type Control } from "./physics.ts";
 import { Route } from "./path.ts";
 import { pilot } from "./ai.ts";
@@ -16,6 +23,9 @@ export const names = [
   "S. Brooks",
   "E. Vogel",
 ];
+export const parkGap = 24;
+// Finish time the server reports for a driver who did not finish.
+export const dnf = 999999;
 export type Sample = [number, number, number, number];
 export type ServiceChoice =
   Pick<Driver, "next" | "repair" | "targetFuel" | "changeTires"> | "skip";
@@ -151,6 +161,16 @@ export class Race {
       this.p.x = 0;
     }
   }
+  // Once parked, a multiplayer driver watches a rival who is still moving.
+  get watching() {
+    if (!this.online || !this.p.finish || this.p.speed) return 0;
+    return Math.max(
+      0,
+      this.field.findIndex(
+        (v) => v !== this.p && (!v.finish || (v.finish !== dnf && v.speed > 0)),
+      ),
+    );
+  }
   get order() {
     return [...this.field].sort((a, b) =>
       a.finish && b.finish
@@ -180,7 +200,10 @@ export class Race {
       L = r.length,
       c = this.c;
     for (const v of this.field) {
-      if (v.finish) continue;
+      if (v.finish) {
+        v.coast(dt, r.curvature(v.d));
+        continue;
+      }
       const player = v === this.p;
       if (v.service > 0) {
         tickService(v, dt);
@@ -193,6 +216,9 @@ export class Race {
         v.reset();
         v.x = verge;
         v.repairing = roadside;
+        v.gear = 1;
+        v.rpm = 3200;
+        v.load = 0;
       }
       if (v.repairing) {
         v.repairing = Math.max(0, v.repairing - dt);
@@ -231,6 +257,7 @@ export class Race {
         if (v.pit === 1 && z > -32) v.pit = 2;
         if (v.pit === 2 && z >= 46 && (v.x < 7 || z >= 140)) v.pit = 0;
       } else {
+        const box = pitBox(this.field.indexOf(v));
         if (
           !v.pit &&
           d > L - 158 &&
@@ -246,9 +273,9 @@ export class Race {
           v.pit = 1;
           v.pitStartX = v.x;
         }
-        if (v.pit === 1 && d > L - 36) {
+        if (v.pit === 1 && z >= box) {
           v.x = 17;
-          v.d = (v.lap + 1) * L - 36;
+          v.d += box - z;
           beginService(v);
           continue;
         }
@@ -265,13 +292,7 @@ export class Race {
         const split = z >= -91 && z < 46;
         const left = v.pit && split ? 12 : -10.9;
         const right =
-          v.pit || fork
-            ? z > 65
-              ? 22 - 11.1 * progress(z, 65, 140)
-              : 22
-            : split
-              ? 9
-              : 10.9;
+          v.pit || fork ? 10.9 + 11.1 * pitWidth(z) : split ? 9 : 10.9;
         v.drive(
           dt,
           input,
@@ -320,7 +341,10 @@ export class Race {
         v.skid = false;
         v.line = v.x;
         if (entering)
-          v.speed = Math.min(v.speed, Math.sqrt(Math.max(4, (-36 - z) * 24)));
+          v.speed = Math.min(
+            v.speed,
+            Math.sqrt(Math.max(4, (pitBox(this.field.indexOf(v)) - z) * 24)),
+          );
       }
       if (before < 0 && v.d >= 0) {
         v.start = v.last = this.time;
@@ -353,8 +377,10 @@ export class Race {
             this.valid = true;
           }
           if (this.mode < 2 && v.lap === c.laps) {
+            // Later finishers pass the parked cars and stop beyond them.
+            const place = this.field.filter((o) => o.finish).length;
             v.finish = crossing + v.penalty;
-            v.speed = 0;
+            v.park = v.d + 180 + parkGap * place;
           }
         }
       }

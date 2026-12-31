@@ -174,6 +174,24 @@ const checks = {
     await call("progress", token, { laps: 200 });
     assert.deepEqual(await mine(), ["Falcons", 3, 1, "#123456"]);
   },
+  async "a party accepts only valid driver designs"() {
+    const token = await guest();
+    const design = async (look) =>
+      (await call("create", token, look)).members[0].design;
+    const good = { build: 1, suitStyle: 3, hair: 2, gloveColor: "#ff2d78" };
+    const seen = await design(good);
+    for (const k in good) assert.equal(seen[k], good[k]);
+    const bad = await design({
+      build: 9,
+      suitStyle: "x",
+      hair: -4,
+      gloveColor: "url(x)",
+      hairColor: { a: 1 },
+    });
+    assert([0, 1].includes(bad.build) && bad.suitStyle === 0);
+    assert.equal(bad.hair, 0);
+    assert.equal(bad.gloveColor + bad.hairColor, "");
+  },
   async "every multiplayer car performs the same"() {
     const [a, b] = [await guest(), await guest()];
     const { code } = await call("create", a, { car: 9, track: 0 });

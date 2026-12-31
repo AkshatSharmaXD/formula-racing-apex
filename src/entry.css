@@ -770,7 +770,7 @@
   color: white;
   padding: 0;
   margin: auto;
-  width: calc(54 * var(--w));
+  width: calc(62 * var(--w));
 }
 .designDialog::backdrop {
   background: #040810dc;
@@ -779,13 +779,34 @@
 .pilotGrid {
   display: grid;
   grid-template-columns: 55% 45%;
-  height: calc(60 * var(--h));
+  height: calc(78 * var(--h));
   text-align: left;
 }
 .pilotGrid section {
   display: grid;
   padding: calc(2 * var(--h)) calc(2 * var(--w)) calc(4 * var(--h));
   gap: calc(1.2 * var(--h));
+}
+.driverStyle {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: calc(0.4 * var(--w));
+}
+.driverStyle button {
+  background: #192537;
+  border: 1px solid #35465c;
+  height: calc(4.7 * var(--h));
+  font: 600 calc(1.7 * var(--h)) Arial;
+}
+.driverStyle button[aria-pressed="true"] {
+  background: #ffda32;
+  color: #090d15;
+}
+.driverColors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(0.8 * var(--h)) calc(0.5 * var(--w));
 }
 .pilotGrid .back {
   place-self: start;

@@ -76,6 +76,7 @@ export class Driver {
   sectors: number[] = [];
   last = 0;
   finish = 0;
+  park = 0;
   pit = 0;
   awaitingService = false;
   service = 0;
@@ -389,6 +390,32 @@ export class Driver {
     this.d += advance * dt;
     this.roll += (v * dt) / 0.36;
   }
+  // After the flag, slow down, pull onto the run-off and switch the engine off.
+  coast(dt: number, k: number) {
+    const left = this.park - this.d;
+    this.load = this.lock = this.scrape = this.brakePressure = this.steer = 0;
+    this.skid = this.firing = this.drs = this.braking = false;
+    this.impact = Math.max(0, this.impact - dt);
+    this.spin = Math.max(0, this.spin - dt);
+    if (left < 0.1) {
+      this.speed = this.side = this.rpm = 0;
+      return;
+    }
+    const goal = Math.min(Math.max(this.speed, 20), Math.sqrt(14 * left));
+    this.braking = goal < this.speed;
+    this.speed += clamp(goal - this.speed, -30 * dt, 6 * dt);
+    const v = Math.max(0.3, this.speed),
+      lane = left < 34 ? -8.5 : clamp(this.x, -1, 2);
+    this.side = clamp((lane - this.x) * 2.5, -0.45 * v, 0.45 * v);
+    const ease = 1 - Math.exp(-dt * 6);
+    this.yaw += (Math.atan(this.side / v) - this.yaw) * ease;
+    this.slip -= this.slip * ease;
+    this.x += this.side * dt;
+    this.d += (v * dt) / Math.max(0.6, 1 - k * this.x);
+    this.roll += (v * dt) / 0.36;
+    this.gear = clamp(Math.ceil(v / 11), 1, 8);
+    this.rpm = 3200 + v * 110;
+  }
   hit(normalSpeed: number, side = 1, rear = false, reducedMass = this.mass) {
     if (this.impact > 0 || normalSpeed < 0.6) return;
     // Lost normal kinetic energy, with coefficient of restitution 0.18.
@@ -399,10 +426,10 @@ export class Driver {
     this.dents[corner] = clamp(
       this.dents[corner] + Math.sqrt((2 * joules) / 1800000),
       0,
-      0.24,
+      0.3,
     );
-    this.damage = clamp(this.damage + joules / 205000, 0, 1);
-    if (joules > 120000 * (1 - 0.4 * this.wear)) this.punctures[corner] = true;
+    this.damage = clamp(this.damage + joules / 600000, 0, 1);
+    if (joules > 240000 * (1 - 0.4 * this.wear)) this.punctures[corner] = true;
     if (reducedMass === this.mass)
       this.speed = Math.sqrt(
         Math.max(0, this.speed ** 2 - (2 * joules) / this.mass),

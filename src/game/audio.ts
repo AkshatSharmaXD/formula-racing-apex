@@ -196,7 +196,7 @@ export function sound(c: Config, r: Race | undefined, brake: boolean) {
     loop("rain", 0);
     loop("crowd", 0);
   }
-  if (!p || !r || p.job) {
+  if (!p || !r || p.job || (p.finish && !p.speed)) {
     for (const v of [
       exhaust,
       bank,

@@ -31,7 +31,8 @@ export function hills(s: T.Scene, r: Route, rand: () => number) {
   // Keep a flat safety margin around the track, then raise the surrounding terrain.
   const n = 128,
     step = 10,
-    dist = new Float32Array((n + 1) ** 2).fill(1000);
+    dist = new Float32Array((n + 1) ** 2).fill(1000),
+    inside = new Float32Array(dist.length);
   for (let i = 0; i < r.length; i += 6) {
     const v = r.points[i],
       u = (v.x - 170) / step + n / 2,
@@ -43,7 +44,12 @@ export function hills(s: T.Scene, r: Route, rand: () => number) {
         z++
       ) {
         const index = z * (n + 1) + x;
-        dist[index] = Math.min(dist[index], Math.hypot(x - u, z - w) * step);
+        const d = Math.hypot(x - u, z - w) * step;
+        if (d >= dist[index]) continue;
+        dist[index] = d;
+        // Every circuit runs clockwise, so the infield is on the right.
+        const a = r.angles[i];
+        inside[index] = (x - u) * Math.cos(a) + (z - w) * Math.sin(a);
       }
   }
   const geo = new T.PlaneGeometry(n * step, n * step, n, n).rotateX(
@@ -52,24 +58,52 @@ export function hills(s: T.Scene, r: Route, rand: () => number) {
   const pos = geo.getAttribute("position"),
     colors = [],
     alpine = r.id === 5,
-    sand = r.id === 2;
+    sand = r.id === 2,
+    coast = r.id === 3,
+    sea = [1, 3, 7].includes(r.id);
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i),
       z = pos.getZ(i),
       d = dist[i];
-    const amp = [0.44, 0.32, 0.49, 0.13, 0.69, 0.77, 0.44, 0.1][r.id];
-    const ridge =
-      0.74 +
-      0.22 * Math.sin(x * 0.032 + Math.cos(0.023 * z)) +
-      0.16 * Math.cos(z * 0.051) +
-      0.21 * Math.sin(0.071 * x + 0.038 * z) +
-      rand() * 0.13;
+    const amp = [0.44, 0.32, 0.27, 0.13, 0.69, 0.77, 0.44, 0.1][r.id];
+    const ridge = sand
+      ? // Long wind-blown crests instead of rock.
+        0.5 +
+        0.3 * (1 - Math.abs(Math.sin(x * 0.017 + z * 0.009))) +
+        0.2 * Math.sin(z * 0.021 - x * 0.012)
+      : 0.74 +
+        0.22 * Math.sin(x * 0.032 + Math.cos(0.023 * z)) +
+        0.16 * Math.cos(z * 0.051) +
+        0.21 * Math.sin(0.071 * x + 0.038 * z) +
+        rand() * 0.13;
     const h = Math.max(0, Math.min(238, d - 47)) * amp * ridge;
-    pos.setY(i, h - 1);
-    const color = new T.Color(
-      sand ? 0xd1925a : alpine ? 0x657384 : r.id === 6 ? 0x85572d : 0x465e51,
+    // A beach or a quay meets open sea outside the lap. The infield is dry land.
+    const beach = sea && inside[i] <= 0;
+    pos.setY(
+      i,
+      beach
+        ? -0.08 -
+            Math.max(0, Math.min(60, d - (coast ? 27 : 17))) *
+              (coast ? 0.11 : 0.6)
+        : sea
+          ? h - 0.08
+          : h - 1,
     );
-    if (sand && Math.floor(h / 11) % 2) color.multiplyScalar(0.81);
+    const color = new T.Color(
+      beach
+        ? coast
+          ? 0xe6cd98
+          : 0x5a616b
+        : coast
+          ? 0x5f8f45
+          : sand
+            ? 0xd1925a
+            : alpine
+              ? 0x657384
+              : r.id === 6
+                ? 0x85572d
+                : 0x465e51,
+    );
     if ((h > 88 && r.id === 4) || (alpine && h > 58 + rand() * 32))
       color.set(0xe1f4ff);
     else if (!alpine && !sand && h > 43)
@@ -80,7 +114,7 @@ export function hills(s: T.Scene, r: Route, rand: () => number) {
   geo.computeVertexNormals();
   const m = mat(0xffffff, 0, 1);
   m.vertexColors = true;
-  m.flatShading = true;
+  m.flatShading = !sand;
   mesh(s, geo, m, 170).castShadow = false;
 }
 

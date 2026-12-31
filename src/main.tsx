@@ -1749,7 +1749,8 @@ function HUD() {
       </div>
       <div className="signal">
         {r.online && r.p.finish ? (
-          "Finished · Waiting for other drivers"
+          `Finished P${i + 1}` +
+          (r.watching ? " · Watching " + r.field[r.watching].name : "")
         ) : r.online && r.online.members.some((m) => !m.ready && !m.left) ? (
           "Waiting for grid"
         ) : time < 0 ? (

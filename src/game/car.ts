@@ -132,7 +132,13 @@ export function vehicle(
     return mesh(body, g, m === main ? painted : m);
   }
   const logo = label((c.teamName ? c.teamName : spec.name).toUpperCase()),
-    number = label(String(detail && c.raceNumber ? c.raceNumber : num));
+    number = label(
+      String(detail && c.raceNumber ? c.raceNumber : num),
+      "#fff",
+      "",
+      512,
+      "#0a0d16",
+    );
   function decal(
     m: T.Material,
     x: number,
@@ -694,7 +700,8 @@ export function vehicle(
   decal(logo, 0, 1.075, 2.19, 1.19, 0.148, Math.PI, pitch);
   if (!detail || !c.driver)
     decal(logo, 0, 1.082, 2.269, 1.19, 0.148, 0, -pitch);
-  decal(number, 0, 0.488, -1.994, 0.71, 0.43, Math.PI, -1.36);
+  // Above the nose stripes, which would otherwise cover the digits.
+  decal(number, 0, 0.505, -1.994, 0.71, 0.43, Math.PI, -1.344);
   if (id === 0)
     shell(mat(0xffca16), [
       [-2.776, 0.001, 0.2, 0.002],

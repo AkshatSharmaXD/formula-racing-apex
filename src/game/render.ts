@@ -64,7 +64,13 @@ export function box(
     z,
   );
 }
-export function label(text: string, color = "#fff", bg = "", size = 512) {
+export function label(
+  text: string,
+  color = "#fff",
+  bg = "",
+  size = 512,
+  outline = "",
+) {
   const c = document.createElement("canvas");
   c.width = size;
   c.height = size / 4;
@@ -76,6 +82,12 @@ export function label(text: string, color = "#fff", bg = "", size = 512) {
   a.textAlign = "center";
   a.textBaseline = "middle";
   a.font = "italic 1000 " + size * 0.25 + "px Arial";
+  if (outline) {
+    a.strokeStyle = outline;
+    a.lineWidth = size * 0.022;
+    a.lineJoin = "round";
+    a.strokeText(text, size / 2, size * 0.136, size * 0.97);
+  }
   a.fillStyle = color;
   a.fillText(text, size / 2, size * 0.136, size * 0.97);
   const map = new T.CanvasTexture(c);

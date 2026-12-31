@@ -15,10 +15,7 @@ export type Room = {
     team: string;
     raceNumber: number | string;
     pattern: number;
-    design: Pick<
-      import("./game/data").Config,
-      "suit" | "helmetColor" | "visorColor" | "helmetSkin" | "visor"
-    >;
+    design: import("./game/data").Design;
     car: number;
     paint: string;
     accent: string;

@@ -1,5 +1,5 @@
 import { fit } from "./tires";
-import { defaults } from "./data";
+import { defaults, cars } from "./data";
 import { Sparks, deform } from "./damage";
 import { steps } from "./series";
 import { compounds } from "./strategy";
@@ -10,7 +10,7 @@ import { pitScene } from "./pit";
 import { track } from "./track";
 import { vehicle } from "./car";
 import { aspect, dispose, renderer, mat, widen } from "./render";
-import { Race } from "./race";
+import { Race, dnf } from "./race";
 import { clamp } from "./physics";
 export class View {
   race: Race;
@@ -77,7 +77,17 @@ export class View {
   constructor(r: Race) {
     this.ghost = vehicle(r.c.car, r.c.paint, false);
     this.race = r;
-    this.world = track(r.route, r.c.weather);
+    this.world = track(
+      r.route,
+      r.c.weather,
+      cars.map((_, i) => {
+        const m = r.online?.members[i],
+          car = cars[r.field[i]?.id ?? (r.c.car + i) % cars.length];
+        return m
+          ? { name: m.team, color: m.paint }
+          : { name: (!i && r.c.teamName) || car.name, color: car.color };
+      }),
+    );
     this.models = r.field.map((v, i) => {
       const m = vehicle(
         v.id,
@@ -139,13 +149,15 @@ export class View {
     this.world.s.add(this.smoke.root, ...this.sparks.map((s) => s.root));
   }
   draw(dt: number, brake: boolean, alpha = 1) {
-    const { route: r, field, c, p, time, ghost } = this.race,
-      { s, sun } = this.world;
-    const player = this.pose(0, alpha);
+    const { route: r, field, c, time, ghost, watching } = this.race,
+      { s, sun } = this.world,
+      p = field[watching],
+      cam = watching ? 0 : c.cam;
+    const player = this.pose(watching, alpha);
     const a =
         r.heading(player.d) +
         player.yaw +
-        ([1, 2, 5].includes(c.cam) ? p.slip : 0),
+        ([1, 2, 5].includes(cam) ? p.slip : 0),
       here = r.at(player.d, player.x);
     this.world.dome.position.copy(here);
     if (this.world.ferris) this.world.ferris.rotation.z = time * 0.062;
@@ -160,12 +172,12 @@ export class View {
       this.models[i].flame.visible = v.firing;
       this.models[i].flame.scale.z = 1 + 0.21 * Math.sin(time * 99);
       this.models[i].frontWing.rotation.z = (v.dents[0] - v.dents[2]) * 0.45;
-      root.visible = !v.finish || !i;
+      root.visible = v.finish !== dnf || !i;
       root.position.copy(r.at(pose.d, pose.x));
       root.rotation.y = -dir - v.slip + pose.spin * 5.02655;
       if (i && root.position.distanceToSquared(here) > 250 ** 2)
         root.visible = false;
-      helmet.visible = !!i || c.cam !== 1;
+      helmet.visible = !!i || cam !== 1;
       deform(this.models[i], v);
       wheels.forEach((w, j) => {
         const burst = v.punctures[j];
@@ -181,7 +193,10 @@ export class View {
           if (!burst) fit(w, v.compound);
         }
         w.position.y = burst ? 0.257 : 0.36;
-        w.rotation.z = burst ? 0.055 * Math.sin(pose.roll * 2) : 0;
+        // A bent rim wobbles as it turns.
+        w.rotation.z = burst
+          ? 0.055 * Math.sin(pose.roll * 2)
+          : v.dents[j] * 0.5;
         w.rotation.order = "YXZ";
         w.rotation.x = -pose.roll * (burst ? 1.38 : 1);
         if (!(j % 2)) w.rotation.y = -v.steer * 0.25;
@@ -243,7 +258,10 @@ export class View {
         this.world.dome.material.uniforms.tint.value
           .setHex(0x96bada)
           .lerp(new T.Color(0x758797), wet);
-        for (const m of this.world.road) m.roughness = 0.79 - 0.6 * wet;
+        for (const m of this.world.road) {
+          m.roughness = 0.79 - 0.4 * wet;
+          m.envMapIntensity = 0.65 - 0.53 * wet;
+        }
       }
       this.rain.position.copy(here);
       const pos = this.rain.geometry.attributes.position;
@@ -289,40 +307,40 @@ export class View {
     let eye = pos(-6.4, 2.62),
       look = pos(6, 0.64),
       f = c.fov + p.speed * 0.094 + (p.firing ? 6 : 0);
-    if (c.cam === 1) {
+    if (cam === 1) {
       eye = pos(-0.012, 0.98);
       look = pos(15, 0.75);
       f += 12;
     }
-    if (c.cam === 2) {
+    if (cam === 2) {
       eye = pos(2.68, 0.48);
       look = pos(14, 0.47);
     }
-    if (c.cam === 3) {
+    if (cam === 3) {
       eye = r.at(p.d - 12, -9, 7);
       look = pos(3, 0.35);
       f = 44;
     }
-    if (c.cam === 4) {
+    if (cam === 4) {
       eye = r.at(Math.floor(p.d / 55) * 55 + 59, 11, 4);
       look = pos(0, 0.52);
       f = clamp(600 / eye.distanceTo(look), 14, 54);
     }
-    if (c.cam === 5) {
+    if (cam === 5) {
       eye = pos(-0.67, 1.31);
       look = pos(11, 0.14);
       f += 8;
     }
-    if (c.cam === 6) {
+    if (cam === 6) {
       eye = pos(-9, 4.6);
       look = pos(7, 0.3);
     }
-    if (c.cam === 7) {
+    if (cam === 7) {
       eye = r.at(p.d - 9, p.x, 26);
       look = r.at(p.d + 6);
       f = 57;
     }
-    const shot = this.pit(p);
+    const shot = this.pit(field[0]);
     if (shot) {
       eye = shot.eye;
       look = shot.look;
@@ -331,7 +349,7 @@ export class View {
     const smooth =
       this.first ||
       (dt === 0 && !!shot) ||
-      (!shot && !this.wasInPit && [1, 2, 5].includes(c.cam))
+      (!shot && !this.wasInPit && [1, 2, 5].includes(cam))
         ? 1
         : 1 - Math.exp(-dt * (shot ? 13 : 18));
     if (this.wasInPit !== !!shot) {
@@ -346,7 +364,7 @@ export class View {
       sun.shadow.normalBias = shot ? 0.009 : 0.04;
     }
     this.wasInPit = !!shot;
-    if (!shot && [0, 6].includes(c.cam)) {
+    if (!shot && [0, 6].includes(cam)) {
       // Follow translation exactly so a variable frame rate cannot pump the chase distance.
       this.cam.position.copy(eye);
       this.target.copy(look);

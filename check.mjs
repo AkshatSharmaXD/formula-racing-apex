@@ -127,6 +127,36 @@ for (let track = 0; track < 8; track++) {
   assert.equal(race.p.pit, 0);
   assert(Math.abs(race.p.x) < 7);
 }
+const { pitBox, pitWidth } = await import("./src/game/strategy.ts");
+assert(pitWidth(-175) === 0 && pitWidth(-91) === 1 && pitWidth(140) === 0);
+assert.equal(new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(pitBox)).size, 10);
+{
+  // Every rival stops at its own box and rejoins the track.
+  const race = new Race({ ...defaults, laps: 5 }, 0);
+  race.time = 1;
+  race.p.d = 400;
+  const boxes = new Map();
+  race.field.slice(1).forEach((v, i) =>
+    Object.assign(v, {
+      d: race.route.length - 175 - i * 14,
+      split: 2,
+      speed: 40,
+      wear: 0.8,
+      x: i % 2 ? 2 : -2,
+    }),
+  );
+  for (let i = 0; i < 60 * 120; i++) {
+    race.step(1 / 120, { ...input, throttle: 0 });
+    race.field.forEach((v, j) => {
+      if (j && v.service) boxes.set(j, Math.round(v.d - race.route.length));
+    });
+  }
+  assert.equal(boxes.size, 9);
+  for (const [i, d] of boxes) assert.equal(d, pitBox(i));
+  race.field.slice(1).forEach((v) => {
+    assert(!v.pit && v.stops === 1 && Math.abs(v.x) < 7 && v.lap === 1);
+  });
+}
 console.log("Customization, repair levels, fuel targets and pit exits passed");
 const nitroRun = (nitro, secs) => {
   const c = { ...defaults, nitro };

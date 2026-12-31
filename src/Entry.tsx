@@ -45,7 +45,15 @@ import {
   flush,
 } from "./store";
 import { Designer } from "./Driver";
-import { patterns, cars, circuits, weather, livery } from "./game/data";
+import {
+  patterns,
+  cars,
+  circuits,
+  weather,
+  livery,
+  driverColors,
+  driverStyles,
+} from "./game/data";
 import { startOnline, back } from "./engine";
 import { Rejected, request, type Room } from "./network";
 import "./entry.css";
@@ -253,16 +261,14 @@ function Hub() {
           Multiplayer
           <ChevronRight />
         </button>
-        {!guest && (
-          <button
-            className="lineAction"
-            onClick={() => set({ driverSetup: true })}
-          >
-            <FootballHelmet />
-            Drivers
-            <ChevronRight />
-          </button>
-        )}
+        <button
+          className="lineAction"
+          onClick={() => set({ driverSetup: true })}
+        >
+          <FootballHelmet />
+          Drivers
+          <ChevronRight />
+        </button>
         <button
           className="lineAction"
           aria-label="Garage"
@@ -644,9 +650,11 @@ function Multiplayer() {
         ...livery(c.car, c),
         raceNumber: c.raceNumber,
         pattern: c.pattern,
-        suit: c.suit,
-        helmetColor: c.helmetColor,
-        visorColor: c.visorColor,
+        ...Object.fromEntries(
+          [...Object.keys(driverColors), ...Object.keys(driverStyles)].map(
+            (k) => [k, c[k as keyof typeof c]],
+          ),
+        ),
         helmetSkin: c.helmetSkin,
         visor: c.visor,
       });
@@ -884,13 +892,11 @@ function Multiplayer() {
   );
 }
 export function Entry() {
-  const { driverSetup, guest, page } = useUI();
+  const { driverSetup, page } = useUI();
   return (
     <>
       <EntryPage />
-      {driverSetup && !guest && (page === "Hub" || page === "Team") && (
-        <Designer />
-      )}
+      {driverSetup && (page === "Hub" || page === "Team") && <Designer />}
     </>
   );
 }

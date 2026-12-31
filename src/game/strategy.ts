@@ -113,6 +113,11 @@ export function beginService(v: Driver) {
 export function progress(time: number, start: number, end: number) {
   return Math.min(1, Math.max(0, (time - start) / (end - start)));
 }
+// Pit road width, from 0 at both joins with the track to 1 beside the boxes.
+export const pitWidth = (z: number) =>
+  progress(z, -175, -125) - progress(z, 65, 140);
+// Box position for each car on the grid. The player keeps the marked box.
+export const pitBox = (i: number) => (i ? -84 + 12 * (i - 1 + +(i > 4)) : -36);
 export function phases(v: Driver) {
   const j = v.job!,
     elapsed = j.duration - v.service;

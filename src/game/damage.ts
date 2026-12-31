@@ -8,9 +8,12 @@ export function deform(car: ReturnType<typeof vehicle>, driver: Driver) {
   if (car.root.userData.dentKey === key) return;
   car.root.userData.dentKey = key;
   const clean = driver.dents.every((d) => !d);
-  for (const group of [car.body, car.frontWing])
-    for (const o of group.children) {
-      if (!(o instanceof T.Mesh) || o.material.map) continue;
+  // The engine cover sits in body space: its lid cancels the hinge offset.
+  for (const group of [car.body, car.frontWing, car.cover?.children[0]])
+    for (const o of group?.children ?? []) {
+      // Rear lettering bends with its panel. The nose number stays readable.
+      if (!(o instanceof T.Mesh) || (o.material.map && o.position.z < 1))
+        continue;
       const g = o.geometry as T.BufferGeometry;
       const positions = g.getAttribute("position");
       if (!positions || (!o.userData.base && clean)) continue;
@@ -31,11 +34,13 @@ export function deform(car: ReturnType<typeof vehicle>, driver: Driver) {
           const collapse =
             depth *
             (Math.exp(-dx * dx * 3 - dz * dz * 2.6) +
-              0.6 *
-                Math.exp(-dx * dx * 18 - (z - (rear ? 0.75 : -0.2)) ** 2 * 4));
+              1.1 *
+                Math.exp(-dx * dx * 9 - (z - (rear ? 0.75 : -0.1)) ** 2 * 3));
           pt.x -= side * collapse * 0.54;
           pt.z += (rear ? -1 : 1) * collapse;
           pt.y += collapse * (0.28 * Math.sin(19 * z + pt.x * 10) - 0.18);
+          // A rear hit drops that end of the wing, which the chase camera sees.
+          if (z > 1.7 && pt.y > 0.7) pt.y -= depth * Math.abs(pt.x) * 1.2;
         }
         pt.applyMatrix4(inv);
         positions.setXYZ(i, pt.x, pt.y, pt.z);
